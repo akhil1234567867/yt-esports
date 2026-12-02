@@ -35,6 +35,19 @@ function normalizeGamerProfile(input) {
   }
   const games = [...new Set(preferredGames.map((game) => requiredText(game, "Game", 40)))];
   if (games.length !== preferredGames.length) throw new TypeError("Preferred games must be unique.");
+  const gameAccountsInput = input.gameAccounts === undefined || input.gameAccounts === null ? {} : input.gameAccounts;
+  if (typeof gameAccountsInput !== "object" || Array.isArray(gameAccountsInput)) {
+    throw new TypeError("Game accounts must be an object keyed by preferred game.");
+  }
+  const gameAccounts = {};
+  for (const [game, account] of Object.entries(gameAccountsInput)) {
+    if (!games.includes(game)) throw new TypeError("Game accounts must only include preferred games.");
+    const handle = optionalText(account, `${game} account`, 80);
+    if (handle) {
+      if (/[\u0000-\u001f\u007f]/.test(handle)) throw new TypeError(`${game} account contains unsupported characters.`);
+      gameAccounts[game] = handle;
+    }
+  }
 
   const avatar = optionalText(input.avatar, "Profile picture", 200_000);
   if (avatar && !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(avatar)) {
@@ -95,6 +108,7 @@ function normalizeGamerProfile(input) {
     country,
     countryCode,
     preferredGames: games,
+    gameAccounts,
     currentTeam: optionalText(input.currentTeam, "Current team", 80),
     experienceStartYear: startYear,
     playerRole: optionalText(input.playerRole, "Player role", 60),
@@ -218,6 +232,18 @@ function validateSubmission(input) {
   if (eventDate > new Date().toISOString().slice(0, 10)) {
     throw new RangeError("Tournament date cannot be in the future.");
   }
+  const certificateUrl = optionalText(input.certificateUrl, "Certificate link", 500);
+  if (certificateUrl) {
+    let url;
+    try {
+      url = new URL(certificateUrl);
+    } catch {
+      throw new TypeError("Certificate link must be a valid HTTPS URL.");
+    }
+    if (url.protocol !== "https:" || url.username || url.password) {
+      throw new TypeError("Certificate link must be a public HTTPS URL.");
+    }
+  }
   return {
     submissionId,
     tournamentName: requiredText(input.tournamentName, "Tournament name", 120, 3),
@@ -225,8 +251,99 @@ function validateSubmission(input) {
     placement: requiredText(input.placement, "Placement", 80),
     organizer: optionalText(input.organizer, "Organizer", 120),
     eventDate,
-    details: optionalText(input.details, "Details", 1200)
+    details: optionalText(input.details, "Details", 1200),
+    certificateUrl
   };
+}
+
+function validateTournament(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new TypeError("Tournament data must be an object.");
+  }
+  const startsAt = requiredText(input.startsAt, "Start time", 40);
+  const startTime = new Date(startsAt);
+  if (Number.isNaN(startTime.getTime()) || !startsAt.includes("T")) {
+    throw new TypeError("Start time must be a valid ISO date and time.");
+  }
+  if (startTime.getTime() <= Date.now()) throw new RangeError("Tournament must start in the future.");
+  const registrationDeadline = optionalText(input.registrationDeadline, "Registration deadline", 40);
+  let deadlineTime = null;
+  if (registrationDeadline) {
+    deadlineTime = new Date(registrationDeadline);
+    if (Number.isNaN(deadlineTime.getTime()) || deadlineTime.getTime() <= Date.now() ||
+        deadlineTime.getTime() > startTime.getTime()) {
+      throw new RangeError("Registration deadline must be in the future and before the tournament starts.");
+    }
+  }
+  const format = requiredText(input.format, "Format", 20).toLowerCase();
+  if (!["solo", "duo", "squad", "team"].includes(format)) {
+    throw new TypeError("Choose a supported tournament format.");
+  }
+  const maxParticipants = Number(input.maxParticipants);
+  if (!Number.isInteger(maxParticipants) || maxParticipants < 2 || maxParticipants > 256) {
+    throw new RangeError("Participant capacity must be between 2 and 256.");
+  }
+  return {
+    name: requiredText(input.name, "Tournament name", 120, 3),
+    game: requiredText(input.game, "Game", 60),
+    format,
+    description: optionalText(input.description, "Description", 1200),
+    startsAt: startTime,
+    registrationDeadline: deadlineTime,
+    maxParticipants,
+    location: optionalText(input.location, "Location", 120),
+    prizePool: optionalText(input.prizePool, "Prize pool", 120)
+  };
+}
+
+function validateTournamentRegistration(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new TypeError("Tournament registration data must be an object.");
+  }
+  const tournamentId = requiredText(input.tournamentId, "Tournament ID", 80, 10);
+  if (!/^[A-Za-z0-9_-]+$/.test(tournamentId)) throw new TypeError("Tournament ID is invalid.");
+  return {
+    tournamentId,
+    participantName: requiredText(input.participantName, "Player or team name", 80, 2)
+  };
+}
+
+function validateAuditLogPageRequest(input) {
+  if (input === undefined || input === null) input = {};
+  if (typeof input !== "object" || Array.isArray(input)) {
+    throw new TypeError("Audit log request data must be an object.");
+  }
+  const pageSize = input.pageSize === undefined ? 50 : Number(input.pageSize);
+  if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > 100) {
+    throw new RangeError("Audit log page size must be between 1 and 100.");
+  }
+  const cursor = optionalText(input.cursor, "Audit log cursor", 128);
+  if (cursor && !/^[A-Za-z0-9_-]+$/.test(cursor)) {
+    throw new TypeError("Audit log cursor is invalid.");
+  }
+  return { pageSize, cursor };
+}
+
+function validateAiMessages(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input) ||
+      !Array.isArray(input.messages) || input.messages.length < 1 || input.messages.length > 8) {
+    throw new TypeError("AI conversation must contain between 1 and 8 messages.");
+  }
+  const messages = input.messages.map((message) => {
+    if (!message || typeof message !== "object" || Array.isArray(message) ||
+        !["user", "assistant"].includes(message.role)) {
+      throw new TypeError("AI messages may only have user or assistant roles.");
+    }
+    const content = requiredText(message.content, "AI message", 12000);
+    return { role: message.role, content };
+  });
+  if (messages[messages.length - 1].role !== "user") {
+    throw new TypeError("The latest AI message must be from the user.");
+  }
+  if (messages.reduce((length, message) => length + message.content.length, 0) > 16000) {
+    throw new RangeError("AI conversation is too long.");
+  }
+  return messages;
 }
 
 function validateEvidenceMetadata(metadata) {
@@ -281,9 +398,13 @@ module.exports = {
   normalizeGamerProfile,
   validateDecodedImage,
   validateEvidenceMetadata,
+  validateAiMessages,
   validatePrivateProfile,
   validatePlayerVerification,
   validatePlayerVerificationReview,
   validateReview,
-  validateSubmission
+  validateSubmission,
+  validateAuditLogPageRequest,
+  validateTournament,
+  validateTournamentRegistration
 };

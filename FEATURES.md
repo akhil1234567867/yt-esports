@@ -76,6 +76,76 @@ Acceptance Criteria:
 - Privacy settings affect who can see posts, activity, and profile details.
 - Privacy changes are effective immediately and reflected in API responses.
 
+## 8. Player Progression
+
+User Story:
+- As a player, I want to set practice goals, track my streak, and earn milestones so I can see my improvement over time.
+
+Acceptance Criteria:
+- Players can set a weekly practice goal and log practice sessions.
+- The dashboard shows consecutive-day streaks, weekly goal progress, total practice time, and session count.
+- Milestones unlock for practice consistency and Firebase-verified achievements.
+- Progress is stored per signed-in account on the current device and is clearly identified as self-reported local data.
+- Practice logs never change official achievement verification or leaderboard results.
+
+## 9. Cross-game Gamer Identity
+
+User Story:
+- As a player, I want one permanent YT Gamer ID with separate handles for each game so teams can find my gaming identity across titles.
+
+Acceptance Criteria:
+- Each player receives one account-linked YT Gamer ID that does not change when their gamer tag changes.
+- Players can select up to five games and add a distinct in-game handle for each.
+- Public profiles show the selected games and their corresponding handles without exposing private account information.
+- Search can find public profiles by a game-specific handle.
+
+## 10. Achievement Proof and Verification
+
+User Story:
+- As a player, I want to submit tournament results with supporting proof so authorized reviewers can verify my achievements.
+
+Acceptance Criteria:
+- A submission includes tournament details, an evidence image, and an optional public certificate or results URL.
+- PDF files are not uploaded; players can provide an HTTPS link to the organizer's certificate or results page.
+- Submissions remain pending until an authorized reviewer approves or rejects them.
+- Only reviewer-approved achievements appear as verified; submitted proof links are not treated as verification by themselves.
+
+## 11. AI Player Help
+
+User Story:
+- As a player, I want an AI helper to answer platform questions and provide practical esports guidance.
+
+Acceptance Criteria:
+- The helper has a dedicated User help mode alongside player analysis and tournament-planning modes.
+- Users can ask follow-up questions; the assistant must not claim to verify results or invent player data.
+- The AI provider is configured server-side, requests require sign-in, and user prompts are sent through a Firebase callable function.
+- The interface warns users not to share sensitive information and states that AI answers are advisory.
+
+## 12. Live Tournaments
+
+User Story:
+- As a player, I want to find and register for real tournaments, and as an organizer, I want to publish and manage event stages.
+
+Acceptance Criteria:
+- Organizer-published tournaments appear on the tournament page and homepage from live Firebase data.
+- Players can register once for an open event; registration capacity and age requirements are enforced by the backend.
+- Only the tournament's authorized organizer can advance its stages.
+- Demo brackets and registrations are not shown as real event data.
+
+## 13. Administrative Audit Foundation
+
+- Achievement decisions, player-verification decisions, tournament creation, and tournament-stage changes write an audit entry in the same Firestore transaction as the change.
+- Audit entries contain actor, action, target, status transition, and server timestamp; client-side writes are denied and application flows only append entries.
+- Only accounts with the `platformAdmin` Firebase custom claim can read audit entries, through the paginated `listAdminAuditLog` callable or Firestore rules.
+- Grant or revoke the claim with `node scripts/set-platform-admin.js <grant|revoke> <firebase-user-uid>` from the `functions` directory, after explicitly setting `FIREBASE_PROJECT_ID` and using trusted Firebase Admin credentials. Existing custom claims are preserved; users may need to refresh their ID token before the claim takes effect.
+
+## 14. Home and Feature Navigation
+
+- Home links to the platform's player, community, team, tournament, achievement, sponsor, ranking, account, and AI sections.
+- Feature cards label preview-only or not-yet-connected experiences so they are not mistaken for live data.
+- The main menu exposes the available routes on desktop and through an expandable, scrollable menu on mobile.
+- Tournament records are not deleted by presentation changes; the page only displays events returned by the Firebase query and shows loading, empty, or error states.
+
 ---
 
 Next steps:

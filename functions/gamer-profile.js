@@ -2,9 +2,20 @@
 
 function publicProfileData(userData, verificationStatus, serverTimestamp) {
   const profile = userData.gamerProfile || {};
+  const preferredGames = Array.isArray(profile.preferredGames) ? profile.preferredGames : [];
+  const gameAccountsInput = profile.gameAccounts && typeof profile.gameAccounts === "object" && !Array.isArray(profile.gameAccounts)
+    ? profile.gameAccounts : {};
+  const gameAccounts = {};
+  for (const game of preferredGames) {
+    const handle = gameAccountsInput[game] || (game === preferredGames[0] ? profile.gameId : "");
+    if (typeof handle === "string" && handle.trim() && handle.trim().length <= 80) {
+      gameAccounts[game] = handle.trim();
+    }
+  }
   const values = [
     profile.gamerTag, profile.currentTeam, profile.country, profile.playerRole,
-    ...(Array.isArray(profile.preferredGames) ? profile.preferredGames : [])
+    ...preferredGames,
+    ...Object.values(gameAccounts)
   ].filter((value) => typeof value === "string");
   const searchTokens = new Set();
   for (const value of values) {
@@ -23,7 +34,8 @@ function publicProfileData(userData, verificationStatus, serverTimestamp) {
     avatar: profile.avatar || "",
     country: profile.country || "",
     countryCode: profile.countryCode || "",
-    preferredGames: Array.isArray(profile.preferredGames) ? profile.preferredGames : [],
+    preferredGames,
+    gameAccounts,
     currentTeam: profile.currentTeam || "",
     experienceStartYear: profile.experienceStartYear || null,
     playerRole: profile.playerRole || "",

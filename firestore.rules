@@ -13,6 +13,10 @@ service cloud.firestore {
       return signedIn() && request.auth.token.playerVerifier == true;
     }
 
+    function isPlatformAdmin() {
+      return signedIn() && request.auth.token.platformAdmin == true;
+    }
+
     match /users/{userId} {
       allow read: if signedIn() && request.auth.uid == userId;
       allow write: if false;
@@ -40,6 +44,23 @@ service cloud.firestore {
     match /playerVerificationSubmissions/{requestId} {
       allow read: if signedIn() &&
         (resource.data.ownerUid == request.auth.uid || isPlayerVerifier());
+      allow create, update, delete: if false;
+    }
+
+    match /tournaments/{tournamentId} {
+      allow read: if resource.data.visibility == "public";
+      allow create, update, delete: if false;
+
+      match /registrations/{userId} {
+        allow read: if signedIn() &&
+          (request.auth.uid == userId ||
+            get(/databases/$(database)/documents/tournaments/$(tournamentId)).data.ownerUid == request.auth.uid);
+        allow create, update, delete: if false;
+      }
+    }
+
+    match /adminAuditLog/{eventId} {
+      allow read: if isPlatformAdmin();
       allow create, update, delete: if false;
     }
 

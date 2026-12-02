@@ -42,6 +42,46 @@ node functions/scripts/set-reviewer.js revoke FIREBASE_USER_UID
 
 The reviewer must refresh their ID token by signing out and back in. The reviewer queue is visible only when the ID token has `achievementReviewer: true`; the callable independently checks that claim, rejects self-review, and only transitions pending records to `verified` or `rejected`. Rejections require a reviewer note.
 
+## Enable live tournaments
+
+Tournament listings are public Firestore records; organizer publishing, registration, and stage changes are validated by Cloud Functions. Registration records are private to the player and the event's organizer. No seeded demo event is presented as a real tournament.
+
+1. Grant tournament-management access only to a trusted organizer account using administrator Application Default Credentials:
+
+   ```powershell
+   gcloud auth application-default login
+   node functions/scripts/set-tournament-organizer.js grant FIREBASE_USER_UID
+   ```
+
+   Revoke access with `node functions/scripts/set-tournament-organizer.js revoke FIREBASE_USER_UID`. The organizer must sign out and back in to refresh the custom claim.
+2. Deploy the callable functions, Firestore rules, indexes, and website:
+
+   ```powershell
+   firebase deploy --project yt-esports-ad314 --only functions,firestore:rules,firestore:indexes,hosting
+   ```
+
+3. Sign in with an organizer account to publish an event. Players must sign in and complete an account profile confirming they are at least 16 to register. The event stage must be advanced by its organizer.
+
+## Configure AI help
+
+The AI help mode uses the provider-neutral `askEsportsAssistant` callable when the site is not running inside Claude. It requires a signed-in user and is limited to 10 requests per minute per user. Configure a public HTTPS OpenAI-compatible chat-completions endpoint and model; the endpoint value should include its complete path (for example, `/v1/chat/completions`).
+
+1. Set the API key as a Firebase Functions secret. Do not put it in website code, source control, or client-side configuration:
+
+   ```powershell
+   firebase functions:secrets:set AI_API_KEY --project yt-esports-ad314
+   ```
+
+2. Deploy Functions and provide the `AI_API_URL` and `AI_MODEL` string parameter values when prompted:
+
+   ```powershell
+   firebase deploy --project yt-esports-ad314 --only functions
+   ```
+
+   Use an HTTPS URL for `AI_API_URL`. `AI_MODEL` must be a model supported by the configured endpoint. Deploy again whenever these parameter values change. The UI displays an explicit setup message if configuration is incomplete.
+
+Users should not include passwords, contact details, identity documents, or other private information in AI prompts. For tournament proof, uploaded images and optional certificate/results links are submitted as claims; only an authorized reviewer can mark an achievement verified.
+
 ## Local checks
 
 Run `npm --prefix functions test` for input, date, file metadata, image dimension, and review-decision validation. Run `npm --prefix functions run check` for backend JavaScript syntax. These checks do not replace deploying the rules/functions or a live Storage/Firestore permission test.

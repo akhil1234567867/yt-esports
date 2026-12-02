@@ -7,7 +7,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "check": "node --check index.js && node --check validation.js && node --check gamer-profile.js && node --check scripts/set-reviewer.js"
+    "check": "node --check index.js && node --check validation.js && node --check authorization.js && node --check gamer-profile.js && node --check scripts/set-reviewer.js && node --check scripts/set-tournament-organizer.js && node --check scripts/set-platform-admin.js"
   },
   "dependencies": {
     "firebase-admin": "^14.5.0",

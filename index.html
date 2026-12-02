@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YT Tech Hub – Professional esports talent network</title>
-<meta name="description" content="YT Tech Hub helps gamers build a trusted profile, find teams and discover esports opportunities.">
-<meta name="theme-color" content="#10101B">
+<title>Ykee.techhub – Esports Tournament Platform</title>
+<meta name="description" content="Ykee.techhub is a competitive gaming community for tournaments, teams, players and esports achievements.">
+<meta name="theme-color" content="#080808">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e0f1f'/%3E%3Cpath fill='white' transform='translate%28-7.3 -7.05%29 scale%28.0914%29' d='M335 285H468L627 428L786 285H919L670 507V598H583V507Z M368 595H886L800 670H454Z M583 667H670V891L627 963L583 891Z'/%3E%3C/svg%3E">
-<meta property="og:title" content="YT Tech Hub – Esports community and talent">
-<meta property="og:description" content="Build your esports profile, find teammates and discover real opportunities.">
+<meta property="og:title" content="Ykee.techhub – Esports Tournament Platform">
+<meta property="og:description" content="Compete with the best, find your team and build your competitive gaming profile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
     :root{--bg:#10101B;--bg-soft:#171729;--secondary-bg:#171729;--panel:#171729;--panel-strong:#211B35;--card:#211B35;--surface-1:#211B35;--surface-2:#171729;--surface-3:#211B35;--ink:#F5F3FF;--mut:#A5A1B5;--line:#34304A;--primary:#7657E8;--cyan:#20D9E8;--blue:var(--primary);--violet:var(--cyan);--yel:var(--cyan);--on:var(--ink);--success:#35C98A;--warning:#F5A623;--error:#F05B68;--brand:var(--primary);--brand-strong:var(--primary);--shadow:0 12px 32px rgba(0,0,0,.2);--shadow-color:rgba(0,0,0,.2);--surface-tint:rgba(245,243,255,.025);--backdrop:rgba(16,16,27,.82);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
@@ -776,6 +777,22 @@ main{min-width:0}
 .classic-home-state{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:11px}
 .classic-home-state:before{width:7px;height:7px;border-radius:50%;background:var(--warning);content:""}
 .classic-home-state.is-live:before{background:var(--success)}
+.tournament-directory-intro{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px;
+  padding:18px 20px;border:1px solid var(--line);border-left:3px solid var(--primary);background:#fff;
+}
+.tournament-directory-intro .eyebrow{margin:0 0 5px}
+.tournament-directory-intro .sub{margin:0;max-width:60ch;font-size:13px}
+.tournament-connection{flex:none;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#f7f8fa;font-size:12px}
+.tournament-card{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:5px}
+.tournament-card h3{margin:4px 0;font-size:18px}
+.tournament-card p{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.tournament-status-chip{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:#f7f8fa;color:var(--mut);font-size:11px;font-weight:700;text-transform:capitalize}
+.tournament-status-chip.status-registration{border-color:#cfe8d9;background:#f0faf4;color:#26734b}
+.tournament-status-chip.status-live{border-color:#d5e0ff;background:#f1f4fb;color:var(--primary)}
+.tournament-empty{grid-column:1/-1;padding:26px;border:1px dashed var(--line);background:#fff}
+.tournament-empty h3{margin:4px 0 6px}
+.tournament-empty p{margin:0;color:var(--mut);font-size:13px}
 @media(max-width:820px){.classic-home-banner{grid-template-columns:1fr}.classic-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.classic-home-grid{grid-template-columns:1fr}.classic-home-card{min-height:150px}}
 .route-heading{position:relative;display:block;margin:0 0 30px;padding:22px 24px;border:1px solid var(--line);border-left:3px solid var(--cyan);background:linear-gradient(110deg,rgba(118,87,232,.12),transparent 58%),var(--bg-soft)}
@@ -805,8 +822,9 @@ main{min-width:0}
 .leaderboard-empty h3,.backend-status h3{margin:0 0 8px;font-size:21px}
 .leaderboard-empty p,.backend-status p{max-width:65ch;color:var(--mut);font-size:14px}
 .page-community #feed{margin-top:0!important}
-.page-community #saved,.page-community #games,.page-community #shorts,.page-community #videos,.page-community #notifications{margin-top:48px!important}
+.page-community #saved,.page-community #games,.page-community #shorts,.page-community #videos{margin-top:48px!important}
 .page-community #notifications{max-width:760px;padding:20px;border:1px solid var(--line);background:var(--bg-soft)}
+.page-notifications #notifications{max-width:760px;margin-top:0!important;padding:20px;border:1px solid var(--line);background:#fff}
 .page-community .feed-notice{border-left:2px solid var(--warning)}
 .page-achievements #achievementProof{margin-top:0!important}
 .page-achievements #achievementProof>h2{font-size:clamp(25px,4vw,34px)!important}
@@ -831,6 +849,28 @@ main{min-width:0}
 .dashboard-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .dashboard-shortcuts a{display:flex;justify-content:space-between;padding:15px;border:1px solid var(--line);color:var(--ink);font-size:13px;text-decoration:none}
 .dashboard-shortcuts a span{color:var(--cyan)}
+.progression-panel{margin-top:18px;padding:20px;border:1px solid var(--line);background:var(--bg-soft)}
+.progression-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.progression-heading h3{margin:0;font:700 22px 'Rajdhani',sans-serif;text-transform:uppercase}
+.progression-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.progression-stat{padding:14px;border:1px solid var(--line);background:var(--panel)}
+.progression-stat span,.progression-stat small{display:block;color:var(--mut);font-size:11px}
+.progression-stat strong{display:block;margin:4px 0;color:var(--ink);font:700 24px 'Rajdhani',sans-serif}
+.progression-forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.progression-forms form{display:flex;align-items:end;gap:8px;max-width:none;padding:12px;border:1px solid var(--line);background:var(--panel)}
+.progression-forms label{flex:1;min-width:0;color:var(--mut);font-size:12px}
+.progression-forms input{width:100%;margin-top:5px}
+.progression-meter{height:8px;margin:15px 0 6px;overflow:hidden;background:var(--line)}
+.progression-meter span{display:block;height:100%;background:var(--primary);transition:width .2s}
+.progression-milestones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
+.progression-milestone{padding:11px;border:1px solid var(--line);background:var(--panel);font-size:12px}
+.progression-milestone strong,.progression-milestone small{display:block}
+.progression-milestone small{margin-top:4px;color:var(--mut)}
+.progression-milestone.unlocked{border-color:var(--success)}
+.progression-milestone.unlocked strong{color:var(--success)}
+.game-account-hint,.game-account-fields{grid-column:1/-1}
+.game-account-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.game-account-fields label{display:grid;gap:5px;color:var(--mut);font-size:12px}
 .settings-account-card{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:20px;padding:22px;border:1px solid var(--line);background:var(--card)}
 .settings-privacy-note{margin-top:14px;padding:18px;border-left:2px solid var(--cyan);background:var(--bg-soft)}
 .settings-privacy-note b{font-size:13px}
@@ -881,6 +921,9 @@ body:not(.authenticated) .app-page:not([data-route="home"]){min-height:70vh}
   .dashboard-card{min-height:124px;padding:13px}
   .dashboard-next,.settings-account-card{align-items:flex-start;flex-direction:column}
   .dashboard-shortcuts{grid-template-columns:1fr}
+  .progression-stats{grid-template-columns:1fr}
+  .progression-forms{grid-template-columns:1fr}
+  .progression-forms form{align-items:stretch;flex-direction:column}
   .page-settings #join>form{grid-template-columns:1fr}
   .page-settings #join>form>*{grid-column:1}
   .page-settings #join>form>button,.page-settings #join>form>.tag,.page-settings #join>form>.ok{grid-column:1}
@@ -888,42 +931,731 @@ body:not(.authenticated) .app-page:not([data-route="home"]){min-height:70vh}
 }
 @media(prefers-reduced-motion:reduce){.app-page:not([data-route="home"]){animation:none}}
 </style>
+<style>
+:root{
+  --bg:#fff;
+  --bg-soft:#f7f8fa;
+  --secondary-bg:#f4f5f7;
+  --panel:#f4f5f7;
+  --panel-strong:#eef0f3;
+  --card:#fff;
+  --ink:#1d232b;
+  --mut:#68717d;
+  --line:#e4e7eb;
+  --primary:#315bd6;
+  --cyan:var(--primary);
+  --blue:var(--primary);
+  --violet:var(--primary);
+  --yel:var(--primary);
+  --on:#fff;
+  --brand:var(--primary);
+  --brand-strong:var(--primary);
+  --surface-1:#fff;
+  --surface-2:#f7f8fa;
+  --surface-3:#f0f2f5;
+  --shadow-color:rgba(20,30,45,.08);
+  --surface-tint:rgba(29,35,43,.04);
+  --backdrop:rgba(22,28,36,.42);
+  --shadow:0 2px 8px var(--shadow-color);
+  color-scheme:light;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html,body{background:#f7f8fa!important;color:var(--ink)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+body{background-image:none!important;padding-bottom:0!important;line-height:1.55}
+.brand-watermark{display:none!important}
+.w{width:auto;max-width:none;margin:0 36px 0 252px;padding:0}
+body.authenticated .w{width:auto;max-width:none;margin:0 36px 0 252px;padding:0}
+nav{
+  position:fixed!important;inset:0 auto 0 0!important;z-index:50!important;
+  display:flex!important;width:224px;height:100dvh;flex-direction:column;
+  align-items:stretch;justify-content:flex-start;gap:28px;margin:0!important;
+  padding:24px 14px!important;border:0!important;border-right:1px solid var(--line)!important;
+  border-radius:0!important;background:#fff!important;box-shadow:none!important;
+}
+body.authenticated nav{
+  position:fixed!important;inset:0 auto 0 0!important;width:224px!important;height:100dvh!important;
+  flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+  gap:28px!important;padding:24px 14px!important;border-right:1px solid var(--line)!important;
+  border-bottom:0!important;background:#fff!important;
+}
+nav>div:first-child{padding:0 8px}
+.logo{gap:8px;color:var(--ink);filter:none!important}
+.logo:after{font:700 17px Inter,ui-sans-serif,system-ui,sans-serif!important;letter-spacing:-.03em!important;text-transform:none!important}
+.logo .lm,.lm{width:24px;height:28px;margin-right:0;color:var(--primary)!important;filter:none!important;animation:none!important}
+.mobile-menu-toggle{display:none!important}
+nav>div.nav-menu:last-child,.nav-menu{
+  display:flex!important;flex:1 1 auto;min-width:0;max-width:none;flex-direction:column;
+  align-items:stretch;justify-content:flex-start;flex-wrap:nowrap!important;gap:2px!important;
+  overflow-x:hidden!important;overflow-y:auto!important;padding:0 0 8px;
+}
+.nav-menu .nav-label{display:block;margin:10px 10px 5px;color:#9299a3;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.nav-menu .nav-label-more{margin-top:18px}
+.nav-menu a{
+  display:flex!important;align-items:center;gap:12px;width:100%;min-height:42px;margin:0!important;
+  padding:9px 10px!important;border-radius:7px;color:#515a66!important;font-size:14px!important;
+  font-weight:550!important;letter-spacing:0!important;text-align:left;text-transform:none!important;
+  text-decoration:none;white-space:nowrap;
+}
+.nav-menu a svg{width:19px;height:19px;flex:none;color:#717a86}
+.nav-menu a:hover,.nav-menu a:focus-visible,.nav-menu a[aria-current="page"]{
+  background:#f1f4fb!important;color:var(--primary)!important;
+}
+body.authenticated nav .nav-menu a[aria-current="page"]{background:#f1f4fb!important;color:var(--primary)!important}
+.nav-menu a:hover svg,.nav-menu a:focus-visible svg,.nav-menu a[aria-current="page"] svg{color:var(--primary)}
+.nav-menu .nav-search,.nav-menu .nav-create,.nav-menu .nav-profile{display:none!important}
+.nav-menu .lg{
+  display:block!important;width:100%;min-height:42px;margin:auto 0 0!important;
+  border:1px solid var(--line)!important;border-radius:7px!important;background:#fff!important;
+  color:var(--ink)!important;text-align:center;
+}
+.app-topbar{
+  position:sticky;top:0;z-index:35;display:flex;align-items:center;gap:14px;
+  min-height:72px;margin:0 0 24px;padding:12px 0;border-bottom:1px solid var(--line);
+  background:rgba(247,248,250,.96);
+}
+.global-search{display:flex;align-items:center;gap:9px;width:min(460px,100%);height:40px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.global-search svg{width:18px;height:18px;flex:none;color:#858d98}
+.global-search input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;font:14px Inter,ui-sans-serif,system-ui,sans-serif!important}
+.global-search input::placeholder{color:#9299a3}
+.topbar-actions{display:flex;align-items:center;gap:9px;margin-left:auto}
+.topbar-actions .btn{min-height:38px;padding:8px 13px!important;font-size:13px!important}
+.topbar-profile{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:600 13px Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer}
+.topbar-profile svg{width:18px;height:18px;color:#626c79}
+#main-content{max-width:1180px;margin:0 auto}
+.app-page{min-height:calc(100vh - 100px);padding:0 0 48px}
+.app-page[hidden]{display:none!important}
+.app-page:not([data-route="home"]){animation:none!important}
+.route-heading{margin:0 0 22px;padding:0 0 16px;border:0;border-bottom:1px solid var(--line);background:transparent}
+.route-heading h1,h1,h2,.p h3,.nc b,.fn b,dialog h3{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;color:var(--ink);font-style:normal!important;text-transform:none!important;text-shadow:none!important;letter-spacing:normal!important}
+.route-heading h1{font-size:30px!important;font-weight:700!important;line-height:1.2!important}
+.route-heading p{color:var(--mut)}
+h1{font-size:clamp(28px,4vw,36px)!important;font-weight:700!important;line-height:1.2!important}
+h2{display:block;margin:0 0 6px;font-size:21px!important;font-weight:650!important;letter-spacing:-.02em!important}
+h2:before{display:none!important}
+.sub,.tag,.hero p{color:var(--mut)!important}
+.sec{margin-top:36px!important}
+.page-home #feed{margin-top:0!important}
+.feed-layout{grid-template-columns:minmax(0,1fr) 270px;gap:30px}
+.section-heading{margin-bottom:14px}
+.feed-notice{margin:10px 0 14px;padding:10px 12px;border-color:var(--line);border-left:2px solid #c7ccd3;background:#fff;color:var(--mut)}
+.feed-main #pf{display:grid;gap:14px}
+.post,.p,.nc,.sc,.achievement-card,.stats>div,.feat,.orgs div,.community-rail,.sample-player-preview{
+  border:1px solid var(--line)!important;border-radius:9px!important;background:#fff!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.post{max-width:none!important;margin:0!important}
+.ph{padding:12px 14px;border-bottom:1px solid var(--line)}
+.post-user .av,.ph .av{width:38px;height:38px;border-radius:50%!important}
+.post-context{border-color:var(--line);background:#f7f8fa}
+.clip{height:clamp(230px,36vw,410px)!important;background:#eef0f3!important;color:#525c68!important;text-shadow:none!important;font:600 15px Inter,ui-sans-serif,system-ui,sans-serif!important}
+.act{padding:10px 14px 4px}
+.act button{color:#596370!important;font:500 13px Inter,ui-sans-serif,system-ui,sans-serif!important}
+.act button:hover,.act .liked,.post-save[aria-pressed="true"]{color:var(--primary)!important}
+.act svg{width:20px;height:20px}
+.ci input,.bar input,.bar select,form input,form select,form textarea,.ti,.aif input,.aif select,.aif textarea,.up input,.review-controls textarea,.lf2 input,.gamer-search-form input,.gamer-search-form select,.verification-form input,.verification-form textarea{
+  border:1px solid var(--line)!important;border-radius:6px!important;background:#fff!important;color:var(--ink)!important;
+  box-shadow:none!important;font:14px Inter,ui-sans-serif,system-ui,sans-serif!important;
+}
+.ci input:focus,.bar input:focus,.bar select:focus,form input:focus,form select:focus,form textarea:focus,.gamer-search-form input:focus,.gamer-search-form select:focus{
+  border-color:var(--primary)!important;outline:2px solid rgba(49,91,214,.12)!important;outline-offset:0;
+}
+.btn,.btn:not(.alt){
+  min-height:40px;padding:9px 14px!important;border:1px solid var(--primary)!important;
+  border-radius:6px!important;background:var(--primary)!important;color:#fff!important;
+  clip-path:none!important;box-shadow:none!important;filter:none!important;transform:none!important;
+  font:600 13px Inter,ui-sans-serif,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;
+}
+.btn:hover,.btn:not(.alt):hover{background:#274bb9!important;filter:none!important}
+.btn.alt{border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important}
+.btn.alt:hover{border-color:#b9c0ca!important;background:#f7f8fa!important}
+.chip{border:1px solid var(--line)!important;border-radius:6px!important;background:#fff!important;color:var(--ink)!important}
+.chip.on,.chip:hover{border-color:var(--primary)!important;background:#f1f4fb!important;color:var(--primary)!important}
+.gold,.identity-verified,.verification-badge.verified{border:1px solid #d5e0ff!important;border-radius:5px!important;background:#f1f4fb!important;color:var(--primary)!important}
+.identity-id,.gamer-id-number{color:var(--primary)!important}
+.tabs{
+  display:none!important;position:fixed;inset:auto 0 0;left:0!important;right:0!important;z-index:60;width:100%;max-width:none;
+  justify-content:space-around;gap:0;padding:7px 4px calc(7px + env(safe-area-inset-bottom,0px));
+  border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;
+  background:#fff!important;box-shadow:0 -3px 14px rgba(20,30,45,.06)!important;transform:none!important;
+}
+.tabs button{min-width:0;gap:3px;padding:4px 2px;color:#707985!important;font:500 10px Inter,ui-sans-serif,system-ui,sans-serif!important}
+.tabs button svg{width:21px;height:21px}
+.tabs button.on{color:var(--primary)!important}
+.tabs button.on:after{display:none!important}
+.tabs .mk{width:auto!important;margin:0!important;color:var(--primary)!important;filter:none!important}
+.tabs .mk i{display:grid;width:36px!important;height:32px!important;place-items:center;border-radius:7px!important;background:var(--primary)!important}
+.tabs .mk span{color:var(--primary)!important}
+.community-rail{position:sticky;top:96px;padding:16px;border-color:var(--line)!important}
+.community-rail-item{border-color:var(--line)}
+.community-rail .eyebrow,.eyebrow{color:var(--mut)!important;letter-spacing:.06em}
+.community-rail a,.st-heading a,.section-link,.profile-portfolio a:hover{color:var(--primary)!important}
+.st{border-color:var(--line)}
+.st-heading{margin-top:18px}
+.sb{width:160px!important}
+.sb .av,.av{border-radius:50%!important}
+.sv,.vt{border:1px solid var(--line)!important;border-radius:8px!important;background:#eef0f3!important;color:#414a56!important;box-shadow:none!important}
+.sv span{text-shadow:none!important}
+.feature,.dashboard-card,.dashboard-next,.settings-account-card,.settings-privacy-note,.gamer-id-card,.gamer-panel,.gamer-review-panel,.leaderboard-empty,.page-teams .backend-status,.page-tournaments .backend-status,.page-sponsors .backend-status,.page-messages .backend-status{
+  border:1px solid var(--line)!important;border-radius:9px!important;background:#fff!important;box-shadow:none!important;
+}
+.dashboard-card{min-height:132px}
+.dashboard-card>span{color:var(--mut)}
+.dashboard-card strong{color:var(--ink)}
+.gamer-id-card{border-top:2px solid var(--primary)!important;background:#fff!important}
+.gamer-id-section .gamer-id-number{font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important}
+.gamer-card-avatar{border-radius:50%!important}
+.verification-badge.pending,.achievement-status.pending{color:#986a13!important}
+.achievement-status.verified{color:#26734b!important}
+.achievement-status.rejected{color:#b23b45!important}
+dialog{border:1px solid var(--line)!important;border-radius:10px!important;background:#fff!important;box-shadow:0 16px 52px rgba(20,30,45,.18)!important}
+dialog::backdrop{background:rgba(22,28,36,.42)!important}
+.x{color:var(--mut)!important}
+footer{display:none!important}
+@media(max-width:1100px){
+  .w{margin-right:24px}
+  .feed-layout{grid-template-columns:minmax(0,1fr)}
+  .community-rail{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px;padding:14px}
+}
+@media(max-width:820px){
+  body{padding-bottom:72px!important}
+  .w{margin:0;padding:0 20px}
+  body.authenticated .w{margin:0;padding:0 20px}
+  nav{
+    position:sticky!important;inset:auto!important;top:0!important;z-index:45!important;
+    width:100%;height:auto;min-height:58px;flex-direction:row;align-items:center;justify-content:flex-start;
+    gap:10px;padding:10px 20px!important;border-right:0!important;border-bottom:1px solid var(--line)!important;
+  }
+  body.authenticated nav{
+    position:sticky!important;inset:auto!important;top:0!important;width:100%!important;height:auto!important;
+    flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+    gap:10px!important;padding:10px 20px!important;border-right:0!important;border-bottom:1px solid var(--line)!important;
+  }
+  nav>div:first-child{padding:0}
+  nav>div.nav-menu:last-child{display:none!important}
+  .mobile-menu-toggle{display:none!important}
+  .app-topbar{min-height:62px;margin-bottom:20px;padding:10px 0}
+  .tabs{display:flex!important}
+  .app-page{min-height:calc(100vh - 150px);padding-top:0}
+  .feed-layout{grid-template-columns:minmax(0,1fr)}
+  .community-rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  body{padding-bottom:76px!important}
+  .w{padding:0 12px}
+  body.authenticated .w{padding:0 12px}
+  nav{margin:0 -12px!important;padding:10px 14px!important}
+  body.authenticated nav{margin:0 -12px!important;padding:10px 14px!important}
+  .logo:after{font-size:16px!important}
+  .app-topbar{gap:8px;min-height:58px;margin-bottom:16px;padding:8px 0}
+  .global-search{height:38px;padding:0 9px}
+  .global-search input{font-size:13px!important}
+  .topbar-actions{gap:6px}
+  .topbar-actions .btn{width:38px;min-width:38px;padding:0!important;font-size:0!important}
+  .topbar-actions .btn:after{content:"+";font-size:21px;font-weight:400}
+  .topbar-profile{width:38px;min-width:38px;padding:0;font-size:0}
+  .topbar-profile svg{width:19px;height:19px}
+  .section-heading{display:block}
+  .section-actions{margin-top:8px}
+  .feed-notice{font-size:12px}
+  .community-rail{grid-template-columns:1fr;gap:0;padding:12px}
+  .community-rail-item,.community-rail-item:first-child{padding:10px 0}
+  .clip{height:clamp(210px,68vw,330px)!important}
+  .gamer-dashboard{grid-template-columns:1fr}
+  .gamer-search-form,.gamer-search-results{grid-template-columns:1fr}
+  .tabs button{font-size:9px!important}
+  .tabs button svg{width:20px;height:20px}
+  .tabs .mk i{width:32px!important;height:30px!important}
+  .section-actions .btn{min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+.classic-home-banner{
+  margin:0 0 32px;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-left:3px solid var(--primary);
+  border-radius:9px;background:#fff;
+}
+.classic-home-banner h2{max-width:16ch;margin:8px 0 10px;font-size:clamp(28px,4vw,40px);line-height:1.15}
+.classic-home-feature{padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--bg-soft)}
+.classic-home-feature>span,.classic-home-card>span:first-child{color:var(--mut);letter-spacing:.06em}
+.classic-home-feature strong{font-size:20px}
+.home-player-section{margin:0 0 28px}
+.home-player-section .classic-home-section{margin:0 0 4px}
+.home-player-section .section-heading{align-items:flex-end}
+.home-player-section .st{margin:0;padding:8px 0 12px!important;border-bottom:1px solid var(--line)}
+.home-player-section .sb{width:172px!important}
+.home-feature-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;margin:26px 0}
+.home-feature-panel{min-width:0;padding:16px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.home-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.home-panel-heading h2{margin-bottom:3px}
+.home-panel-heading .sub{margin:0;font-size:12px}
+.home-panel-heading .section-link{flex:none;padding-top:4px;font-size:12px}
+.home-highlights,.home-teams{display:grid;gap:0}
+.home-highlight,.home-team-preview{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.home-highlight:hover strong,.home-team-preview:hover strong{color:var(--primary)}
+.home-highlight-meta,.home-team-preview small{color:var(--mut);font-size:11px}
+.home-highlight strong,.home-team-preview strong{font-size:13px;font-weight:600}
+.home-team-preview{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.home-team-preview small{grid-column:1}
+.home-team-game{grid-column:2;grid-row:1 / span 2;padding:4px 7px;border:1px solid var(--line);border-radius:5px;color:var(--mut);font-size:10px}
+.page-home .feed-notice{margin:0}
+.classic-home-section{margin:24px 0 12px}
+.classic-home-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.classic-home-card{
+  min-height:158px;padding:17px;border-radius:8px;background:#fff;
+  transition:border-color .15s ease;
+}
+.classic-home-card:hover,.classic-home-card:focus-visible{border-color:var(--primary);transform:none}
+.classic-home-card h3{margin:9px 0 6px;font-size:16px}
+.classic-home-card p{color:var(--mut);font-size:13px;line-height:1.55}
+.classic-home-state{font-size:11px}
+.classic-home-state:before{width:6px;height:6px}
+.topbar-notifications{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;
+  padding:0;border:1px solid var(--line);border-radius:6px;background:#fff;color:#626c79;cursor:pointer;
+}
+.topbar-notifications svg{width:19px;height:19px}
+.topbar-notifications:hover,.topbar-notifications:focus-visible{border-color:var(--primary);color:var(--primary)}
+.feed-composer{
+  display:grid;grid-template-columns:40px minmax(0,1fr) 38px;gap:10px;align-items:center;
+  margin:10px 0 8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;
+}
+.feed-composer-avatar{
+  display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;
+  background:var(--panel);color:var(--mut);font-size:12px;font-weight:700;
+}
+.feed-composer-prompt{
+  min-height:40px;padding:9px 12px;border:1px solid var(--line);border-radius:20px;background:var(--bg-soft);
+  color:var(--mut);font:500 13px 'DM Sans',system-ui,sans-serif;text-align:left;cursor:pointer;
+}
+.feed-composer-prompt:hover{background:#f1f3f5;color:var(--ink)}
+.feed-composer-action{
+  display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:50%;
+  background:#fff;color:var(--ink);font-size:21px;line-height:1;cursor:pointer;
+}
+.feed-composer-action:hover{border-color:var(--primary);color:var(--primary)}
+.feed-tabs{display:flex;gap:4px;margin:0 0 10px;border-bottom:1px solid var(--line)}
+.feed-tab{
+  min-height:38px;margin-bottom:-1px;padding:8px 10px;border:0;border-bottom:2px solid transparent;
+  background:transparent;color:var(--mut);font:600 12px 'DM Sans',system-ui,sans-serif;cursor:pointer;
+}
+.feed-tab:hover{color:var(--ink)}
+.feed-tab.on{border-bottom-color:var(--primary);color:var(--primary)}
+.post-type{
+  display:inline-flex;align-items:center;margin-bottom:7px;padding:3px 7px;border:1px solid var(--line);
+  border-radius:999px;color:var(--mut);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+}
+.post-type.match{border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8}
+.post-type.career{border-color:#ddd6fe;background:#f5f3ff;color:#6d28d9}
+.post-type.video{border-color:#fecaca;background:#fff7f7;color:#b91c1c}
+.feed-main .post{border-radius:8px}
+.feed-main .ph{border-bottom:0;padding-bottom:8px}
+.feed-main .post-context{margin:0 14px 10px;border-radius:6px}
+.feed-main .cm{padding-top:2px}
+.feed-main .act{border-top:1px solid var(--line);margin-top:8px;padding-top:9px}
+.feed-main .ci{padding-bottom:12px}
+.page-feed #feed{margin-top:0!important}
+.page-home .classic-home-overview{margin-top:0}
+@media(max-width:820px){
+  .classic-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-feature-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .classic-home-banner{gap:16px;margin-bottom:24px;padding:18px}
+  .classic-home-grid{grid-template-columns:1fr}
+  .classic-home-card{min-height:0}
+  .home-player-section .section-heading{display:block}
+  .home-player-section .section-link{display:inline-block;margin-top:8px}
+  .topbar-notifications{width:36px;height:38px}
+}
+</style>
+<style>
+:root{
+  --bg:#080808;
+  --bg-soft:#0d0d0d;
+  --secondary-bg:#0d0d0d;
+  --panel:#101010;
+  --panel-strong:#141414;
+  --card:#0d0d0d;
+  --ink:#f5f5f5;
+  --mut:#a1a1a1;
+  --line:#292929;
+  --primary:#00ff88;
+  --cyan:#00ff88;
+  --blue:var(--primary);
+  --violet:#8b00ff;
+  --yel:#00ff88;
+  --on:#080808;
+  --brand:var(--primary);
+  --brand-strong:var(--primary);
+  --surface-1:var(--card);
+  --surface-2:var(--panel);
+  --surface-3:var(--panel-strong);
+  --shadow-color:rgba(0,0,0,.35);
+  --surface-tint:rgba(255,255,255,.025);
+  --backdrop:rgba(0,0,0,.78);
+  --shadow:0 12px 32px var(--shadow-color);
+  color-scheme:dark;
+  font-family:'DM Sans',system-ui,sans-serif;
+}
+html,body{background:#080808!important;color:var(--ink)!important;font-family:'DM Sans',system-ui,sans-serif!important}
+body{background-image:none!important;line-height:1.55}
+.w,body.authenticated .w{width:auto!important;max-width:1280px!important;margin:0 auto!important;padding:0 28px!important}
+nav,body.authenticated nav{
+  position:sticky!important;inset:auto!important;top:0!important;z-index:50!important;
+  display:flex!important;width:100%!important;height:auto!important;min-height:76px;
+  flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+  gap:20px!important;margin:0!important;padding:14px 0!important;
+  border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;
+  background:#080808!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+nav>div:first-child{flex:0 0 auto;padding:0!important}
+.logo,.logo:after{font-family:'Orbitron','Rajdhani',sans-serif!important}
+.logo{gap:8px;color:var(--ink)!important;filter:none!important}
+.logo:after{content:'YKEE.techhub';font-size:17px!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase!important}
+.logo .lm,.lm{width:28px;height:30px;margin:0 2px 0 0;color:var(--primary)!important;filter:none!important;animation:none!important}
+.mobile-menu-toggle{display:none!important}
+nav>div.nav-menu:last-child,.nav-menu{
+  display:flex!important;flex:1 1 auto!important;min-width:0;max-width:none!important;
+  flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;
+  flex-wrap:nowrap!important;gap:clamp(4px,1vw,14px)!important;
+  overflow-x:auto!important;overflow-y:hidden!important;padding:0!important;
+}
+.nav-menu .nav-label,.nav-menu .nav-search,.nav-menu .nav-create,.nav-menu .nav-profile{display:none!important}
+.nav-menu a,.nav-menu a[aria-current="page"]{
+  display:flex!important;align-items:center;gap:6px;width:auto;min-height:40px;
+  margin:0!important;padding:8px 10px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:var(--mut)!important;font-size:12px!important;
+  font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important;
+  text-decoration:none;white-space:nowrap;
+}
+.nav-menu a svg{display:none}
+.nav-menu a:hover,.nav-menu a:focus-visible,.nav-menu a[aria-current="page"]{
+  color:var(--primary)!important;background:transparent!important;
+}
+.nav-menu .lg,#au{
+  display:block!important;flex:none;width:auto!important;min-height:38px;margin:0 0 0 8px!important;
+  padding:8px 14px!important;border:1px solid var(--primary)!important;border-radius:2px!important;
+  background:transparent!important;color:var(--primary)!important;text-align:center;
+}
+.nav-menu .lg:hover,#au:hover{background:var(--primary)!important;color:var(--on)!important}
+.app-topbar{
+  position:sticky;top:76px;z-index:35;min-height:64px;margin:0 0 20px;padding:10px 0;
+  border-bottom:1px solid var(--line);background:rgba(8,8,8,.96);
+}
+body[data-active-route="home"] .app-topbar{display:none}
+.global-search{border-color:var(--line);border-radius:2px;background:var(--panel)}
+.global-search input{color:var(--ink)!important}
+.topbar-profile,.topbar-notifications{border-color:var(--line);border-radius:2px;background:var(--panel);color:var(--mut)}
+#main-content{max-width:1180px;margin:0 auto}
+.app-page{min-height:calc(100vh - 140px);padding:0 0 48px}
+.app-page:not([data-route="home"]){animation:none!important}
+.sec{margin-top:54px!important}
+.route-heading{border-color:var(--line);background:transparent}
+h1,h2,.route-heading h1,.p h3,.nc b,.fn b,dialog h3{
+  font-family:'Rajdhani','Orbitron',system-ui,sans-serif!important;color:var(--ink);
+  font-style:normal!important;text-transform:uppercase!important;letter-spacing:.035em!important;text-shadow:none!important;
+}
+h1{font-size:clamp(36px,5.6vw,68px)!important;font-weight:700!important;line-height:1.05!important}
+h2{display:block;font-size:clamp(22px,2.4vw,30px)!important;font-weight:700!important}
+h2:before{display:none!important}
+.sub,.tag,.hero p{color:var(--mut)!important}
+.eyebrow{color:var(--primary)!important;letter-spacing:.12em!important}
+.btn,.btn:not(.alt){
+  min-height:42px;padding:10px 16px!important;border:1px solid var(--primary)!important;
+  border-radius:2px!important;background:var(--primary)!important;color:var(--on)!important;
+  clip-path:none!important;box-shadow:none!important;filter:none!important;transform:none!important;
+  font:700 14px 'Rajdhani',sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.btn:hover,.btn:not(.alt):hover{background:transparent!important;color:var(--primary)!important;filter:none!important;box-shadow:none!important}
+.btn.alt{border:1px solid var(--violet)!important;background:transparent!important;color:var(--ink)!important}
+.btn.alt:hover{background:var(--violet)!important;color:#fff!important}
+:focus-visible{outline:2px solid var(--primary)!important;outline-offset:3px}
+.classic-home-banner{
+  display:block;margin:0 0 26px!important;padding:clamp(72px,12vh,132px) 18px!important;
+  border:0!important;background:transparent!important;text-align:center;
+}
+.classic-home-banner>div:first-child{max-width:900px;margin:0 auto}
+.classic-home-banner .eyebrow{margin:0 0 22px}
+.classic-home-banner h2{
+  display:block;max-width:none;margin:0 0 22px!important;
+  font:800 clamp(42px,8.5vw,92px)/.98 'Orbitron','Rajdhani',sans-serif!important;
+  letter-spacing:-.045em!important;
+}
+.classic-home-banner h2 span{display:block;color:#f5f5f5}
+.classic-home-banner h2 .hero-accent{color:var(--primary)}
+.classic-home-banner .sub{max-width:55ch;margin:0 auto 30px;font-size:17px;line-height:1.7}
+.classic-home-feature{display:none!important}
+.classic-home-actions{justify-content:center;gap:12px}
+.classic-home-actions .btn{
+  min-width:190px;min-height:48px;padding:12px 20px!important;
+  background:transparent!important;color:var(--primary)!important;border-color:var(--primary)!important;
+}
+.classic-home-actions .btn:hover{background:var(--primary)!important;color:var(--on)!important}
+.classic-home-actions .btn.alt{color:var(--ink)!important;border-color:var(--violet)!important}
+.classic-home-actions .btn.alt:hover{background:var(--violet)!important;color:#fff!important}
+.home-competition{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 48px}
+.home-competition-card{
+  display:flex;min-width:0;min-height:210px;flex-direction:column;align-items:flex-start;
+  padding:20px;border:1px solid var(--line);border-radius:2px;background:var(--bg-soft);
+}
+.home-competition-card h2{margin:16px 0 6px;font-size:22px!important}
+.home-competition-card p{flex:1;margin:0 0 18px;color:var(--mut);font-size:13px;line-height:1.65}
+.home-competition-card .section-link,.section-link{color:var(--primary)!important;font-size:12px;font-weight:700;letter-spacing:.035em;text-decoration:none}
+.home-competition-card .section-link:hover,.section-link:hover{color:#fff!important}
+.home-player-section{margin:0 0 32px}
+.classic-home-section{margin:0 0 14px!important}
+.home-feature-grid{gap:14px;margin:30px 0}
+.home-feature-panel,.classic-home-card,.classic-home-banner,.dashboard-card,.dashboard-next,.settings-account-card,.settings-privacy-note,.gamer-id-card,.gamer-panel,.gamer-review-panel,.leaderboard-empty,.page-teams .backend-status,.page-tournaments .backend-status,.page-sponsors .backend-status,.page-messages .backend-status,.community-rail,.sample-player-preview{
+  border:1px solid var(--line)!important;border-radius:2px!important;background:var(--bg-soft)!important;box-shadow:none!important;
+}
+.classic-home-card{min-height:170px;padding:18px}
+.classic-home-card>span:first-child{color:var(--primary)!important}
+.classic-home-card:hover,.classic-home-card:focus-visible{border-color:var(--primary)!important;transform:none!important}
+.home-highlight,.home-team-preview{border-color:var(--line)}
+.home-highlight:hover strong,.home-team-preview:hover strong{color:var(--primary)}
+.post,.p,.nc,.sc,.achievement-card,.stats>div,.feat,.orgs div,.community-rail,.sample-player-preview,.feed-composer{
+  border:1px solid var(--line)!important;border-radius:2px!important;background:var(--bg-soft)!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.post-context,.feed-notice{border-color:var(--line);background:var(--panel);color:var(--mut)}
+.clip,.sv,.vt{border-radius:2px!important;background:var(--panel)!important;color:var(--ink)!important}
+.tournament-create-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0;padding:18px;border:1px solid var(--line);background:var(--panel)}
+.tournament-create-form h3,.tournament-create-form button,.tournament-create-form .tag{grid-column:1/-1}
+.tournament-create-form label{display:grid;gap:6px;color:var(--mut);font-size:13px}
+.tournament-create-form input,.tournament-create-form select,.tournament-create-form textarea{background:var(--panel)!important;color:var(--ink)!important}
+.tournament-create-form input::placeholder,.tournament-create-form textarea::placeholder{color:var(--mut)!important;opacity:1}
+.tournament-create-form textarea{min-height:84px;resize:vertical}
+.tournament-description{grid-column:1/-1}
+.tournament-register{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tournament-register input{flex:1 1 200px;min-width:0}
+.home-tournament-item{display:grid;gap:3px;margin:10px 0;padding:10px;border-left:2px solid var(--primary);background:var(--panel)}
+.home-tournament-item span{color:var(--mut);font-size:12px}
+.btn.alt,.bar input,.bar select,form input,form select,form textarea,.ci input,.lf2 input,.gamer-search-form input,.gamer-search-form select,.verification-form input,.verification-form textarea{
+  border-radius:2px!important;border-color:var(--line)!important;background:var(--panel)!important;color:var(--ink)!important;
+}
+.aif input,.aif select,.aif textarea,.up input{background:var(--panel)!important;color:var(--ink)!important;caret-color:var(--primary)}
+.aif input::placeholder,.aif textarea::placeholder,.up input::placeholder{color:var(--mut)!important;opacity:1}
+.btn.alt:hover{border-color:var(--violet)!important}
+.chip{border-color:var(--line)!important;border-radius:2px!important;background:var(--panel)!important;color:var(--mut)!important}
+.chip.on,.chip:hover{border-color:var(--primary)!important;background:rgba(0,255,136,.08)!important;color:var(--primary)!important}
+.gold,.identity-verified,.verification-badge.verified,.identity-id,.gamer-id-number{color:var(--primary)!important}
+.gold,.identity-verified,.verification-badge.verified{border-color:rgba(0,255,136,.3)!important;border-radius:2px!important;background:rgba(0,255,136,.08)!important}
+.achievement-status.verified{color:var(--primary)!important}
+.community-rail-item{border-color:var(--line)}
+.leaderboard-mark{border-color:var(--line);border-radius:2px;color:var(--primary);box-shadow:none}
+dialog{border:1px solid var(--line)!important;border-radius:2px!important;background:var(--panel)!important;box-shadow:0 16px 52px rgba(0,0,0,.7)!important}
+dialog::backdrop{background:rgba(0,0,0,.78)!important}
+.tabs{display:none!important}
+footer,body.authenticated footer,body:not([data-active-route="home"]):not([data-active-route="classic-home"]) footer{
+  display:block!important;margin-top:64px;padding:30px 0 24px;border-top:1px solid var(--line);color:var(--mut);
+}
+footer .fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-bottom:24px}
+footer .logo:after{font-size:16px!important}
+footer b{display:block;margin-bottom:8px;color:var(--ink);font-family:'Rajdhani',sans-serif;font-size:16px;text-transform:uppercase}
+footer a{display:block;padding:4px 0;color:var(--mut);text-decoration:none}
+footer a:hover{color:var(--primary)}
+footer .cp{max-width:none;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:820px){
+  .w,body.authenticated .w{padding:0 18px!important}
+  nav,body.authenticated nav{min-height:66px;gap:12px!important;padding:12px 0!important}
+  nav>div.nav-menu:last-child,.nav-menu{justify-content:flex-start!important;gap:3px!important}
+  .nav-menu a,.nav-menu a[aria-current="page"]{padding:7px 6px!important;font-size:10px!important;letter-spacing:.04em!important}
+  .nav-menu .lg,#au{min-height:34px;margin-left:4px!important;padding:6px 9px!important;font-size:11px!important}
+  .app-topbar{top:66px}
+  .classic-home-banner{padding:76px 10px!important}
+  .home-competition{grid-template-columns:1fr;gap:10px;margin-bottom:36px}
+  .home-competition-card{min-height:0}
+  .home-competition-card p{margin-bottom:14px}
+  .home-feature-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .w,body.authenticated .w{padding:0 12px!important}
+  nav,body.authenticated nav{min-height:60px;gap:8px!important;padding:10px 0!important}
+  .logo .lm,.lm{width:22px;height:25px}
+  .logo:after{font-size:13px!important;letter-spacing:.02em!important}
+  nav>div.nav-menu:last-child,.nav-menu{gap:0!important}
+  .nav-menu a,.nav-menu a[aria-current="page"]{min-height:34px;padding:6px 5px!important;font-size:9px!important;letter-spacing:0!important}
+  .nav-menu .lg,#au{min-height:32px;margin-left:3px!important;padding:5px 7px!important;font-size:10px!important}
+  .app-topbar{top:60px;gap:7px}
+  .classic-home-banner{padding:68px 4px!important}
+  .classic-home-banner .eyebrow{font-size:10px}
+  .classic-home-banner h2{font-size:clamp(28px,8vw,52px)!important}
+  .classic-home-banner .sub{font-size:15px}
+  .classic-home-actions{gap:8px}
+  .classic-home-actions .btn{min-width:0;flex:1;padding:10px 8px!important;font-size:12px!important}
+  .home-competition-card{padding:16px}
+  .classic-home-grid{grid-template-columns:1fr}
+  footer .fg{grid-template-columns:1fr 1fr;gap:18px}
+  footer .fg>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.feature-card,.notification-card,.chat-thread,.group-card,.report-card,.moderation-card{border:1px solid var(--line);border-radius:2px;background:var(--bg-soft);padding:16px}
+.feature-card h3,.notification-card h3,.group-card h3{margin:0 0 6px;font-family:'Rajdhani',sans-serif;text-transform:uppercase}
+.feature-card p,.notification-card p,.group-card p{margin:6px 0;color:var(--mut)}
+.notification-card.unread{border-left:3px solid var(--primary);background:rgba(118,87,232,.08)}
+.notification-card.read{opacity:.72}
+.notification-actions,.chat-layout,.group-toolbar,.moderation-layout{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chat-layout{display:grid;grid-template-columns:minmax(180px,.35fr) minmax(260px,.65fr);align-items:start}
+.chat-thread{cursor:pointer}
+.chat-thread.active{border-color:var(--primary)}
+.chat-window{min-height:260px;border:1px solid var(--line);border-radius:2px;background:var(--bg-soft);padding:14px}
+.chat-messages{display:flex;min-height:180px;flex-direction:column;gap:8px;margin-bottom:12px}
+.chat-message{max-width:78%;padding:8px 11px;border-radius:10px;background:var(--panel);font-size:14px}
+.chat-message.me{align-self:flex-end;background:var(--primary);color:#fff}
+.chat-compose{display:flex;gap:8px}.chat-compose input{flex:1}
+.group-card.joined{border-color:var(--primary)}
+.privacy-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.privacy-control select{min-width:180px}
+.blocked-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.blocked-chip{display:inline-flex;gap:8px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+.report-dialog-fields{display:grid;gap:8px;margin-top:12px}
+.search-categories{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.search-category.on{border-color:var(--primary)!important;background:rgba(118,87,232,.12)!important;color:var(--primary)!important}
+.category-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.category-result{padding:12px;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+.category-result b{display:block}.category-result small{color:var(--mut)}
+.notification-badge{display:inline-grid;min-width:18px;height:18px;place-items:center;margin-left:5px;border-radius:999px;background:var(--error);color:#fff;font-size:11px}
+@media(max-width:700px){.chat-layout{grid-template-columns:1fr}.privacy-control{grid-template-columns:1fr}.privacy-control select{width:100%}}
+.tournament-directory-intro{background:#fff!important}
+.tournament-connection{white-space:normal}
+.tournament-card{background:#fff!important}
+.tournament-status-chip.status-check-in{border-color:#f1dfb8;background:#fff9e9;color:#8a6417}
+.tournament-status-chip.status-completed{background:#f7f8fa;color:#707985}
+@media(max-width:820px){
+  nav,body.authenticated nav{position:sticky!important;top:0!important;overflow:visible!important}
+  .mobile-menu-toggle{
+    display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;margin-left:auto;
+    padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);
+    font:600 13px Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer;
+  }
+  nav>div.nav-menu:last-child,.nav-menu{display:none!important}
+  body.mobile-nav-open nav>div.nav-menu:last-child,body.mobile-nav-open nav .nav-menu{
+    position:absolute!important;top:100%;right:0;left:0;z-index:55;display:flex!important;width:100%!important;
+    max-height:calc(100dvh - 76px);flex-direction:column!important;align-items:stretch!important;gap:2px!important;
+    overflow-x:hidden!important;overflow-y:auto!important;padding:12px!important;border:1px solid var(--line);
+    border-top:0;background:#fff;box-shadow:0 14px 28px rgba(20,30,45,.12);
+  }
+  .nav-menu .nav-label{display:block!important;margin:9px 10px 4px!important;font-size:10px!important}
+  .nav-menu a,.nav-menu a[aria-current="page"]{display:flex!important;width:100%!important;min-height:40px!important;padding:9px 10px!important;font-size:13px!important;letter-spacing:0!important}
+  .nav-menu .lg,#au{display:block!important;width:100%!important;margin:8px 0 0!important}
+  .tournament-directory-intro{align-items:flex-start;flex-direction:column}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ymark" viewBox="330 280 595 690"><path fill="currentColor" d="M335 285H468L627 428L786 285H919L670 507V598H583V507Z M368 595H886L800 670H454Z M583 667H670V891L627 963L583 891Z"/></symbol><symbol id="iph" viewBox="0 0 24 24"><rect x="6.5" y="2" width="11" height="20" rx="2.5"/><path d="M10.5 4.5h3M10.5 19.5h3"/><circle cx="12" cy="12" r="3"/><path d="M12 8v1.5M12 14.5V16M8 12h1.5M14.5 12H16"/></symbol><symbol id="iem" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M3 9l9 6.5L21 9"/><path d="M18.5 1.5l-2.2 3h2.2l-1.6 2.7"/></symbol></svg>
 <div class="brand-watermark" aria-hidden="true"><svg viewBox="330 280 595 690" focusable="false"><use href="#ymark"></use></svg></div>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="w">
-<nav aria-label="Main navigation"><div class="logo" role="img" aria-label="YT Tech Hub"><svg class="lm" aria-hidden="true"><use href="#ymark"/></svg></div><button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNavLinks">Menu</button><div class="nav-menu" id="primaryNavLinks">
-  <span class="nav-label">Platform</span>
-  <a href="#/home" data-app-link="home">Home</a><a href="#/classic-home" data-app-link="classic-home">Classic Home</a><a href="#/player-hub" data-app-link="player-hub">Player Hub</a><a href="#/discover" data-app-link="discover">Discover</a><a href="#/teams" data-app-link="teams">Teams</a><a href="#/tournaments" data-app-link="tournaments">Tournaments</a><a href="#/leaderboards" data-app-link="leaderboards">Leaderboards</a><a href="#/community" data-app-link="community">Community</a>
-  <span class="nav-label nav-label-more">Network</span>
-  <a href="#/achievements" data-app-link="achievements">Achievements</a><a href="#/sponsors" data-app-link="sponsors">Sponsors</a><a href="#/messages" data-app-link="messages">Messages</a><a href="#/community" data-app-anchor="notifications">Notifications</a><a href="#/dashboard" data-app-link="dashboard">Dashboard</a><a href="#/settings" data-app-link="settings">Settings</a>
+<nav aria-label="Main navigation"><div class="logo" role="img" aria-label="Ykee.techhub"><svg class="lm" aria-hidden="true"><use href="#ymark"/></svg></div><button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNavLinks">Menu</button><div class="nav-menu" id="primaryNavLinks">
+  <span class="nav-label">Start here</span>
+  <a href="#/home" data-app-link="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></svg>Home</a>
+  <a href="#/community" data-app-link="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Explore</a>
+  <a href="#/discover" data-app-link="discover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20c0-3.5 3-5.8 7-5.8s7 2.3 7 5.8"/></svg>Players</a>
+  <a href="#/teams" data-app-link="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><circle cx="12" cy="12" r="2.8"/><path d="M5.5 9v.01M18.5 15v.01"/></svg>Teams</a>
+  <a href="#/groups" data-app-link="groups">Groups &amp; clubs</a>
+  <span class="nav-label nav-label-more">Compete</span>
+  <a href="#/tournaments" data-app-link="tournaments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v6M8 20h8M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4"/></svg>Tournaments</a>
+  <a href="#/leaderboards" data-app-link="leaderboards">Leaderboard</a>
+  <a href="#/achievements" data-app-link="achievements">Achievements</a>
+  <a href="#/sponsors" data-app-link="sponsors">Sponsors &amp; partnerships</a>
+  <span class="nav-label nav-label-more">Community</span>
+  <a href="#/feed" data-app-link="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>Gaming feed</a>
+  <a href="#saved" data-app-anchor="saved">Saved posts</a>
+  <a href="#ai" data-app-anchor="ai">AI help</a>
+  <a href="#/messages" data-app-link="messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3z"/><path d="M8 9h8M8 13h5"/></svg>Messages</a>
+  <a href="#/notifications" data-app-link="notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>Notifications</a>
+  <span class="nav-label nav-label-more">Your account</span>
+  <a href="#/player-hub" data-app-link="player-hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20c0-3.5 3-5.8 7-5.8s7 2.3 7 5.8"/></svg>Profile</a>
+  <a href="#/dashboard" data-app-link="dashboard">Practice &amp; dashboard</a>
+  <a href="#/settings" data-app-link="settings">Settings &amp; privacy</a>
+  <a href="#/classic-home" data-app-link="classic-home">About Ykee.techhub</a>
   <a href="#/discover" class="nav-search" aria-label="Search players">Search</a><button class="btn nav-create" id="navCreate" type="button">Create post</button><button type="button" class="nav-profile" data-app-profile>Profile</button><button class="btn lg" id="au">Login</button>
 </div></nav>
+<header class="app-topbar" aria-label="Page actions">
+  <form class="global-search" id="globalSearchForm" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    <input id="globalSearchQuery" type="search" placeholder="Search public players by name, game or Gamer ID" aria-label="Search public players by name, game or Gamer ID">
+  </form>
+  <div class="topbar-actions">
+    <button class="topbar-notifications" id="topbarNotifications" type="button" aria-label="Open notifications" title="Notifications">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+    </button>
+    <button class="btn alt" type="button" id="topbarAiHelp">AI help</button>
+    <button class="btn" type="button" data-open-create aria-label="Create post">Create post</button>
+    <button class="topbar-profile" id="topbarProfile" type="button" data-app-profile aria-label="Open profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20c0-3.5 3-5.8 7-5.8s7 2.3 7 5.8"/></svg><span>Profile</span>
+    </button>
+  </div>
+</header>
 <main id="main-content">
 <section class="classic-home-overview" id="classicHomeOverview">
   <div class="classic-home-banner">
     <div>
-      <p class="eyebrow">YT TECH HUB / ORIGINAL HOME</p>
-      <h2>Your identity. Your game. Your community.</h2>
-      <p class="sub">The original one-page hub is back as a separate destination. Start with your Gamer ID, then jump into the platform's player, community and competition sections.</p>
-      <div class="classic-home-actions"><a class="btn" href="#/player-hub">Open Gamer ID</a><a class="btn alt" href="#/community">Explore community</a></div>
+      <p class="eyebrow">YKEE.TECHHUB / ESPORTS COMMUNITY</p>
+      <h2><span>DOMINATE THE</span><span class="hero-accent">BATTLEGROUND</span></h2>
+      <p class="sub">Welcome to YKEE. Compete with the best, rise to the top, and claim your glory.</p>
+      <div class="classic-home-actions"><a class="btn" href="#/tournaments">JOIN TOURNAMENT</a><a class="btn alt" href="#/community">EXPLORE YKEE</a><a class="btn alt" href="#ai">ASK AI FOR HELP</a></div>
     </div>
-    <div class="classic-home-feature"><span>PLAYER IDENTITY</span><strong>YT Gamer ID</strong><span>Firebase-backed profile and achievement verification</span><a class="section-link" href="#/player-hub">View Player Hub →</a></div>
+    <div class="classic-home-feature"><span>YOUR PLAYER IDENTITY</span><strong>YT Gamer ID</strong><span>A permanent profile with Firebase-backed achievement verification.</span><a class="section-link" href="#/player-hub">Set up your profile →</a></div>
   </div>
-  <div class="section-heading classic-home-section"><div><p class="eyebrow">THE ORIGINAL HUB, RECONNECTED</p><h2>Explore YT Tech Hub</h2><p class="sub">The earlier homepage's main sections now open in their dedicated pages. Availability is shown honestly below.</p></div></div>
+  <section class="home-competition" aria-label="Tournament and competition updates">
+    <article class="home-competition-card">
+      <span class="eyebrow">FEATURED TOURNAMENTS</span>
+      <h2>Live tournaments</h2>
+      <p id="homeTournamentStatus">Live tournament listings will appear here when organizers publish events.</p>
+      <div id="homeFeaturedTournaments" aria-live="polite"></div>
+      <a class="section-link" href="#/tournaments">Tournament information <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="home-competition-card">
+      <span class="eyebrow">LIVE &amp; UPCOMING</span>
+      <h2>Upcoming tournament dates</h2>
+      <p id="homeTournamentSchedule">Event dates will appear here when organizers publish tournaments.</p>
+      <a class="section-link" href="#/tournaments">View tournament updates <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="home-competition-card">
+      <span class="eyebrow">COMPETE WITH PROOF</span>
+      <h2>Leaderboard</h2>
+      <p>Rankings will be published when verified match results and a scoring service are available.</p>
+      <a class="section-link" href="#/leaderboards">Leaderboard details <span aria-hidden="true">→</span></a>
+    </article>
+  </section>
+  <div class="home-player-section">
+    <div class="section-heading classic-home-section"><div><h2>Gaming community</h2><p class="sub">Meet players, discover teams and follow community highlights.</p></div><a class="section-link" href="#/discover">Browse player profiles →</a></div>
+    <div class="st" id="st"></div>
+  </div>
+  <div class="home-feature-grid">
+    <section class="home-feature-panel">
+      <div class="home-panel-heading"><div><h2>Community highlights</h2><p class="sub">A few posts from the sample feed.</p></div><a class="section-link" href="#/feed">View feed →</a></div>
+      <div class="home-highlights" id="homeHighlights"></div>
+    </section>
+    <section class="home-feature-panel">
+      <div class="home-panel-heading"><div><h2>Featured teams</h2><p class="sub">Illustrative profiles; recruitment is not connected.</p></div><a class="section-link" href="#/teams">View teams →</a></div>
+      <div class="home-teams" id="homeTeams"></div>
+    </section>
+  </div>
+  <div class="section-heading classic-home-section"><div><h2>Explore the platform</h2><p class="sub">Each area has its own page. Preview-only features are clearly marked.</p></div></div>
   <div class="classic-home-grid">
-    <a class="classic-home-card" href="#/player-hub"><span>01 / PLAYER IDENTITY</span><h3>YT Gamer ID</h3><p>Manage your player identity, public profile and verification status.</p><span class="classic-home-state is-live">Firebase connected</span></a>
-    <a class="classic-home-card" href="#/discover"><span>02 / PLAYER SEARCH</span><h3>Discover players</h3><p>Search public Gamer ID profiles and filter by game, role, country and team.</p><span class="classic-home-state is-live">Public profile search</span></a>
-    <a class="classic-home-card" href="#/achievements"><span>03 / PROOF &amp; RECORDS</span><h3>Achievements</h3><p>Submit tournament evidence and follow its reviewer status.</p><span class="classic-home-state is-live">Firebase connected</span></a>
-    <a class="classic-home-card" href="#/community"><span>04 / COMMUNITY</span><h3>Feed, games &amp; highlights</h3><p>Explore the community feed, game hubs, saved posts, highlight previews and notifications.</p><span class="classic-home-state">Preview content; social data is not connected</span></a>
-    <a class="classic-home-card" href="#/teams"><span>05 / TEAM UP</span><h3>Teams &amp; recruitment</h3><p>Team profiles, recruitment and join requests are grouped on the teams page.</p><span class="classic-home-state">Backend not connected</span></a>
-    <a class="classic-home-card" href="#/tournaments"><span>06 / COMPETE</span><h3>Tournaments</h3><p>Open the tournament area for event registration, results and rankings.</p><span class="classic-home-state">Backend not connected</span></a>
-    <a class="classic-home-card" href="#/leaderboards"><span>07 / RANKINGS</span><h3>Leaderboards</h3><p>Verified achievements are available; global scoring is not connected yet.</p><span class="classic-home-state">Rankings unavailable</span></a>
-    <a class="classic-home-card" href="#/sponsors"><span>08 / ORGANIZATIONS</span><h3>Sponsors &amp; partnerships</h3><p>Partnership profiles and enquiries need a connected backend.</p><span class="classic-home-state">Backend not connected</span></a>
-    <a class="classic-home-card" href="#/messages"><span>09 / PLAYER NETWORK</span><h3>Messages &amp; chat</h3><p>Private player conversations are not available until secure messaging is connected.</p><span class="classic-home-state">Backend not connected</span></a>
-    <a class="classic-home-card" href="#/dashboard"><span>10 / YOUR ACCOUNT</span><h3>Player dashboard</h3><p>View the Gamer ID and verified records belonging to your signed-in account.</p><span class="classic-home-state is-live">Private account data</span></a>
+    <a class="classic-home-card" href="#/tournaments"><span>COMPETE</span><h3>Tournaments</h3><p>Browse organizer-published events and registration details.</p><span class="classic-home-state">Live listings when connected</span></a>
+    <a class="classic-home-card" href="#/notifications"><span>UPDATES</span><h3>Notifications</h3><p>See activity and updates for your account.</p><span class="classic-home-state">Community connection in progress</span></a>
+    <a class="classic-home-card" href="#/messages"><span>CONNECT</span><h3>Messages</h3><p>Open the player and team conversation area.</p><span class="classic-home-state">Secure messaging in progress</span></a>
+    <a class="classic-home-card" href="#/groups"><span>COMMUNITY</span><h3>Groups &amp; clubs</h3><p>Explore game, city and campus communities.</p><span class="classic-home-state">Community connection in progress</span></a>
+    <a class="classic-home-card" href="#/discover"><span>DISCOVER</span><h3>Player search</h3><p>Find public Gamer ID profiles across supported games.</p><span class="classic-home-state is-live">Firebase player search</span></a>
+    <a class="classic-home-card" href="#saved"><span>BOOKMARKS</span><h3>Saved posts</h3><p>Keep track of posts and highlights you want to revisit.</p><span class="classic-home-state">Community connection in progress</span></a>
+    <a class="classic-home-card" href="#/feed"><span>SAFETY</span><h3>Reports &amp; blocking</h3><p>Open community posts and moderation tools.</p><span class="classic-home-state">Community connection in progress</span></a>
+    <a class="classic-home-card" href="#/settings"><span>PRIVACY</span><h3>Privacy settings</h3><p>Manage account and profile visibility controls.</p><span class="classic-home-state">Account settings</span></a>
+    <a class="classic-home-card" href="#/dashboard"><span>PROGRESS</span><h3>Practice &amp; milestones</h3><p>Track sessions, weekly goals and player milestones.</p><span class="classic-home-state">Account progress</span></a>
+    <a class="classic-home-card" href="#/player-hub"><span>IDENTITY</span><h3>Cross-game Gamer ID</h3><p>Manage one YT Gamer ID and your game-specific handles.</p><span class="classic-home-state is-live">Firebase Gamer ID</span></a>
+    <a class="classic-home-card" href="#/achievements"><span>PLAYER RECORDS</span><h3>Achievement proof</h3><p>Submit results for authorized reviewer verification.</p><span class="classic-home-state is-live">Firebase verification</span></a>
+    <a class="classic-home-card" href="#ai"><span>AI SUPPORT</span><h3>AI coach &amp; help</h3><p>Ask for esports guidance and help using the platform.</p><span class="classic-home-state">Provider setup required</span></a>
+    <a class="classic-home-card" href="#/teams"><span>TEAM UP</span><h3>Teams &amp; recruitment</h3><p>Discover teams, recruitment needs and player opportunities.</p><span class="classic-home-state">Team tools in progress</span></a>
+    <a class="classic-home-card" href="#/leaderboards"><span>RANKINGS</span><h3>Global leaderboards</h3><p>Follow rankings when verified competition data is available.</p><span class="classic-home-state">Verified ranking service in progress</span></a>
+    <a class="classic-home-card" href="#/sponsors"><span>PARTNERSHIPS</span><h3>Sponsors &amp; campaigns</h3><p>Explore brand partnerships and esports sponsorship opportunities.</p><span class="classic-home-state">Marketplace in progress</span></a>
+    <a class="classic-home-card" href="#/feed"><span>COMMUNITY</span><h3>Gaming feed</h3><p>Browse player updates, match moments and community posts.</p><span class="classic-home-state">Preview feed; live connection in progress</span></a>
   </div>
 </section>
 <header class="hero" id="hero"><div>
@@ -955,7 +1687,34 @@ body:not(.authenticated) .app-page:not([data-route="home"]){min-height:70vh}
   <section class="gamer-review-panel" id="playerVerifierPanel" hidden><h3>Player verification queue</h3><p class="tag">Only authorized player verifiers can approve or reject requests.</p><div id="playerVerifierQueue"></div><p id="playerVerifierMessage" class="gamer-form-status" role="status"></p></section>
 </section>
 
-<section class="sec" id="feed"><div class="feed-layout"><div class="feed-main"><div class="section-heading"><div><h2>Community feed</h2><p class="sub">Player updates and match moments from across the community.</p></div><div class="section-actions"><a class="section-link" href="#saved">Saved posts</a><button class="btn" type="button" data-open-create>Create post</button></div></div><div class="feed-notice">Sample posts are shown below. New posts, likes, comments, and saves stay in this browser session.</div><div class="st-heading"><b>Players to explore</b><a href="#players">View all players</a></div><div class="st" id="st"></div><div id="pf"></div></div><aside class="community-rail" aria-label="Community shortcuts"><div class="community-rail-item"><p class="eyebrow">DISCOVER</p><h3>Find your game</h3><p>Browse players by the games they play.</p><a href="#games">Explore game communities →</a></div><div class="community-rail-item"><p class="eyebrow">TEAM UP</p><h3>Team recruitment</h3><p>Team listings and recruitment are not connected yet.</p><a href="#teammates">View team status →</a></div><div class="community-rail-item"><p class="eyebrow">YOUR PROFILE</p><h3>Share your journey</h3><p>Build your gamer identity and submit achievement proof.</p><a href="#join">Create a profile →</a></div></aside></div></section>
+<section class="sec" id="feed">
+  <div class="feed-layout">
+    <div class="feed-main">
+      <div class="section-heading">
+        <div><h2>Community feed</h2><p class="sub">Match moments, career updates and opportunities from your gaming network.</p></div>
+        <div class="section-actions"><a class="section-link" href="#saved">Saved posts</a><button class="btn" type="button" data-open-create>Create post</button></div>
+      </div>
+      <div class="feed-composer">
+        <div class="feed-composer-avatar" id="feedComposerAvatar" aria-hidden="true">YT</div>
+        <button type="button" class="feed-composer-prompt" id="feedComposerPrompt">Share a match moment or career update</button>
+        <button type="button" class="feed-composer-action" id="feedComposerAction" aria-label="Create post">+</button>
+      </div>
+      <div class="feed-tabs" role="tablist" aria-label="Filter feed posts">
+        <button type="button" class="feed-tab on" data-feed-filter="all" role="tab" aria-selected="true">For you</button>
+        <button type="button" class="feed-tab" data-feed-filter="match" role="tab" aria-selected="false">Match updates</button>
+        <button type="button" class="feed-tab" data-feed-filter="career" role="tab" aria-selected="false">Career</button>
+        <button type="button" class="feed-tab" data-feed-filter="video" role="tab" aria-selected="false">Highlights</button>
+      </div>
+      <div class="feed-notice">Community preview: reactions and comments are temporary in this browser. Live posts, followers and uploads are not connected yet.</div>
+      <div id="pf"></div>
+    </div>
+    <aside class="community-rail" aria-label="Community career shortcuts">
+      <div class="community-rail-item"><p class="eyebrow">BUILD YOUR PROFILE</p><h3>Create your player identity</h3><p>Publish the games, role and verified achievements teams should know.</p><a href="#/player-hub">Open Gamer ID →</a></div>
+      <div class="community-rail-item"><p class="eyebrow">DISCOVER</p><h3>Find players</h3><p>Search public player profiles by game, role, country or team.</p><a href="#/discover">Explore players →</a></div>
+      <div class="community-rail-item"><p class="eyebrow">NEXT STEP</p><h3>Submit match proof</h3><p>Verified tournament records can strengthen your esports profile.</p><a href="#/achievements">Add achievement →</a></div>
+    </aside>
+  </div>
+</section>
 
 <section class="sec pulse" id="pulse">
   <div class="pulse-heading"><div><p class="eyebrow">YT TECH HUB / GAMING PULSE</p><h2>Explore the community</h2><p class="sub">Browse player identity, verified achievements, and preview content.</p></div><span class="pulse-note">Community previews are sample data</span></div>
@@ -967,21 +1726,29 @@ body:not(.authenticated) .app-page:not([data-route="home"]){min-height:70vh}
   </div>
 </section>
 
-<section class="sec" id="ai"><h2>Player and tournament planning</h2><p class="sub">Review player records, compare recruitment fit, or outline a practice and event plan. Assistant responses are available when this page is opened in Claude.</p><div class="chips" id="aim" role="tablist" aria-label="AI assistant modes"></div><div class="aif" id="aif"></div><div class="ao" id="ao" aria-live="polite" hidden></div><div class="up" id="afu" hidden><input id="afi" placeholder="Ask a follow-up question" aria-label="Follow-up question"><button class="btn" id="afb">Ask</button></div><p class="tag" style="margin-top:14px">AI guidance uses illustrative sample player records, not live Firebase profiles or verified rankings. It is advisory only and does not receive personal identifiers such as phone numbers, emails, real names, gender, or age.</p></section>
+<section class="sec" id="ai"><h2>AI player coach &amp; help</h2><p class="sub">Get help navigating the site, improving your practice, understanding certificate proof, or planning a tournament. Answers are advisory; only authorized reviewers verify results.</p><div class="chips" id="aim" role="tablist" aria-label="AI assistant modes"></div><div class="aif" id="aif"></div><div class="ao" id="ao" aria-live="polite" hidden></div><div class="up" id="afu" hidden><input id="afi" maxlength="2000" placeholder="Ask a follow-up question" aria-label="Ask the AI assistant a follow-up question"><button class="btn" id="afb">Ask</button></div><p class="tag" style="margin-top:14px">AI requests are sent to the configured provider through a Firebase Cloud Function. Do not share passwords, contact details, private documents, or other sensitive information. The assistant does not receive private account fields or uploaded certificate images.</p></section>
 
 <section class="sec" id="games"><h2>Game communities</h2><p class="sub">Pick a title to find players who compete in it. Community posts and memberships are not connected yet.</p><div class="chips" id="gc"></div></section>
+<section class="sec" id="groups"><h2>Groups &amp; clubs</h2><p class="sub">Create or join communities for a game, city, college or esports interest.</p><div class="group-toolbar"><button class="btn" type="button" id="createGroup">Create group</button><select id="groupPrivacyFilter" aria-label="Filter groups"><option value="">All groups</option><option value="public">Public</option><option value="private">Private</option></select></div><div class="feature-grid" id="groupList"></div></section>
 
 <section class="sec" id="shorts"><h2>Highlights</h2><p class="sub">Sample clip previews. Uploaded videos play in this browser and are not saved.</p><div class="sh" id="sh"></div><div class="up"><label class="btn alt" id="ul" style="margin:0;cursor:pointer">Upload highlight<input class="sr" id="uf" type="file" accept="video/*"></label><span class="tag" id="um" role="status"></span></div></section>
 
 <section class="sec" id="videos"><h2>Video library</h2><p class="sub">Example listings; real match footage needs a connected video source.</p><div class="vg" id="vg"></div></section>
 
-<section class="sec" id="messages"><h2>Messages &amp; chat</h2><p class="sub">Private player and team conversations belong here.</p><div class="backend-status"><span class="eyebrow">MESSAGING IS NOT CONNECTED</span><h3>Conversations are not available yet</h3><p>This Firebase project has no conversation or message service. No messages will be sent or stored here.</p><a class="btn alt" href="#/discover">Discover players</a></div><div class="grid" id="messageThreads" hidden></div></section>
-<section class="sec" id="notifications"><h2>Notifications</h2><div class="empty-state"><b>Notifications are not connected yet</b><p>Follows, likes, comments, messages and team invitations are not stored as notifications on this site.</p></div></section>
-<section class="sec" id="saved"><h2>Saved posts</h2><p class="sub">Saved items in this preview are temporary and are cleared when the page is refreshed.</p><div class="grid" id="savedPostList"></div></section>
+<section class="sec" id="messages"><h2>Messages &amp; chat</h2><p class="sub">Player and team conversations are stored locally on this device.</p><div class="chat-layout"><div id="messageThreads" class="feature-grid"></div><div class="chat-window" id="chatWindow"><p class="tag">Select a conversation or open one from a player profile.</p></div></div></section>
+<section class="sec" id="notifications"><h2>Notifications</h2><div class="notification-actions"><button class="btn alt" type="button" id="markNotificationsRead">Mark all as read</button><button class="btn alt" type="button" id="clearNotifications">Clear notifications</button></div><div class="feature-grid" id="notificationList"></div></section>
+<section class="sec" id="saved"><h2>Saved posts</h2><p class="sub">Saved items remain on this device after refresh.</p><div class="grid" id="savedPostList"></div></section>
 
 <section class="sec" id="players">
     <h2>Discover players</h2>
     <p class="sub">Search real public Gamer ID profiles across supported games, countries and teams.</p>
+    <div class="search-categories" aria-label="Search categories">
+      <button type="button" class="chip search-category on" data-search-category="players">Players</button>
+      <button type="button" class="chip search-category" data-search-category="teams">Teams</button>
+      <button type="button" class="chip search-category" data-search-category="posts">Posts</button>
+      <button type="button" class="chip search-category" data-search-category="tournaments">Tournaments</button>
+    </div>
+    <div class="category-results" id="categorySearchResults"></div>
     <div class="gamer-search" id="discoverGamerSearch"></div>
     <div class="sample-player-preview">
     <h3 class="th">Player previews</h3><p class="tag">The cards below are illustrative sample data, not live player accounts or verified rankings.</p>
@@ -996,7 +1763,7 @@ body:not(.authenticated) .app-page:not([data-route="home"]){min-height:70vh}
 </section>
 <section class="sec" id="teammates"><h2>Teams &amp; recruitment</h2><p class="sub">Team profiles, recruitment and join requests will be surfaced here when backed by the platform.</p><div class="backend-status"><span class="eyebrow">TEAM DATA IS NOT CONNECTED</span><h3>Team recruitment is not live yet</h3><p>The current Firebase backend has no team, membership or recruitment records. The existing team cards and forms were browser-only examples, so they are not shown as live listings or accepted as submissions.</p><a class="btn alt" href="#/discover">Discover players</a></div><div class="legacy-team-preview" hidden><div class="fr" style="margin:0 0 14px"><button class="btn" id="nbt">Enable nearby search</button><label class="tag" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="vis"> Show my profile to nearby players</label></div><div class="ok" id="nbl" role="status"></div><p class="tag" style="margin:0 0 14px">Exact location is never shared with others. Players can only view an approximate distance when visibility is enabled.</p><div class="squad-filters"><label for="nbg">Game<select id="nbg" aria-label="Game"><option value="">All games</option></select></label><label for="nbr">Preferred role<select id="nbr" aria-label="Preferred role"><option value="">All roles</option></select></label><label for="nbe">Experience<select id="nbe" aria-label="Competitive experience"><option value="">Any experience</option><option value="early">0–2 years</option><option value="mid">3–5 years</option><option value="senior">6+ years</option></select></label><label for="nbs">Region · state<select id="nbs" aria-label="Your state"><option value="">Any state</option></select></label><label for="nbc">Region · city<input id="nbc" placeholder="Any city" aria-label="Your city"></label></div><div class="grid" id="nb"></div><h3 class="th">Teams seeking players</h3><div class="grid" id="tm"></div><div class="ok" id="nbm" role="status"></div><h3 class="th">Create a team</h3><form id="tf"><input required id="tfn" placeholder="Team name" aria-label="Team name"><select required id="tfg" aria-label="Game"><option value="">Choose game</option></select><select required id="tfs" aria-label="State"><option value="">Choose state</option></select><input required id="tfc" placeholder="City" aria-label="City"><input id="tfr" placeholder="Roles needed (e.g. Sniper, IGL)" aria-label="Roles needed"><button class="btn" type="submit">Create team</button></form></div></section>
 
-<section class="sec" id="tournaments"><h2>Tournaments</h2><p class="sub">Tournament listings, registration, brackets and results will appear here when connected to verified event data.</p><div class="backend-status"><span class="eyebrow">TOURNAMENT DATA IS NOT CONNECTED</span><h3>No live events are available</h3><p>Registration, check-in, match results and rankings in the existing prototype were local simulations, not real tournament operations. No entries are being accepted.</p></div><div class="legacy-tournament-preview" id="tg" hidden></div></section>
+<section class="sec" id="tournaments"><div class="tournament-directory-intro"><div><span class="eyebrow">LIVE EVENT DIRECTORY</span><p class="sub">Only public tournaments published by organizers appear here. Demo events and sample registrations are not shown.</p></div><p class="tag tournament-connection" id="tournamentStatus" role="status" aria-live="polite">Connecting to live tournament data...</p></div><form id="tournamentCreateForm" class="tournament-create-form" hidden><h3>Publish a tournament</h3><label>Tournament name<input required id="newTournamentName" maxlength="120"></label><label>Game<select required id="newTournamentGame"><option value="">Choose game</option></select></label><label>Format<select required id="newTournamentFormat"><option value="solo">Solo</option><option value="duo">Duo</option><option value="squad">Squad</option><option value="team">Team</option></select></label><label>Start time<input required id="newTournamentStart" type="datetime-local"></label><label>Registration deadline (optional)<input id="newTournamentDeadline" type="datetime-local"></label><label>Maximum participants<input required id="newTournamentCapacity" type="number" min="2" max="256" value="16"></label><label>Location or online details<input id="newTournamentLocation" maxlength="120" placeholder="Online or venue"></label><label>Prize pool (optional)<input id="newTournamentPrize" maxlength="120"></label><label class="tournament-description">Description<textarea id="newTournamentDescription" maxlength="1200"></textarea></label><button class="btn" type="submit">Publish tournament</button><span class="tag" id="tournamentCreateMessage" role="status"></span></form><div id="liveTournamentList" class="feature-grid" aria-live="polite"></div><div class="legacy-tournament-preview" id="tg" hidden></div></section>
 
 <section class="sec" id="leaderboardsSection"><div class="leaderboard-intro"><span class="eyebrow">COMPETE WITH PROOF</span><h2>Global leaderboards</h2><p class="sub">Rankings will be based on verified competition records, not sample statistics.</p></div><div class="leaderboard-empty"><div class="leaderboard-mark" aria-hidden="true">01</div><div><h3>Rankings are not available yet</h3><p>YT Tech Hub currently stores verified achievement records, but it does not have a global scoring or ranking service. No players are ranked using sample data.</p><a class="btn alt" href="#/achievements">View achievements &amp; verification</a></div></div></section>
 
@@ -1019,20 +1786,50 @@ body:not(.authenticated) .app-page:not([data-route="home"]){min-height:70vh}
     <article class="dashboard-card"><span>GAMES</span><strong id="dashboardGameCount">—</strong><small id="dashboardGames">No connected game profile</small></article>
     <article class="dashboard-card"><span>VERIFIED ACHIEVEMENTS</span><strong id="dashboardAchievementCount">—</strong><small>Approved tournament records</small></article>
   </div>
+  <section class="progression-panel" aria-labelledby="progressionTitle">
+    <div class="progression-heading"><div><p class="eyebrow">PLAYER PROGRESSION</p><h3 id="progressionTitle">Build your practice streak</h3><p class="tag">Set a weekly goal, log practice, and unlock personal milestones.</p></div></div>
+    <div class="progression-stats">
+      <article class="progression-stat"><span>ACTIVE STREAK</span><strong id="progressStreak">0 days</strong><small>Practice on consecutive days</small></article>
+      <article class="progression-stat"><span>THIS WEEK</span><strong id="progressWeek">0 / 5 h</strong><small>Resets every Monday</small></article>
+      <article class="progression-stat"><span>TOTAL PRACTICE</span><strong id="progressTotal">0 h</strong><small><span id="progressSessions">0</span> sessions logged</small></article>
+    </div>
+    <div class="progression-forms">
+      <form id="progressionGoalForm"><label for="weeklyGoalHours">Weekly practice goal (hours)<input id="weeklyGoalHours" type="number" min="1" max="40" step="1" value="5" required></label><button class="btn alt" type="submit">Save goal</button></form>
+      <form id="practiceLogForm"><label for="practiceMinutes">Today's practice (minutes)<input id="practiceMinutes" type="number" min="1" max="600" step="1" placeholder="e.g. 60" required></label><button class="btn" type="submit">Log session</button></form>
+    </div>
+    <div class="progression-meter" role="progressbar" id="progressWeekMeter" aria-label="Weekly practice goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressWeekBar" style="width:0%"></span></div>
+    <p id="progressionStatus" class="gamer-form-status" role="status">Sign in to start tracking your progress.</p>
+    <h4>Milestones</h4><div id="progressionMilestones" class="progression-milestones"></div>
+    <p class="tag">Practice sessions are self-reported and stored only in this browser on this device. They do not affect verified achievements or public rankings.</p>
+  </section>
   <div class="dashboard-next"><div><span class="eyebrow">NEXT STEP</span><h3 id="dashboardNextTitle">Sign in to view your player data</h3><p id="dashboardNextText">Your dashboard only displays information returned for your authenticated Firebase account.</p></div><button class="btn" id="dashboardAction" type="button">Log in</button></div>
   <div class="dashboard-shortcuts"><a href="#/player-hub">Open Gamer ID <span>→</span></a><a href="#/achievements">Manage achievements <span>→</span></a><a href="#/discover">Discover players <span>→</span></a></div>
 </section>
 <section class="sec" id="accountSettings">
   <div class="settings-banner"><p class="eyebrow">ACCOUNT &amp; PRIVACY</p><h2>Settings &amp; account</h2><p class="sub">Manage your YT Tech Hub player profile and sign-in security.</p></div>
   <div class="settings-account-card"><div><span class="eyebrow">FIREBASE ACCOUNT</span><h3 id="settingsAccountLabel">Sign in to manage your account</h3><p id="settingsAccountStatus">Account email, verification and profile controls are available to the signed-in account owner only.</p></div><div class="fr"><button class="btn alt" id="settingsProfile" type="button" hidden>Account security</button><button class="btn alt" id="settingsLogin" type="button">Log in</button></div></div>
-  <div class="settings-privacy-note"><b>Privacy by design</b><p>Real name, age, phone number, contact email and precise location stay in your private Firebase account. Only the fields chosen for your public Gamer ID profile are searchable.</p></div>
+  <div class="settings-privacy-note">
+    <b>Privacy by design</b>
+    <p>Real name, age, phone number, contact email and precise location stay private. Choose who can see your posts and activity.</p>
+    <div class="privacy-control">
+      <label>Profile visibility<select id="profileVisibilitySetting"><option value="public">Public</option><option value="friends">Friends only</option><option value="private">Private</option></select></label>
+      <button class="btn" type="button" id="saveProfileVisibility">Save privacy</button>
+    </div>
+    <p id="privacySaveStatus" class="gamer-form-status" role="status"></p>
+  </div>
+  <div class="settings-privacy-note">
+    <b>Blocked users</b>
+    <p>Blocked users cannot start conversations or interact with you in this browser profile.</p>
+    <div class="lf"><input id="blockUserName" maxlength="80" placeholder="Enter player name"><button class="btn alt" type="button" id="blockUserButton">Block user</button></div>
+    <div class="blocked-list" id="blockedUserList"></div>
+  </div>
 </section>
 <section id="join">
 <h2>Build your profile as a competitive player</h2>
 <p class="sub">Document your achievements and let teams and organizations discover your talent.</p>
 <form id="f">
-<label class="ph2"><span id="pv" class="av pv">+</span><span>Choose your photo (face)</span><input class="sr" id="pf2" type="file" accept="image/*"></label><input required id="gtg" maxlength="20" autocapitalize="characters" placeholder="Gamer tag (your eSports name, e.g. AKHIL_X)" aria-label="Gamer tag"><input required id="fn" placeholder="Real name (e.g. Akhil Thakur)" aria-label="Real name"><input required id="fg" placeholder="Game ID (in-game)" aria-label="Game ID"><select required id="jgn" aria-label="Gender"><option value="">Choose gender</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select><input type="number" required id="jag" min="16" max="60" placeholder="Age (16+ only)" aria-label="Age">
-<select required id="jg" aria-label="Primary game"><option value="">Choose primary game</option></select><select id="jpreferredGames" multiple size="4" aria-label="Additional preferred games (hold Ctrl or Command to select up to five total)"></select><select required id="jcountry" aria-label="Country"><option value="">Choose country</option></select><input id="jcountryOther" maxlength="80" placeholder="Enter your country or region" aria-label="Country or region" hidden>
+<label class="ph2"><span id="pv" class="av pv">+</span><span>Choose your photo (face)</span><input class="sr" id="pf2" type="file" accept="image/*"></label><input required id="gtg" maxlength="20" autocapitalize="characters" placeholder="Gamer tag (your eSports name, e.g. AKHIL_X)" aria-label="Gamer tag"><input required id="fn" placeholder="Real name (e.g. Akhil Thakur)" aria-label="Real name"><input id="fg" maxlength="80" placeholder="Legacy primary game ID (optional)" aria-label="Legacy primary game ID"><select required id="jgn" aria-label="Gender"><option value="">Choose gender</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select><input type="number" required id="jag" min="16" max="60" placeholder="Age (16+ only)" aria-label="Age">
+<select required id="jg" aria-label="Primary game"><option value="">Choose primary game</option></select><select id="jpreferredGames" multiple size="4" aria-label="Additional preferred games (hold Ctrl or Command to select up to five total)"></select><p class="tag game-account-hint">Your YT Gamer ID works across all games. Add your separate in-game handle for each selected title.</p><div id="gameAccountsFields" class="game-account-fields"></div><select required id="jcountry" aria-label="Country"><option value="">Choose country</option></select><input id="jcountryOther" maxlength="80" placeholder="Enter your country or region" aria-label="Country or region" hidden>
 <select required id="jl" aria-label="Level"><option value="">Choose level</option><option>Beginner</option><option>Amateur</option><option>Semi-pro</option><option>Pro</option></select><input id="jr" placeholder="Role (e.g. Duelist, Sniper, IGL)" aria-label="Role"><div class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#iph"/></svg><input type="tel" required id="jp" inputmode="numeric" maxlength="10" placeholder="Phone number (10 digits)" aria-label="Phone"></div><div class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#iem"/></svg><input type="email" required id="je" placeholder="Gmail" aria-label="Gmail"></div><select required id="js" aria-label="State"><option value="">Choose state</option></select><input required id="jc" placeholder="City" aria-label="City"><input id="jt" placeholder="Team name (if any)" aria-label="Team">
 <input id="jinstagram" type="url" placeholder="Instagram profile link (optional)" aria-label="Instagram profile link"><input id="jyoutube" type="url" placeholder="YouTube channel link (optional)" aria-label="YouTube channel link"><input id="jtwitch" type="url" placeholder="Twitch channel link (optional)" aria-label="Twitch channel link"><input id="jteamHistory" placeholder="Previous teams, separated by commas (optional)" aria-label="Team history"><input id="jhighlight" type="url" placeholder="Gaming highlight link (optional)" aria-label="Gaming highlight link"><select id="jpv" aria-label="Profile visibility"><option value="public">Public profile</option><option value="private">Private profile</option></select>
 <input type="number" min="2000" max="2026" placeholder="Which year did you start playing? (e.g. 2020)" id="jy" aria-label="Start year"><textarea rows="3" placeholder="Experience, skills, tournaments and achievements" id="jb" aria-label="Achievements"></textarea><button class="btn" type="submit">Submit profile</button>
@@ -1041,7 +1838,7 @@ body:not(.authenticated) .app-page:not([data-route="home"]){min-height:70vh}
 </section>
 <section class="sec" id="achievementProof">
 <h2>Achievement proof &amp; verification</h2>
-<p class="sub">Submit competition details and supporting evidence for review. This workflow depends on the deployed Firebase Functions, Storage, and Firestore configuration in the project.</p>
+<p class="sub">Submit competition details, an evidence image, and an optional public certificate or tournament-results link for reviewer verification. PDFs are not uploaded; link to the organizer's certificate page instead.</p>
 <p class="tag" id="achievementLoginHint">Log in to submit evidence and review your verification status. <button class="btn alt" id="achievementLogin" type="button">Log in</button></p>
 <form id="achievementForm" hidden>
 <input id="achievementTournament" required maxlength="120" minlength="3" placeholder="Tournament name" aria-label="Tournament name">
@@ -1050,6 +1847,7 @@ body:not(.authenticated) .app-page:not([data-route="home"]){min-height:70vh}
 <input id="achievementOrganizer" maxlength="120" placeholder="Organizer (optional)" aria-label="Organizer">
 <label class="tag" for="achievementDate">Tournament date</label><input id="achievementDate" type="date" required aria-label="Tournament date">
 <textarea id="achievementDetails" rows="3" maxlength="1200" placeholder="Additional details (optional)" aria-label="Additional details"></textarea>
+<input id="achievementCertificateUrl" type="url" maxlength="500" placeholder="Official certificate or tournament-results URL (optional)" aria-label="Certificate or tournament results URL">
 <label class="tag" for="achievementEvidence">Evidence image (JPEG, PNG, or WebP; maximum 10 MB)</label><input id="achievementEvidence" type="file" accept="image/jpeg,image/png,image/webp" required aria-label="Evidence image">
 <button class="btn" id="achievementSubmit" type="submit">Upload evidence and submit</button>
 <div class="ok" id="achievementMessage" role="status"></div>
@@ -1061,7 +1859,7 @@ body:not(.authenticated) .app-page:not([data-route="home"]){min-height:70vh}
 </section>
 </section>
 </main>
-<footer><div class="fg"><div><div class="logo" role="img" aria-label="YT Tech Hub"><svg class="lm" aria-hidden="true"><use href="#ymark"/></svg></div><p>A professional platform connecting esports players, teams, and organizations.</p></div><div><b>Explore</b><a href="#games">Games</a><a href="#players">Players</a><a href="#feed">Community</a></div><div><b>Organizations</b><a href="#orgs">Scouting</a><a href="#join">For players</a></div></div><p class="cp">© 2026 YT Tech Hub. Sample data is clearly marked throughout the prototype.</p></footer>
+<footer><div class="fg"><div><div class="logo" role="img" aria-label="Ykee.techhub"><svg class="lm" aria-hidden="true"><use href="#ymark"/></svg></div><p>A competitive community for esports players, teams and tournament organizers.</p></div><div><b>Explore</b><a href="#/tournaments">Tournaments</a><a href="#/leaderboards">Leaderboard</a><a href="#/community">Gaming community</a></div><div><b>Platform</b><a href="#/classic-home">About</a><a href="#/achievements">Achievements</a><a href="#/sponsors">Contact &amp; partnerships</a><a href="#/settings">Privacy &amp; account settings</a></div></div><p class="cp">© 2026 Ykee.techhub. Tournament and ranking data appears when connected.</p></footer>
 </div>
 
 <div class="tabs" id="tb" role="navigation" aria-label="App"></div>
@@ -1144,7 +1942,7 @@ function firebaseErrorMessage(error){
         'auth/weak-password':'Choose a stronger password (at least 6 characters).',
         'auth/network-request-failed':'Network error. Check your connection and try again.',
         'auth/requires-recent-login':'For security, sign in again before deleting your account.',
-        'permission-denied':'Firestore denied access. Check the users collection security rules.'
+        'permission-denied':'Firebase denied access. Check your account permissions and Firestore rules.'
     };
     return messages[error&&error.code]||(error&&error.message)||'An unexpected Firebase error occurred.';
 }
@@ -1226,6 +2024,7 @@ $('fn').required=false;$('fn').placeholder='Real name (optional)';
 $('jb').maxLength=240;$('jy').max=new Date().getFullYear();
 games.forEach(function(g){var o=document.createElement("option");o.textContent=g;$("g").appendChild(o)});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function safeHttpsUrl(value){if(typeof value!=='string')return '';try{var url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:''}catch(error){return ''}}
 function render(){
  var q=$("q").value.toLowerCase(),g=$("g").value,s=$("s").value,gf=$("gf").value;
  var L=P.filter(function(p){return (!g||p.g===g)&&(!gf||p.gd===gf)&&(p.n+p.t).toLowerCase().indexOf(q)>-1});
@@ -1280,36 +2079,89 @@ $("d").addEventListener("click",function(e){if(e.target===$("d"))$("d").close()}
 ["q","g","gf","s"].forEach(function(i){$(i).addEventListener("input",render)});
 $("f").addEventListener("submit",submitProfile);
 var fl={};
-window.follow=function(i){fl[i]=!fl[i];var b=$('fb');b.querySelector('span').textContent=fl[i]?'Following':'Follow';b.classList.toggle('on',!!fl[i]);b.setAttribute('aria-pressed',fl[i]?'true':'false')};
+window.follow=function(i){fl[i]=!fl[i];var b=$('fb');b.querySelector('span').textContent=fl[i]?'Following':'Follow';b.classList.toggle('on',!!fl[i]);b.setAttribute('aria-pressed',fl[i]?'true':'false');if(fl[i]&&typeof addNotification==='function')addNotification('follow',P[i].n+' started following you.',i>0?'#/discover':'#/player-hub')};
 window.dm=function(n){$('dmm').textContent='Message sent to '+n+' (demo).'};
 var IC={c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7h11a4.5 4.5 0 0 1 4.4 3.6l.9 4.6a2.6 2.6 0 0 1-4.5 2.1L16.6 15H7.4l-1.7 2.3a2.6 2.6 0 0 1-4.5-2.1l.9-4.6A4.5 4.5 0 0 1 6.5 7z"/><path d="M7.5 9.5v3M6 11h3"/><circle cx="15.5" cy="10.3" r=".7"/><circle cx="17.6" cy="12" r=".7"/></svg>',p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h5M8.5 14v4"/><rect x="17.5" y="5" width="4.5" height="14" rx="1"/><circle cx="19.75" cy="8.5" r=".8"/><path d="M18.8 16h1.9"/></svg>',m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="6"/><path d="M12 2.5V9M6 9.5h12"/><rect x="11" y="4.5" width="2" height="3" rx="1"/></svg>'};
-var POSTS=[{i:0,t:'Final circle of BGMI Pro Series. Champion!',c:[['Vyra','GG, strong finish']]},{i:1,t:'Ranked grind tonight: five aces.',c:[]},{i:2,t:'The Premier League trophy is coming home.',c:[['Zoya','Well played!']]},{i:3,t:"Women's series MVP. Thanks, team!",c:[]}];
+var POSTS=[
+ {i:0,kind:'Match update',category:'match',t:'Final circle of BGMI Pro Series. Champion!',c:[['Vyra','GG, strong finish']]},
+ {i:1,kind:'Match update',category:'match',t:'Ranked grind tonight: five aces. Working on rotations and late-game positioning.',c:[]},
+ {i:2,kind:'Career update',category:'career',t:'The Premier League trophy is coming home. Next target: a consistent LAN finish.',c:[['Zoya','Well played!']]},
+ {i:3,kind:'Career update',category:'career',t:"Women's series MVP. Thanks to the team and coaches for a strong season.",c:[]}
+];
+try{
+ var savedIndexes=JSON.parse(localStorage.getItem('ytSavedPosts')||'[]');
+ if(Array.isArray(savedIndexes))POSTS.forEach(function(post,index){post.saved=savedIndexes.indexOf(index)!==-1});
+}catch(error){console.warn('Could not load saved posts',error)}
+var activeFeedFilter='all';
 function renderPosts(){
- $('pf').innerHTML=POSTS.map(function(o,k){
+ var visible=POSTS.map(function(post,index){return {post:post,index:index}}).filter(function(item){
+  if(activeFeedFilter==='all')return true;
+  if(activeFeedFilter==='video')return item.post.category==='video'||item.post.mediaType==='video';
+  return item.post.category===activeFeedFilter;
+ });
+ $('pf').innerHTML=visible.length?visible.map(function(item){
+  var o=item.post,k=item.index;
   var p=Number.isInteger(o.i)?P[o.i]:null,author=o.author||(p&&p.n)||'Player',game=p&&p.g;
   var media=o.media?(o.mediaType==='video'?'<video class="composer-preview" controls playsinline src="'+o.media+'"></video>':'<img class="composer-preview" alt="Post attachment" src="'+o.media+'">'):p?'<div class="post-context"><span>Player update</span><b>'+esc(p.ach[0][0])+'</b></div>':'';
-  return '<article class="post"><div class="ph"><div class="post-user"><div class="av" style="background:'+(p?p.col:'var(--panel)')+'">'+init(author)+'</div><div><b>'+esc(author)+'</b><div class="tag">'+esc(game||o.kind||'Community post')+'</div></div></div></div>'+media+'<div class="act"><button class="lk'+(o.on?' liked':'')+'" data-k="'+k+'" aria-label="Like">'+IC.c+'<span>'+(o.on?'1':'Like')+'</span></button><button class="cmt" data-k="'+k+'" aria-label="Comment">'+IC.p+'<span>'+o.c.length+'</span></button><button class="shr" data-k="'+k+'" aria-label="Share">'+IC.m+'<span>Share</span></button><button class="post-save" data-k="'+k+'" aria-pressed="'+(o.saved?'true':'false')+'"><span>'+(o.saved?'Saved':'Save')+'</span></button></div><div class="cm"><p><b>'+esc(author)+'</b> '+esc(o.t)+'</p>'+o.c.map(function(c){return '<p><b>'+esc(c[0])+'</b> '+esc(c[1])+'</p>'}).join('')+'</div><div class="ci"><input aria-label="Comment" placeholder="Write a comment"><button class="btn cb" data-k="'+k+'">Post</button></div></article>'
- }).join('');
+  var category=o.category||(o.mediaType==='video'?'video':'career');
+  return '<article class="post"><div class="ph"><div class="post-user"><div class="av" style="background:'+(p?p.col:'var(--panel)')+'">'+init(author)+'</div><div><b>'+esc(author)+'</b><div class="tag">'+esc(game||o.kind||'Community post')+'</div></div></div></div><div class="cm"><span class="post-type '+esc(category)+'">'+esc(o.kind||category)+'</span></div>'+media+'<div class="act"><button class="lk'+(o.on?' liked':'')+'" data-k="'+k+'" aria-label="Like">'+IC.c+'<span>'+(o.on?'1':'Like')+'</span></button><button class="cmt" data-k="'+k+'" aria-label="Comment">'+IC.p+'<span>'+o.c.length+'</span></button><button class="shr" data-k="'+k+'" aria-label="Share">'+IC.m+'<span>Share</span></button><button class="post-save" data-k="'+k+'" aria-pressed="'+(o.saved?'true':'false')+'"><span>'+(o.saved?'Saved':'Save')+'</span></button><button class="post-report" data-k="'+k+'">Report</button></div><div class="cm"><p><b>'+esc(author)+'</b> '+esc(o.t)+'</p>'+o.c.map(function(c){return '<p><b>'+esc(c[0])+'</b> '+esc(c[1])+'</p>'}).join('')+'</div><div class="ci"><input aria-label="Comment" placeholder="Write a comment"><button class="btn cb" data-k="'+k+'">Post</button></div></article>'
+ }).join(''):'<p class="empty-state"><b>No posts in this view</b><br>Choose another feed filter or create a new post.</p>';
+ renderHomeHighlights();
+}
+function renderHomeHighlights(){
+ var target=$('homeHighlights');
+ if(!target)return;
+ target.innerHTML=POSTS.slice(0,3).map(function(post){
+  var author=post.author||(P[post.i]&&P[post.i].n)||'Player';
+  return '<a class="home-highlight" href="#/feed"><span class="home-highlight-meta">'+esc(author)+' · '+esc(post.kind||(P[post.i]&&P[post.i].g)||'Community post')+'</span><strong>'+esc(post.t)+'</strong></a>';
+ }).join('')||'<p class="tag">No community posts yet.</p>';
 }
 function renderSavedPosts(){
  var saved=POSTS.map(function(post,index){return{post:post,index:index}}).filter(function(item){return item.post.saved});
- $('savedPostList').innerHTML=saved.length?saved.map(function(item){var author=item.post.author||(P[item.post.i]&&P[item.post.i].n)||'Player';return '<article class="message-card"><span><b>'+esc(author)+'</b><small>'+esc(item.post.t)+'</small></span><button class="btn alt" type="button" data-unsave="'+item.index+'">Remove</button></article>'}).join(''):'<p class="empty-state">No saved posts yet. Save a post from the feed to keep it here for this session.</p>';
+ $('savedPostList').innerHTML=saved.length?saved.map(function(item){var author=item.post.author||(P[item.post.i]&&P[item.post.i].n)||'Player';return '<article class="message-card"><span><b>'+esc(author)+'</b><small>'+esc(item.post.t)+'</small></span><button class="btn alt" type="button" data-unsave="'+item.index+'">Remove</button></article>'}).join(''):'<p class="empty-state">No saved posts yet. Save a post from the feed to keep it on this device.</p>';
+}
+function persistSavedPosts(){
+ var indexes=POSTS.map(function(post,index){return post.saved?index:-1}).filter(function(index){return index!==-1});
+ try{localStorage.setItem('ytSavedPosts',JSON.stringify(indexes))}catch(error){console.warn('Could not persist saved posts',error)}
 }
 renderPosts();
 renderSavedPosts();
+document.querySelectorAll('[data-feed-filter]').forEach(function(button){
+ button.addEventListener('click',function(){
+  activeFeedFilter=button.dataset.feedFilter;
+  document.querySelectorAll('[data-feed-filter]').forEach(function(tab){
+   var selected=tab===button;
+   tab.classList.toggle('on',selected);
+   tab.setAttribute('aria-selected',selected?'true':'false');
+  });
+  renderPosts();
+ });
+});
+function syncFeedComposer(){
+ var avatar=$('feedComposerAvatar');
+ if(!avatar)return;
+ var gamer=U&&U.gamerProfile;
+ var initials=gamer&&gamer.gamerTag?gamer.gamerTag.slice(0,2).toUpperCase():U?'YOU':'YT';
+ avatar.textContent=initials;
+}
+syncFeedComposer();
+$('feedComposerPrompt').addEventListener('click',openPostComposer);
+$('feedComposerAction').addEventListener('click',openPostComposer);
 $('pf').addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
  var k=+b.dataset.k,o=POSTS[k];
- if(b.classList.contains('lk')){o.on=!o.on;b.classList.toggle('liked',o.on);b.querySelector('span').textContent=o.on?'1':'Like'}
+ if(b.classList.contains('lk')){o.on=!o.on;b.classList.toggle('liked',o.on);b.querySelector('span').textContent=o.on?'1':'Like';if(o.on&&typeof addNotification==='function')addNotification('like','Someone liked your post.', '#/feed')}
  else if(b.classList.contains('cmt')){b.closest('.post').querySelector('.ci input').focus()}
- else if(b.classList.contains('post-save')){o.saved=!o.saved;b.setAttribute('aria-pressed',o.saved?'true':'false');b.querySelector('span').textContent=o.saved?'Saved':'Save';renderSavedPosts()}
+ else if(b.classList.contains('post-save')){o.saved=!o.saved;b.setAttribute('aria-pressed',o.saved?'true':'false');b.querySelector('span').textContent=o.saved?'Saved':'Save';renderSavedPosts();persistSavedPosts()}
+ else if(b.classList.contains('post-report'))openContentReport('post',k,o.t)
  else if(b.classList.contains('shr')){var t=b.querySelector('span'),u=location.href,rs2=function(m){t.textContent=m;setTimeout(function(){t.textContent='Share'},2000)};if(navigator.share){navigator.share({title:'YT Tech Hub',url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){rs2('Link copied')},function(){rs2('Copy failed')})}else{rs2('Copy the page link')}}
- else if(b.classList.contains('cb')){var inp=b.previousElementSibling,v=inp.value.trim();if(!v)return;o.c.push(['You',v]);var pn=b.closest('.post');pn.querySelector('.cm').insertAdjacentHTML('beforeend','<p><b>You</b> '+esc(v)+'</p>');pn.querySelector('.cmt span').textContent=o.c.length;inp.value=''}
+ else if(b.classList.contains('cb')){var inp=b.previousElementSibling,v=inp.value.trim();if(!v)return;o.c.push(['You',v]);var pn=b.closest('.post');pn.querySelector('.cm').insertAdjacentHTML('beforeend','<p><b>You</b> '+esc(v)+'</p>');pn.querySelector('.cmt span').textContent=o.c.length;inp.value='';if(typeof addNotification==='function')addNotification('comment','You commented on a community post.','#/feed') }
 });
 $('savedPostList').addEventListener('click',function(event){
  var button=event.target.closest('[data-unsave]');if(!button)return;
  var post=POSTS[+button.dataset.unsave];if(post)post.saved=false;
  renderPosts();renderSavedPosts();
+ persistSavedPosts();
 });
 $('st').innerHTML=P.map(function(p,i){return '<button class="sb" data-i="'+i+'"><span class="av" style="background:'+p.col+'">'+init(p.n)+'</span><span class="sb-name">'+esc(p.n)+'</span><small>'+esc(p.g)+' · '+esc(p.r)+'</small></button>'}).join('');
 $('st').addEventListener('click',function(e){var b=e.target.closest('.sb');if(!b)return;var p=P[+b.dataset.i];$('m').innerHTML='<button class="x" aria-label="Close" onclick="d.close()">×</button><div class="clip" style="background:linear-gradient(135deg,'+p.col+',#14161f);border-radius:12px;height:260px">'+esc(p.n)+'<br>'+esc(p.ach[0][1])+': '+esc(p.ach[0][0])+'</div>';$('d').showModal()});
@@ -1322,7 +2174,7 @@ function applyAuthenticatedLayout(signedIn){
  document.body.classList.toggle('authenticated',!!signedIn);
  if(signedIn){window.scrollTo(0,0)}
 }
-function setU(u,closeDialog){if(u)u.role=u.role||ROLE||'Player';else{if($('f'))$('f').reset();IMG=null;if($('pv')){$('pv').style.background='';$('pv').textContent='+'}}U=u;au();applyAuthenticatedLayout(!!u);syncAchievementAccess(fbAuth&&fbAuth.currentUser);if(typeof renderPlayerDashboard==='function')renderPlayerDashboard(u);if(typeof renderAccountSettings==='function')renderAccountSettings(u);if(closeDialog!==false)d.close()}
+function setU(u,closeDialog){if(u)u.role=u.role||ROLE||'Player';else{if($('f'))$('f').reset();IMG=null;if($('pv')){$('pv').style.background='';$('pv').textContent='+'}}U=u;au();applyAuthenticatedLayout(!!u);syncAchievementAccess(fbAuth&&fbAuth.currentUser);if(typeof syncFeedComposer==='function')syncFeedComposer();if(typeof renderPlayerDashboard==='function')renderPlayerDashboard(u);if(typeof renderAccountSettings==='function')renderAccountSettings(u);if(typeof renderLiveTournaments==='function')renderLiveTournaments();if(closeDialog!==false)d.close()}
 $('au').addEventListener('click',async function(){if(U){try{await fbSignOut()}catch(error){openLogin();$('lx').textContent='Sign out failed: '+firebaseErrorMessage(error)}}else openLogin()});
 function achievementDateLabel(value){
     if(value&&typeof value.toDate==='function')return value.toDate().toLocaleDateString();
@@ -1353,8 +2205,8 @@ async function refreshOwnAchievements(sdk,user){
         submissions.sort(function(a,b){return (b.createdAt&&b.createdAt.seconds||0)-(a.createdAt&&a.createdAt.seconds||0)});
         if(!submissions.length){list.innerHTML='<p class="tag">No achievement submissions yet.</p>';return}
         var cards=await Promise.all(submissions.map(async function(item){
-            var url=await achievementEvidenceUrl(sdk,item.evidencePath);
-            return {status:item.status,html:'<article class="achievement-card"><span class="achievement-status '+esc(item.status)+'">'+esc(item.status)+'</span><h3>'+esc(item.tournamentName)+'</h3><p>'+esc(item.game)+' · '+esc(item.placement)+'</p><p>'+esc(achievementDateLabel(item.eventDate))+(item.organizer?' · '+esc(item.organizer):'')+'</p>'+(item.details?'<p>'+esc(item.details)+'</p>':'')+(item.reviewNote?'<p><b>Reviewer note:</b> '+esc(item.reviewNote)+'</p>':'')+(url?'<a class="achievement-evidence" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View evidence image</a>':'<p class="tag">Evidence preview unavailable.</p>')+'</article>'};
+            var url=await achievementEvidenceUrl(sdk,item.evidencePath),certificateUrl=safeHttpsUrl(item.certificateUrl);
+            return {status:item.status,html:'<article class="achievement-card"><span class="achievement-status '+esc(item.status)+'">'+esc(item.status)+'</span><h3>'+esc(item.tournamentName)+'</h3><p>'+esc(item.game)+' · '+esc(item.placement)+'</p><p>'+esc(achievementDateLabel(item.eventDate))+(item.organizer?' · '+esc(item.organizer):'')+'</p>'+(item.details?'<p>'+esc(item.details)+'</p>':'')+(item.reviewNote?'<p><b>Reviewer note:</b> '+esc(item.reviewNote)+'</p>':'')+(url?'<a class="achievement-evidence" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View evidence image</a>':'<p class="tag">Evidence preview unavailable.</p>')+(certificateUrl?'<p><a class="achievement-evidence" href="'+esc(certificateUrl)+'" target="_blank" rel="noopener noreferrer">Open certificate or results page</a></p>':'')+'</article>'};
         }));
         var verified=cards.filter(function(item){return item.status==='verified'}),unverified=cards.filter(function(item){return item.status!=='verified'});
         list.innerHTML=(verified.length?'<section class="achievement-group"><h4 class="achievement-group-title">Verified achievements</h4><div class="achievement-grid">'+verified.map(function(item){return item.html}).join('')+'</div></section>':'')+
@@ -1378,8 +2230,8 @@ async function refreshReviewerQueue(sdk){
         submissions.sort(function(a,b){return (a.createdAt&&a.createdAt.seconds||0)-(b.createdAt&&b.createdAt.seconds||0)});
         if(!submissions.length){list.innerHTML='<p class="tag">No pending submissions.</p>';return}
         var cards=await Promise.all(submissions.map(async function(item){
-            var url=await achievementEvidenceUrl(sdk,item.evidencePath);
-            return '<article class="achievement-card" data-submission-id="'+esc(item.id)+'"><span class="achievement-status pending">pending</span><h3>'+esc(item.tournamentName)+'</h3><p>'+esc(item.game)+' · '+esc(item.placement)+'</p><p>Player: '+esc(item.ownerUid)+'</p><p>'+esc(achievementDateLabel(item.eventDate))+(item.organizer?' · '+esc(item.organizer):'')+'</p>'+(item.details?'<p>'+esc(item.details)+'</p>':'')+(url?'<a class="achievement-evidence" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Review evidence image</a>':'<p class="tag">Evidence image unavailable.</p>')+'<div class="review-controls"><textarea maxlength="1000" aria-label="Reviewer note" placeholder="Reviewer note (required when rejecting)"></textarea><div class="fr"><button class="btn" type="button" data-decision="verified">Verify</button><button class="btn alt" type="button" data-decision="rejected">Reject</button></div></div></article>';
+            var url=await achievementEvidenceUrl(sdk,item.evidencePath),certificateUrl=safeHttpsUrl(item.certificateUrl);
+            return '<article class="achievement-card" data-submission-id="'+esc(item.id)+'"><span class="achievement-status pending">pending</span><h3>'+esc(item.tournamentName)+'</h3><p>'+esc(item.game)+' · '+esc(item.placement)+'</p><p>Player: '+esc(item.ownerUid)+'</p><p>'+esc(achievementDateLabel(item.eventDate))+(item.organizer?' · '+esc(item.organizer):'')+'</p>'+(item.details?'<p>'+esc(item.details)+'</p>':'')+(url?'<a class="achievement-evidence" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Review evidence image</a>':'<p class="tag">Evidence image unavailable.</p>')+(certificateUrl?'<p><a class="achievement-evidence" href="'+esc(certificateUrl)+'" target="_blank" rel="noopener noreferrer">Review certificate or results page</a></p>':'')+'<div class="review-controls"><textarea maxlength="1000" aria-label="Reviewer note" placeholder="Reviewer note (required when rejecting)"></textarea><div class="fr"><button class="btn" type="button" data-decision="verified">Verify</button><button class="btn alt" type="button" data-decision="rejected">Reject</button></div></div></article>';
         }));
         list.innerHTML=cards.join('');
     }catch(error){
@@ -1421,14 +2273,19 @@ async function validateAchievementEvidence(file){
 }
 function validateAchievementForm(){
     var tournament=$('achievementTournament').value.trim(),game=$('achievementGame').value.trim(),placement=$('achievementPlacement').value.trim();
-    var organizer=$('achievementOrganizer').value.trim(),eventDate=$('achievementDate').value,details=$('achievementDetails').value.trim();
+    var organizer=$('achievementOrganizer').value.trim(),eventDate=$('achievementDate').value,details=$('achievementDetails').value.trim(),certificateUrl=$('achievementCertificateUrl').value.trim();
     if(tournament.length<3||tournament.length>120)throw new Error('Tournament name must be between 3 and 120 characters.');
     if(!game||game.length>60)throw new Error('Enter a game name of at most 60 characters.');
     if(!placement||placement.length>80)throw new Error('Placement or award must be at most 80 characters.');
     if(organizer.length>120||details.length>1200)throw new Error('Organizer or details exceed the allowed length.');
+    if(certificateUrl){
+        var certificate;
+        try{certificate=new URL(certificateUrl)}catch(error){throw new Error('Certificate link must be a valid HTTPS URL.')}
+        if(certificate.protocol!=='https:'||certificate.username||certificate.password)throw new Error('Certificate link must be a public HTTPS URL.');
+    }
     var dateValue=new Date(eventDate+'T00:00:00.000Z');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(eventDate)||Number.isNaN(dateValue.getTime())||dateValue.toISOString().slice(0,10)!==eventDate||eventDate>new Date().toISOString().slice(0,10))throw new Error('Enter a valid tournament date that is not in the future.');
-    return {tournamentName:tournament,game:game,placement:placement,organizer:organizer,eventDate:eventDate,details:details};
+    return {tournamentName:tournament,game:game,placement:placement,organizer:organizer,eventDate:eventDate,details:details,certificateUrl:certificateUrl};
 }
 async function submitAchievement(event){
     event.preventDefault();
@@ -1568,6 +2425,28 @@ function rtx(p){return p.rt?p.rt+'/100<i class="pw"><u style="width:'+p.rt+'%"><
 function wx(p){return p.rt?p.w+'%':'-'}
 function avh(p){return p.img?'<div class="av" style="background:url('+"'"+p.img+"'"+') center/cover"></div>':'<div class="av" style="background:'+p.col+'">'+init(p.n)+'</div>'}
 $('pf2').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=c.height=160;var s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);IMG=c.toDataURL('image/jpeg',.8);$('pv').style.background='url('+IMG+') center/cover';$('pv').textContent=''};im.src=r.result};r.readAsDataURL(f)});
+function selectedProfileGames(){
+    var preferred=Array.from($('jpreferredGames').selectedOptions).map(function(option){return option.value});
+    var primary=$('jg').value,index=preferred.indexOf(primary);
+    if(primary&&index===-1)preferred.unshift(primary);
+    else if(index>0){preferred.splice(index,1);preferred.unshift(primary)}
+    return preferred.slice(0,5);
+}
+function currentGameAccounts(){
+    var accounts={};
+    document.querySelectorAll('#gameAccountsFields [data-game-account]').forEach(function(input){
+        if(input.value.trim())accounts[input.dataset.gameAccount]=input.value.trim();
+    });
+    return accounts;
+}
+function renderGameAccountFields(selectedGames,accounts,legacyId,primaryGame){
+    var gamesForFields=Array.isArray(selectedGames)&&selectedGames.length?selectedGames.slice():selectedProfileGames();
+    var values=accounts&&typeof accounts==='object'?Object.assign({},accounts):currentGameAccounts();
+    if(legacyId&&primaryGame&&!values[primaryGame])values[primaryGame]=legacyId;
+    $('gameAccountsFields').innerHTML=gamesForFields.length?gamesForFields.map(function(game,index){
+        return '<label for="gameAccount'+index+'">'+esc(game)+' in-game handle / ID<input id="gameAccount'+index+'" data-game-account="'+esc(game)+'" maxlength="80" value="'+esc(values[game]||'')+'" placeholder="Your '+esc(game)+' account"></label>';
+    }).join(''):'<p class="tag">Choose your primary game to add a game-specific ID.</p>';
+}
 function populateGamerProfileEditor(profile){
     if(!profile)return;
     var gamer=profile.gamerProfile||{};
@@ -1577,6 +2456,7 @@ function populateGamerProfileEditor(profile){
     $('jcountryOther').value=gamer.countryCode==='OTH'?gamer.country||'':'';
     $('jcountryOther').hidden=$('jcountry').value!=='OTH';
     Array.from($('jpreferredGames').options).forEach(function(option){option.selected=Array.isArray(gamer.preferredGames)&&gamer.preferredGames.indexOf(option.value)!==-1});
+    renderGameAccountFields(gamer.preferredGames||[],gamer.gameAccounts,gamer.gameId||profile.gid,profile.g);
     $('jinstagram').value=(gamer.socialLinks&&gamer.socialLinks.instagram)||'';
     $('jyoutube').value=(gamer.socialLinks&&gamer.socialLinks.youtube)||'';
     $('jtwitch').value=(gamer.socialLinks&&gamer.socialLinks.twitch)||'';
@@ -1601,6 +2481,24 @@ function renderPublicGamerProfile(profile){
     var date=gamerDate(profile.joinedAt);
     $('m').innerHTML='<button class="x" aria-label="Close" onclick="d.close()">×</button><div class="public-gamer-profile"><div class="public-gamer-heading">'+gamerAvatarMarkup(profile,64)+'<div><h3>'+esc(profile.gamerTag||'Gamer')+'</h3><p>'+esc(profile.country||'')+(profile.currentTeam?' · '+esc(profile.currentTeam):'')+'</p></div></div><div class="public-gamer-id">'+esc(profile.gamerId)+'</div><span class="verification-badge '+(profile.verificationStatus==='verified'?'verified':profile.verificationStatus==='pending'?'pending':'')+'">'+esc(profile.verificationStatus||'unverified')+'</span>'+(profile.bio?'<p>'+esc(profile.bio)+'</p>':'')+'<div class="row"><span>Games</span><b>'+esc((profile.preferredGames||[]).join(', ')||'Not listed')+'</b></div><div class="row"><span>Gaming ID</span><b>'+esc(profile.gameId||'Not listed')+'</b></div><div class="row"><span>Player role</span><b>'+esc(profile.playerRole||'Not listed')+'</b></div><div class="row"><span>Experience</span><b>'+(profile.experienceStartYear?esc(String(new Date().getFullYear()-profile.experienceStartYear))+' years':'Not listed')+'</b></div>'+(profile.currentTeam?'<div class="row"><span>Current team</span><b>'+esc(profile.currentTeam)+'</b></div>':'')+(Array.isArray(profile.teamHistory)&&profile.teamHistory.length?'<div class="row"><span>Previous teams</span><b>'+esc(profile.teamHistory.join(', '))+'</b></div>':'')+(date?'<div class="row"><span>Joined</span><b>'+esc(date)+'</b></div>':'')+(profile.highlightUrl?'<a href="'+esc(profile.highlightUrl)+'" target="_blank" rel="noopener noreferrer">Watch gaming highlight</a>':'')+(social?'<div class="public-gamer-links">'+social+'</div>':'')+'<div><h4>Verified achievements</h4>'+(achievements.length?achievements.map(function(item){return '<article class="gamer-achievement"><b>'+esc(item.tournamentName)+'</b><span>'+esc(item.game)+' · '+esc(item.placement)+' · '+esc(item.eventDate)+'</span></article>'}).join(''):'<p class="tag">No verified achievements listed.</p>')+'</div><p class="tag">Only information chosen for this public profile is shown. Private account details are not included.</p></div>';
     $('d').showModal();
+}
+function renderPublicGameAccounts(profile){
+    var accounts=profile.gameAccounts&&typeof profile.gameAccounts==='object'?profile.gameAccounts:{};
+    var entries=(profile.preferredGames||[]).filter(function(game){return typeof accounts[game]==='string'&&accounts[game].trim()}).map(function(game){return[game,accounts[game]]});
+    if(!entries.length)return;
+    var card=$('m').querySelector('.public-gamer-profile');
+    if(!card)return;
+    Array.from(card.querySelectorAll('.row')).forEach(function(row){
+        if((row.querySelector('span')||{}).textContent==='Gaming ID')row.remove();
+    });
+    var section=document.createElement('section'),title=document.createElement('h4');
+    section.className='public-game-accounts';title.textContent='Game-specific accounts';section.appendChild(title);
+    entries.forEach(function(entry){
+        var row=document.createElement('div'),game=document.createElement('span'),handle=document.createElement('b');
+        row.className='row';game.textContent=entry[0];handle.textContent=entry[1];row.appendChild(game);row.appendChild(handle);section.appendChild(row);
+    });
+    var identity=card.querySelector('.public-gamer-id');
+    if(identity)identity.insertAdjacentElement('afterend',section);
 }
 var gamerSearchMatches=[],gamerScannerStream=null,gamerScannerFrame=0,gamerScannerBusy=false,gamerQrDecoderPromise=null;
 function stopGamerScanner(){
@@ -1703,6 +2601,7 @@ async function openPublicGamerId(gamerId){
         var result=await sdk.functions.httpsCallable(sdk.functionsInstance,'getPublicGamerProfile')({gamerId:gamerId});
         publicGamerRouteId=gamerId;
         renderPublicGamerProfile(result.data.profile);
+        renderPublicGameAccounts(result.data.profile);
     }catch(error){
         console.error('Public Gamer ID profile lookup failed',error);
         $('gamerDashboardStatus').textContent='Could not load this public Gamer ID profile: '+firebaseErrorMessage(error);
@@ -1821,7 +2720,10 @@ $('gamerSearchForm').addEventListener('submit',async function(event){
         $('gamerSearchResults').innerHTML=gamerSearchMatches.map(function(profile,index){return '<button class="gamer-search-result" type="button" data-gamer-result="'+index+'">'+gamerAvatarMarkup(profile,42)+'<span class="gamer-search-result-copy"><b>'+esc(profile.gamerTag)+'</b><span>'+esc(profile.gamerId)+' · '+esc((profile.preferredGames||[]).join(', '))+(profile.playerRole?' · '+esc(profile.playerRole):'')+(profile.country?' · '+esc(profile.country):'')+'</span></span></button>'}).join('');
     }catch(error){console.error('Gamer search failed',error);$('gamerSearchStatus').textContent='Search failed: '+firebaseErrorMessage(error)}
 });
-$('gamerSearchResults').addEventListener('click',function(event){var button=event.target.closest('[data-gamer-result]');if(!button)return;var profile=gamerSearchMatches[Number(button.dataset.gamerResult)];if(profile)renderPublicGamerProfile(profile)});
+$('gamerSearchResults').addEventListener('click',function(event){var button=event.target.closest('[data-gamer-result]');if(!button)return;var profile=gamerSearchMatches[Number(button.dataset.gamerResult)];if(profile){renderPublicGamerProfile(profile);renderPublicGameAccounts(profile)}});
+$('jg').addEventListener('change',function(){renderGameAccountFields(selectedProfileGames())});
+$('jpreferredGames').addEventListener('change',function(){renderGameAccountFields(selectedProfileGames())});
+renderGameAccountFields([]);
 $('jcountry').addEventListener('change',function(){$('jcountryOther').hidden=this.value!=='OTH';if(this.value==='OTH')$('jcountryOther').focus()});
 $('copyGamerId').addEventListener('click',async function(){
     var gamerId=$('gamerIdValue').textContent;
@@ -1877,11 +2779,12 @@ async function submitProfile(e){
     if(!countryName){$('ok').textContent='Enter your country or region.';$('jcountryOther').focus();return}
     var teamHistory=v('jteamHistory').split(',').map(function(team){return team.trim()}).filter(Boolean);
     if(teamHistory.length>8){$('ok').textContent='Add no more than eight previous teams.';$('jteamHistory').focus();return}
-    var preferredGames=Array.from($('jpreferredGames').selectedOptions).map(function(option){return option.value});
-    if(preferredGames.indexOf(v('jg'))===-1)preferredGames.unshift(v('jg'));
+    var preferredGames=selectedProfileGames();
     if(preferredGames.length>5){$('ok').textContent='Choose no more than five preferred games.';$('jpreferredGames').focus();return}
+    var gameAccounts=currentGameAccounts();
+    if(v('fg')&&!gameAccounts[v('jg')])gameAccounts[v('jg')]=v('fg');
     var gamerProfile={
-        gamerTag:gt,gameId:v('fg'),avatar:IMG||U.img||'',country:countryName,countryCode:countryOption.value,
+        gamerTag:gt,gameId:gameAccounts[v('jg')]||v('fg'),gameAccounts:gameAccounts,avatar:IMG||U.img||'',country:countryName,countryCode:countryOption.value,
         preferredGames:preferredGames,currentTeam:v('jt'),experienceStartYear:startedPlaying,
         playerRole:v('jr'),bio:v('jb'),socialLinks:{instagram:v('jinstagram'),youtube:v('jyoutube'),twitch:v('jtwitch')},
         teamHistory:teamHistory,highlightUrl:v('jhighlight'),profileVisibility:$('jpv').value
@@ -1915,6 +2818,14 @@ function refreshSquadRoles(){
 }
 refreshSquadRoles();
 var T=[{n:'Team Nova',g:'BGMI',c:'Delhi',st:'Delhi',need:'Sniper, Support',slots:2},{n:'Alpha Esports',g:'Free Fire',c:'Jaipur',st:'Rajasthan',need:'Rusher',slots:1},{n:'Venom Queens',g:'Valorant',c:'Pune',st:'Maharashtra',need:'Controller, Initiator',slots:2},{n:'Delta CS',g:'CS2',c:'Bengaluru',st:'Karnataka',need:'AWPer, IGL',slots:2},{n:'Rise Squad',g:'BGMI',c:'Lucknow',st:'Uttar Pradesh',need:'Entry fragger',slots:1}];
+function renderHomeTeams(){
+ var target=$('homeTeams');
+ if(!target)return;
+ target.innerHTML=T.slice(0,3).map(function(team){
+  return '<a class="home-team-preview" href="#/teams"><strong>'+esc(team.n)+'</strong><span class="home-team-game">'+esc(team.g)+'</span><small>'+esc(team.c)+', '+esc(team.st)+' · sample profile</small></a>';
+ }).join('');
+}
+renderHomeTeams();
 var ME=null,CC={'delhi':[28.61,77.21],'mumbai':[19.08,72.88],'jaipur':[26.91,75.79],'pune':[18.52,73.86],'bengaluru':[12.97,77.59],'lucknow':[26.85,80.95],'hyderabad':[17.39,78.49],'chennai':[13.08,80.27],'kolkata':[22.57,88.36],'ahmedabad':[23.02,72.57],'chandigarh':[30.73,76.78],'patna':[25.59,85.14],'indore':[22.72,75.86],'bhopal':[23.26,77.41],'surat':[21.17,72.83],'nagpur':[21.15,79.09],'kochi':[9.93,76.27],'guwahati':[26.14,91.74]};
 function dk(a,b){var r=Math.PI/180,x=(b[0]-a[0])*r,y=(b[1]-a[1])*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(y/2)*Math.sin(y/2);return 12742*Math.asin(Math.sqrt(h))}
 function px(c,st){if(ME){var q=CC[(c||'').toLowerCase()];return q?dk(ME,q):1e6}var a=$('nbc').value.trim().toLowerCase(),b=$('nbs').value;if(a&&c&&c.toLowerCase()===a)return 0;if(b&&st===b)return 1;return 2}
@@ -1950,11 +2861,11 @@ IC.t='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1
 IC.q='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3"/><path d="M8.2 8.5a3.8 3.8 0 0 1 7.6 0"/><rect x="6.9" y="8" width="1.8" height="3.2" rx=".9" fill="currentColor"/><rect x="15.3" y="8" width="1.8" height="3.2" rx=".9" fill="currentColor"/><path d="M6.8 20c0-3.2 2.3-5.2 5.2-5.2s5.2 2 5.2 5.2"/><circle cx="4.6" cy="11" r="2"/><path d="M1.5 19c0-2.3 1.4-3.8 3.1-3.8"/><circle cx="19.4" cy="11" r="2"/><path d="M22.5 19c0-2.3-1.4-3.8-3.1-3.8"/></svg>';
 $('m').addEventListener('click',function(e){var b=e.target.closest('.rl');if(!b)return;ROLE=b.dataset.r;document.querySelectorAll('.rl').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')})});
 IC.ph='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#iph"/></svg>';IC.em='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#iem"/></svg>';
-var TB=[['home','Home','<path d="M3 11l9-8 9 8"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>'],['discover','Discover','<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'],['dashboard','Dashboard','<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/>'],['community','Community','<path d="M4 5.5h16v11H9l-5 3z"/><path d="M8 9h8M8 13h5"/>'],['create','Create','<path d="M12 5v14M5 12h14"/>'],['player-hub','Player Hub','<circle cx="12" cy="8" r="3.3"/><path d="M5 20c0-3.5 3-5.8 7-5.8s7 2.3 7 5.8"/>']];
+var TB=[['home','Home','<path d="M3 11l9-8 9 8"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>'],['community','Explore','<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'],['discover','Players','<circle cx="12" cy="8" r="3.3"/><path d="M5 20c0-3.5 3-5.8 7-5.8s7 2.3 7 5.8"/>'],['feed','Feed','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>'],['create','Create','<path d="M12 5v14M5 12h14"/>'],['messages','Messages','<path d="M4 5.5h16v11H9l-5 3z"/><path d="M8 9h8M8 13h5"/>'],['player-hub','Profile','<circle cx="12" cy="8" r="3.3"/><path d="M5 20c0-3.5 3-5.8 7-5.8s7 2.3 7 5.8"/>']];
 function tsv(q){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+q+'</svg>'}
-$('tb').innerHTML=TB.map(function(t){var ic=tsv(t[2]);return '<button type="button" data-t="'+t[0]+'"'+(t[0]==='create'?' class="mk"':'')+'>'+(t[0]==='create'?'<i>'+ic+'</i>':ic)+'<span>'+t[1]+'</span></button>'}).join('');
-var AM=[['feed','community'],['pulse','home'],['shorts','community'],['games','community'],['players','discover'],['teammates','teams'],['messages','messages'],['notifications','community'],['saved','community'],['tournaments','tournaments'],['achievementProof','achievements'],['gamerId','player-hub'],['join','settings']],tk=false,activeAppRoute='home';
-function act(){tk=false;var cur=activeAppRoute;document.querySelectorAll('#tb button').forEach(function(b){var on=b.dataset.t===cur&&cur!=='create';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.querySelectorAll('[data-app-link]').forEach(function(link){var on=link.dataset.appLink===cur; if(on)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')})}
+$('tb').innerHTML=TB.map(function(t){var ic=tsv(t[2]);return '<button type="button" data-t="'+t[0]+'"'+(t[3]?' data-anchor="'+t[3]+'"':'')+(t[0]==='create'?' class="mk"':'')+'>'+(t[0]==='create'?'<i>'+ic+'</i>':ic)+'<span>'+t[1]+'</span></button>'}).join('');
+var AM=[['feed','home'],['pulse','home'],['shorts','community'],['games','community'],['players','discover'],['teammates','teams'],['messages','messages'],['notifications','notifications'],['saved','community'],['tournaments','tournaments'],['achievementProof','achievements'],['gamerId','player-hub'],['join','settings']],tk=false,activeAppRoute='home',activeAppAnchor='';
+function act(){tk=false;var cur=activeAppRoute;document.querySelectorAll('#tb button').forEach(function(b){var on=b.dataset.t===cur&&(b.dataset.anchor||'')===activeAppAnchor&&cur!=='create';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.querySelectorAll('[data-app-link]').forEach(function(link){var on=link.dataset.appLink===cur&&!(cur==='community'&&activeAppAnchor==='notifications');if(on)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});document.querySelectorAll('[data-app-anchor]').forEach(function(link){if(link.dataset.appAnchor===activeAppAnchor)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')})}
 window.addEventListener('scroll',function(){if(!tk){tk=true;window.requestAnimationFrame(act)}},{passive:true});act();
 function go(id,f){d.close();navigateAppForAnchor(id);if(f)setTimeout(function(){$(f).focus({preventScroll:true})},500)}
 var CI=[['post',IC.c,'Post','Write an update or add a photo/video'],['pf',IC.c,'Player profile','Show your stats, level and experience'],['sh','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg>','Short','Preview a gameplay clip in this browser'],['tm',IC.f,'Team','Start a squad and find players'],['sp',IC.t,'Sponsor offer','Back players as a brand']];
@@ -1978,7 +2889,9 @@ function openPostComposer(){
   var text=$('postText').value.trim(),file=mediaInput.files&&mediaInput.files[0];
   if(!text){$('postMessage').textContent='Write something before adding your post.';return}
   if(file&&(!file.type||(!file.type.startsWith('image/')&&!file.type.startsWith('video/')))){$('postMessage').textContent='Choose a supported image or video file.';return}
-  POSTS.unshift({author:'You',kind:file&&file.type.startsWith('video/')?'Video post':file?'Photo post':'Community post',t:text,c:[],media:previewUrl,mediaType:file&&file.type.startsWith('video/')?'video':'image'});
+  var postKind=file&&file.type.startsWith('video/')?'Highlight':file?'Match update':'Career update';
+  var postCategory=file&&file.type.startsWith('video/')?'video':file?'match':'career';
+  POSTS.unshift({author:'You',kind:postKind,category:postCategory,t:text,c:[],media:previewUrl,mediaType:file&&file.type.startsWith('video/')?'video':'image'});
   previewUrl='';
   renderPosts();
   $('m').innerHTML='<button class="x" aria-label="Close" onclick="d.close()">×</button><h3 style="margin:0 0 8px">Post added</h3><p class="tag">This post is visible in the current browser session only. It has not been uploaded or shared.</p><button class="btn" id="viewNewPost" type="button">View feed</button>';
@@ -2005,7 +2918,7 @@ $('deleteAccount').onclick=async function(){
 };
 $('d').showModal()}
 $('m').addEventListener('click',function(e){var b=e.target.closest('.cs');if(!b)return;var k=b.dataset.k;if(k==='post')openPostComposer();else if(k==='pf')go('join','gtg');else if(k==='tm')go('tf','tfn');else if(k==='sp')go('sf',null);else if(k==='sh'){if(!U){openLogin();return}d.close();$('uf').click()}});
-$('tb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.dataset.t;if(t==='create')openCreate();else navigateApp(t)});
+$('tb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.dataset.t;if(t==='create')openCreate();else navigateApp(t,b.dataset.anchor||'')});
 document.querySelector('.nav-menu').addEventListener('click',function(e){
  var profile=e.target.closest('[data-app-profile]'),create=e.target.closest('#navCreate'),link=e.target.closest('[data-app-link]');
  if(profile){e.preventDefault();openProfile()}
@@ -2017,23 +2930,43 @@ function pd(p){var x=X(p);return{gamer_tag:p.n,game:p.g,role:p.r,level:p.lv||'Pr
 function pop(){return P.map(function(p,i){return '<option value="'+i+'">'+esc(p.n)+' \u00b7 '+esc(p.g)+'</option>'}).join('')}
 function gop(){return '<option value="">Any game</option>'+games.map(function(g){return '<option>'+esc(g)+'</option>'}).join('')}
 function rsel(){var e=$('aip');if(e){var v=e.value;e.innerHTML=pop();e.value=v}}
-var AIM=[['perf','Performance','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],['rec','Recruit','<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5"/><path d="M18 7v6M15 10h6"/>'],['org','Organizer',TB[3][2]],['coa','Coach','<circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/>']];
+var AIM=[['perf','Performance','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],['rec','Recruit','<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5"/><path d="M18 7v6M15 10h6"/>'],['org','Organizer',TB[3][2]],['coa','Coach','<circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/>'],['help','User help','<circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.2 1.1-1.8 1.4-1.8 3"/><path d="M12 17.5v.1"/>']];
 var AF={perf:function(){return '<select id="aip" aria-label="Player">'+pop()+'</select><textarea id="aix" rows="3" placeholder="Recent matches or notes (optional)" aria-label="Notes"></textarea><button class="btn" id="aigo">Analyze performance</button>'},
 rec:function(){return '<select id="aig" aria-label="Game">'+gop()+'</select><input id="air" placeholder="Roles you need (e.g. Sniper, IGL)" aria-label="Roles"><input id="ail" placeholder="Preferred location (city or state, optional)" aria-label="Location"><textarea id="ain" rows="3" placeholder="Team style, goals, schedule (optional)" aria-label="Notes"></textarea><button class="btn" id="aigo">Recommend players</button>'},
 org:function(){return '<input id="aon" placeholder="Tournament name" aria-label="Tournament name"><select id="aog" aria-label="Game">'+gop().replace('Any game','Choose game')+'</select><input id="aot" type="number" min="2" max="256" placeholder="Number of teams" aria-label="Teams"><select id="aof" aria-label="Format"><option>Single elimination</option><option>Double elimination</option><option>Round robin</option><option>Battle royale points</option></select><input id="aod" type="number" min="1" max="30" placeholder="Number of days" aria-label="Days"><textarea id="aox" rows="3" placeholder="Prize pool, online or venue, challenges (optional)" aria-label="Notes"></textarea><button class="btn" id="aigo">Create management plan</button>'},
-coa:function(){return '<select id="aip" aria-label="Player">'+pop()+'</select><textarea id="aix" rows="3" placeholder="Your goal (e.g. reach Semi-pro, join a team)" aria-label="Goal"></textarea><button class="btn" id="aigo">Get my improvement plan</button>'}};
+coa:function(){return '<select id="aip" aria-label="Player">'+pop()+'</select><textarea id="aix" rows="3" placeholder="Your goal (e.g. reach Semi-pro, join a team)" aria-label="Goal"></textarea><button class="btn" id="aigo">Get my improvement plan</button>'},
+help:function(){return '<textarea id="aiHelpQuestion" rows="4" maxlength="2000" placeholder="What do you need help with? For example: How do I add certificate proof?" aria-label="Question for the esports help assistant"></textarea><button class="btn" id="aigo">Ask for help</button>'}};
 var AB={perf:function(){var p=P[+$('aip').value],pe=P.filter(function(q){return q!==p&&q.g===p.g}).map(pd);return SYS+"\n\nTask: Analyze this player's performance data. Sections: ## Summary, ## Strengths, ## Weak spots or risks, ## Compared with other "+p.g+" players on Yke, ## Next steps.\n\nPlayer: "+JSON.stringify(pd(p))+"\n\nPeers on Yke (same game): "+JSON.stringify(pe)+"\n\nNotes from the user: "+($('aix').value||'none')},
 rec:function(){var g=$('aig').value,c=P.filter(function(p){return(!g||p.g===g)&&p.nb!==false}).map(pd);if(!c.length)return '';return SYS+"\n\nTask: Recommend up to 3 players for a team, ranked. For each give a ## heading with the gamer tag, why they fit, possible risks, and 2 questions to ask in a trial. Only choose from the candidate list. If nobody fits, say so honestly.\n\nTeam needs: game="+(g||'any')+"; roles="+($('air').value||'any')+"; preferred location="+($('ail').value||'no preference')+"; notes="+($('ain').value||'none')+"\n\nCandidates: "+JSON.stringify(c)},
 org:function(){return SYS+"\n\nTask: Act as a management assistant for a tournament organizer. Sections: ## Overview, ## Suggested schedule (day by day), ## Format and match count (show the math), ## Registration and rules checklist, ## Staff and tech checklist, ## Risks and fixes, ## Communication plan for teams and players. State your assumptions. Players on Yke must be 16 or older.\n\nTournament: name="+$('aon').value+"; game="+$('aog').value+"; teams="+$('aot').value+"; format="+$('aof').value+"; days="+($('aod').value||'not set')+"; notes="+($('aox').value||'none')},
-coa:function(){var p=P[+$('aip').value];return SYS+"\n\nTask: Create a personalized improvement plan for this player. Sections: ## Where you are now, ## Top 3 priorities, ## 2-week practice plan, ## Healthy habits (sleep, breaks, eye and wrist care), ## How to show progress on Yke.\n\nPlayer: "+JSON.stringify(pd(p))+"\n\nGoal: "+($('aix').value||'get better and get noticed by teams')}};
+coa:function(){var p=P[+$('aip').value];return SYS+"\n\nTask: Create a personalized improvement plan for this player. Sections: ## Where you are now, ## Top 3 priorities, ## 2-week practice plan, ## Healthy habits (sleep, breaks, eye and wrist care), ## How to show progress on Yke.\n\nPlayer: "+JSON.stringify(pd(p))+"\n\nGoal: "+($('aix').value||'get better and get noticed by teams')},
+help:function(){return SYS+"\n\nTask: Answer a YT Tech Hub user's question. Give simple steps for using the platform when applicable. Explain that certificate links and image proof are only claims until an authorized reviewer checks them. If information is missing, say so and direct the user to the relevant page. Do not invent site features or claim that an action succeeded.\n\nUser question: "+$('aiHelpQuestion').value.trim()}};
 function md(t){var h='',inl=false;t.split('\n').forEach(function(l){var m;l=l.trim();var b=function(x){return esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')};if(!l){if(inl){h+='</ul>';inl=false}return}if(m=l.match(/^#{1,4}\s+(.*)/)){if(inl){h+='</ul>';inl=false}h+='<h4>'+b(m[1])+'</h4>'}else if(m=l.match(/^(?:[-*\u2022]|\d+[.)])\s+(.*)/)){if(!inl){h+='<ul>';inl=true}h+='<li>'+b(m[1])+'</li>'}else{if(inl){h+='</ul>';inl=false}h+='<p>'+b(l)+'</p>'}});if(inl)h+='</ul>';return h}
 var mode='perf',hist=[],base='',busy=false;
 function tell(m){$('ao').hidden=false;$('ao').innerHTML='<p class="tag">'+m+'</p>'}
 function setMode(m){mode=m;hist=[];base='';$('ao').hidden=true;$('afu').hidden=true;document.querySelectorAll('#aim .chip').forEach(function(c){var on=c.dataset.m===m;c.classList.toggle('on',on);c.setAttribute('aria-selected',on?'true':'false')});$('aif').innerHTML=AF[m]();$('aigo').onclick=start}
-function start(){if(mode==='org'&&(!$('aon').value.trim()||!$('aog').value||!$('aot').value)){tell('Please enter the tournament name, game and number of teams.');return}var pr=AB[mode]();if(!pr){tell('No players found for that game yet.');return}hist=[{role:'user',content:pr}];base='';run()}
+function start(){if(mode==='org'&&(!$('aon').value.trim()||!$('aog').value||!$('aot').value)){tell('Please enter the tournament name, game and number of teams.');return}if(mode==='help'&&!$('aiHelpQuestion').value.trim()){tell('Write a question so the assistant can help.');$('aiHelpQuestion').focus();return}var pr=AB[mode]();if(!pr){tell('No players found for that game yet.');return}hist=[{role:'user',content:pr}];base='';run()}
 async function run(){if(busy)return;var o=$('ao'),sm=null;busy=true;o.hidden=false;o.innerHTML=base+'<p class="tag">Thinking\u2026</p>';try{sm=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){sm=null}
-if(!sm){busy=false;o.innerHTML='<p class="tag">The AI assistant works when this page is opened inside Claude. Please open the link from the Claude app or claude.ai.</p>';return}
-try{var r=await sm(hist,{cache:false,onText:function(t){o.innerHTML=base+md(t.text)}});hist.push({role:'assistant',content:r.text});base+=md(r.text)+(r.truncated?'<p class="tag">The answer was cut short. Ask a follow-up to continue.</p>':'');o.innerHTML=base;$('afu').hidden=false}catch(e){o.innerHTML=base+'<p class="tag">'+(e&&e.code==='not_granted'?'AI access was not allowed. Tap the button again and allow it.':e&&e.code==='rate_limited'?'Too many requests. Please wait a moment and try again.':'Something went wrong. Please try again.')+'</p>'}finally{busy=false}}
+try{
+    var text;
+    if(sm){
+        var claudeResponse=await sm(hist,{cache:false,onText:function(t){o.innerHTML=base+md(t.text)}});
+        text=claudeResponse.text;
+    }else{
+        var sdk=await requireFirebase();
+        if(!fbAuth||!fbAuth.currentUser)throw new Error('Sign in to use AI help on this website.');
+        var requestMessages=hist.slice(-8),totalLength=requestMessages.reduce(function(total,message){return total+message.content.length},0);
+        while(requestMessages.length>1&&totalLength>16000){totalLength-=requestMessages.shift().content.length}
+        var result=await sdk.functions.httpsCallable(sdk.functionsInstance,'askEsportsAssistant')({messages:requestMessages});
+        text=result.data&&result.data.text;
+        if(typeof text!=='string'||!text.trim())throw new Error('The AI assistant returned an empty answer.');
+    }
+    hist.push({role:'assistant',content:text});base+=md(text);o.innerHTML=base;$('afu').hidden=false;
+}catch(error){
+    console.error('Esports AI request failed',error);
+    var errorMessage=error&&error.code==='not_granted'?'AI access was not allowed. Tap the button again and allow it.':firebaseErrorMessage(error);
+    o.innerHTML=base+'<p class="tag">'+esc(errorMessage)+'</p>';
+}finally{busy=false}}
 $('aim').innerHTML=AIM.map(function(a){return '<button type="button" class="chip" role="tab" data-m="'+a[0]+'">'+tsv(a[2])+a[1]+'</button>'}).join('');
 $('aim').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b)setMode(b.dataset.m)});
 $('afb').onclick=function(){var v=$('afi').value.trim();if(!v||busy)return;hist.push({role:'user',content:v});base+='<p class="q">You: '+esc(v)+'</p>';$('afi').value='';run()};
@@ -2078,20 +3011,152 @@ render();
 </script>
 <script>
 var APP_ROUTES={
-    home:{title:'Home',description:'The global esports community, connected through verified player identity.',sections:['hero','sample-note','pulse']},
-    'classic-home':{title:'Classic Home',description:'The original YT Tech Hub homepage, with links to the existing platform sections.',sections:['classicHomeOverview']},
+    home:{title:'Home',description:'Find players, community updates and your next step on YT Tech Hub.',sections:['classicHomeOverview']},
+    feed:{title:'Feed',description:'Player updates and match moments from across the community.',sections:['feed']},
+    'classic-home':{title:'About YT Tech Hub',description:'Learn about player identity, verified achievements and the YT Tech Hub platform.',sections:['hero','sample-note']},
     'player-hub':{title:'Player Hub',description:'Your Gamer ID, public identity, player portfolio and verification status.',sections:['gamerId']},
     discover:{title:'Discover players',description:'Find public YT Gamer ID profiles by player, game, country or team.',sections:['players']},
     teams:{title:'Teams & recruitment',description:'Explore team profiles and recruitment opportunities.',sections:['teammates','orgs']},
-    tournaments:{title:'Tournaments',description:'Upcoming events, registration and results from connected organizers.',sections:['tournaments']},
+    groups:{title:'Groups & clubs',description:'Create and join communities for games, cities, colleges and interests.',sections:['groups']},
+    tournaments:{title:'Tournaments',description:'Browse organizer-published events, registration details and live event stages.',sections:['tournaments']},
     leaderboards:{title:'Leaderboards',description:'Rankings grounded in verified competition results.',sections:['leaderboardsSection']},
-    community:{title:'Gaming community',description:'Player updates, game communities and highlight previews.',sections:['feed','saved','games','shorts','videos','notifications','ai']},
+    community:{title:'Explore',description:'Browse game communities, highlights, groups and saved posts.',sections:['pulse','groups','saved','games','shorts','videos','ai']},
     achievements:{title:'Achievements & verification',description:'Submit tournament evidence and follow its reviewer status.',sections:['achievementProof']},
     sponsors:{title:'Sponsors & partnerships',description:'Partnership opportunities for esports players and brands.',sections:['sponsors']},
     messages:{title:'Messages & chat',description:'Private conversations with players and teams.',sections:['messages']},
+    notifications:{title:'Notifications',description:'Updates from players, teams and community activity.',sections:['notifications']},
     dashboard:{title:'Player dashboard',description:'A private overview of the Gamer ID and verified records on your account.',sections:['playerDashboard']},
     settings:{title:'Settings & account',description:'Manage your player profile, account and privacy settings.',sections:['accountSettings','join']}
 };
+var liveTournaments=[],tournamentUnsubscribe=null,tournamentConnectionState='connecting';
+function tournamentDateLabel(value){
+    var date=value&&typeof value.toDate==='function'?value.toDate():new Date(value);
+    return Number.isNaN(date.getTime())?'Time to be announced':date.toLocaleString();
+}
+function updateHomeTournamentPreview(){
+    var featured=$('homeFeaturedTournaments'),schedule=$('homeTournamentSchedule');
+    if(!featured||!schedule)return;
+    if(!liveTournaments.length){
+        featured.innerHTML=tournamentConnectionState==='connecting'
+            ?'<p class="tag">Loading organizer-published tournaments...</p>'
+            :tournamentConnectionState==='error'
+                ?'<p class="tag">Tournament listings could not be loaded.</p>'
+                :'<p class="tag">No organizer-published tournaments yet.</p>';
+        $('homeTournamentStatus').textContent=tournamentConnectionState==='connecting'
+            ?'Connecting to organizer-published events...'
+            :tournamentConnectionState==='error'
+                ?'Tournament updates are temporarily unavailable.'
+                :'Live updates are connected. Check back when an organizer publishes an event.';
+        schedule.textContent=tournamentConnectionState==='error'
+            ?'Event dates could not be loaded.'
+            :tournamentConnectionState==='connecting'
+                ?'Waiting for live event data...'
+                :'No upcoming event dates have been published yet.';
+        return;
+    }
+    var upcoming=liveTournaments.filter(function(event){return event.status!=='completed'}).slice(0,3);
+    featured.innerHTML=upcoming.length?upcoming.map(function(event){
+        return '<article class="home-tournament-item"><b>'+esc(event.name)+'</b><span>'+esc(event.game)+' · '+esc(event.format)+' · '+esc(event.registeredCount||0)+'/'+esc(event.maxParticipants)+' registered</span></article>';
+    }).join(''):'<p class="tag">No upcoming tournaments. Completed events remain in the tournament directory.</p>';
+    $('homeTournamentStatus').textContent='Live organizer events · '+liveTournaments.length+' published';
+    schedule.textContent=upcoming.length?upcoming.map(function(event){return event.name+' — '+tournamentDateLabel(event.startsAt)}).join(' · '):'No upcoming event dates have been published yet.';
+}
+function renderLiveTournaments(){
+    var list=$('liveTournamentList'),createForm=$('tournamentCreateForm');
+    if(!list||!createForm)return;
+    createForm.hidden=!(U&&U.role==='Organizer');
+    if(!liveTournaments.length){
+        list.innerHTML=tournamentConnectionState==='connecting'
+            ?'<p class="empty-state">Loading organizer-published tournaments...</p>'
+            :tournamentConnectionState==='error'
+                ?'<p class="empty-state">Tournament listings could not be loaded. Please try again later.</p>'
+                :'<div class="tournament-empty"><span class="eyebrow">NO EVENTS YET</span><h3>No tournaments have been published</h3><p>Public events appear here after an organizer publishes them. Existing event records are kept; this page does not use sample tournaments.</p></div>';
+        updateHomeTournamentPreview();
+        return;
+    }
+    var nextStage={registration:'check-in','check-in':'live',live:'completed'};
+    var orderedEvents=liveTournaments.slice().sort(function(first,second){
+        return Number(first.status==='completed')-Number(second.status==='completed');
+    });
+    list.innerHTML=orderedEvents.map(function(event){
+        var full=Number(event.registeredCount||0)>=Number(event.maxParticipants||0);
+        var canRegister=event.status==='registration'&&!full;
+        var organizer=U&&U.uid===event.ownerUid;
+        var stateClass=['registration','check-in','live','completed'].indexOf(event.status)!==-1?event.status:'unknown';
+        return '<article class="feature-card tournament-card"><span class="tournament-status-chip status-'+stateClass+'">'+esc(String(event.status||'status unavailable').replace('-',' '))+'</span><h3>'+esc(event.name)+'</h3><p>'+esc(event.game)+' · '+esc(event.format)+' · '+esc(tournamentDateLabel(event.startsAt))+'</p>'+(event.description?'<p>'+esc(event.description)+'</p>':'')+(event.location?'<p>Location: '+esc(event.location)+'</p>':'')+(event.prizePool?'<p>Prize pool: '+esc(event.prizePool)+'</p>':'')+'<p>'+esc(event.registeredCount||0)+' / '+esc(event.maxParticipants)+' entries'+(full?' · Full':'')+'</p>'+(canRegister?'<div class="tournament-register"><input maxlength="80" data-registration-name="'+esc(event.id)+'" placeholder="Player or team name" aria-label="Player or team name for '+esc(event.name)+'"><button class="btn" type="button" data-tournament-action="register" data-tournament-id="'+esc(event.id)+'">Register</button></div>':'')+(organizer&&nextStage[event.status]?'<button class="btn alt" type="button" data-tournament-action="advance" data-next-stage="'+nextStage[event.status]+'" data-tournament-id="'+esc(event.id)+'">Advance to '+esc(nextStage[event.status])+'</button>':'')+'</article>';
+    }).join('');
+    updateHomeTournamentPreview();
+}
+function connectLiveTournaments(){
+    firebaseReady.then(function(sdk){
+        if(!sdk){
+            tournamentConnectionState='error';
+            $('tournamentStatus').textContent='Live tournament data is unavailable: '+firebaseErrorMessage(firebaseInitError);
+            renderLiveTournaments();
+            return;
+        }
+        var query=sdk.firestore.query(
+            sdk.firestore.collection(fbDB,'tournaments'),
+            sdk.firestore.where('visibility','==','public'),
+            sdk.firestore.orderBy('startsAt','asc'),
+            sdk.firestore.limit(30)
+        );
+        tournamentUnsubscribe=sdk.firestore.onSnapshot(query,function(snapshot){
+            tournamentConnectionState='connected';
+            liveTournaments=snapshot.docs.map(function(item){return Object.assign({id:item.id},item.data())});
+            $('tournamentStatus').textContent=liveTournaments.length?'Live tournament data connected.':'Live data connected; no organizer-published events yet.';
+            renderLiveTournaments();
+        },function(error){
+            console.error('Could not subscribe to live tournaments',error);
+            tournamentConnectionState='error';
+            $('tournamentStatus').textContent='Could not load live tournaments: '+firebaseErrorMessage(error);
+            renderLiveTournaments();
+        });
+    });
+}
+$('newTournamentGame').innerHTML='<option value="">Choose game</option>'+games.map(function(game){return '<option value="'+esc(game)+'">'+esc(game)+'</option>'}).join('');
+$('tournamentCreateForm').addEventListener('submit',async function(event){
+    event.preventDefault();
+    var message=$('tournamentCreateMessage');
+    if(!U||U.role!=='Organizer'){message.textContent='Sign in with an Organizer account to publish an event.';return}
+    var startsAt=new Date($('newTournamentStart').value),deadlineValue=$('newTournamentDeadline').value;
+    if(Number.isNaN(startsAt.getTime())){message.textContent='Choose a valid tournament start time.';return}
+    if(deadlineValue&&Number.isNaN(new Date(deadlineValue).getTime())){message.textContent='Choose a valid registration deadline.';return}
+    var button=this.querySelector('button[type="submit"]');
+    button.disabled=true;message.textContent='Publishing tournament...';
+    try{
+        var sdk=await requireFirebase();
+        await sdk.functions.httpsCallable(sdk.functionsInstance,'createTournament')({
+            name:$('newTournamentName').value.trim(),game:$('newTournamentGame').value,format:$('newTournamentFormat').value,
+            startsAt:startsAt.toISOString(),registrationDeadline:deadlineValue?new Date(deadlineValue).toISOString():'',
+            maxParticipants:Number($('newTournamentCapacity').value),location:$('newTournamentLocation').value.trim(),
+            prizePool:$('newTournamentPrize').value.trim(),description:$('newTournamentDescription').value.trim()
+        });
+        this.reset();$('newTournamentCapacity').value='16';
+        message.textContent='Tournament published. It will appear in the live list shortly.';
+    }catch(error){console.error('Could not publish tournament',error);message.textContent='Could not publish tournament: '+firebaseErrorMessage(error)}
+    finally{button.disabled=false}
+});
+$('liveTournamentList').addEventListener('click',async function(event){
+    var button=event.target.closest('[data-tournament-action]');if(!button)return;
+    if(!U){openLogin();return}
+    var action=button.dataset.tournamentAction;
+    button.disabled=true;
+    try{
+        var sdk=await requireFirebase(),callableName=action==='register'?'registerForTournament':'advanceTournament',payload={tournamentId:button.dataset.tournamentId};
+        if(action==='register'){
+            var input=Array.from(this.querySelectorAll('[data-registration-name]')).find(function(field){return field.dataset.registrationName===payload.tournamentId});
+            payload.participantName=input&&input.value.trim();
+            if(!payload.participantName){button.disabled=false;if(input)input.focus();return}
+        }else payload.nextStatus=button.dataset.nextStage;
+        var result=await sdk.functions.httpsCallable(sdk.functionsInstance,callableName)(payload);
+        if(action==='register')$('tournamentStatus').textContent=result.data.status==='already-registered'?'You are already registered.':'Registration confirmed.';
+        else $('tournamentStatus').textContent='Tournament moved to '+result.data.status+'.';
+    }catch(error){console.error('Tournament action failed',error);$('tournamentStatus').textContent='Tournament action failed: '+firebaseErrorMessage(error)}
+    finally{button.disabled=false}
+});
+connectLiveTournaments();
+window.addEventListener('beforeunload',function(){if(tournamentUnsubscribe)tournamentUnsubscribe()});
 var appMain=$('main-content'),appPages={},pendingRouteAnchor='';
 var gamerSearchPanel=document.querySelector('#gamerId .gamer-search'),discoverSearchSlot=$('discoverGamerSearch');
 if(gamerSearchPanel&&discoverSearchSlot){gamerSearchPanel.id='discoverGamerSearch';discoverSearchSlot.replaceWith(gamerSearchPanel)}
@@ -2118,10 +3183,15 @@ function scrollToRouteAnchor(id){
 function applyAppRoute(route,anchorId){
     if(!APP_ROUTES[route])route='home';
     activeAppRoute=route;
+    activeAppAnchor=anchorId||'';
     document.body.dataset.activeRoute=route;
     Object.keys(appPages).forEach(function(key){appPages[key].hidden=key!==route});
     document.querySelectorAll('[data-app-link]').forEach(function(link){
-        if(link.dataset.appLink===route){link.setAttribute('aria-current','page')}
+        if(link.dataset.appLink===route&&!(route==='community'&&activeAppAnchor==='notifications')){link.setAttribute('aria-current','page')}
+        else link.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('[data-app-anchor]').forEach(function(link){
+        if(link.dataset.appAnchor===activeAppAnchor){link.setAttribute('aria-current','page')}
         else link.removeAttribute('aria-current');
     });
     document.querySelectorAll('#tb button').forEach(function(button){
@@ -2129,9 +3199,10 @@ function applyAppRoute(route,anchorId){
         button.classList.toggle('on',current);
         if(current)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
     });
-    document.title=APP_ROUTES[route].title+' | YT Tech Hub';
+    document.title=APP_ROUTES[route].title+' | Ykee.techhub';
     document.body.classList.remove('mobile-nav-open');
     $('mobileMenuToggle').setAttribute('aria-expanded','false');
+    $('mobileMenuToggle').textContent='Menu';
     if(route==='settings')$('join').hidden=!U;
     window.scrollTo(0,0);
     if(anchorId)window.setTimeout(function(){scrollToRouteAnchor(anchorId)},80);
@@ -2175,7 +3246,21 @@ window.addEventListener('popstate',onAppLocationChange);
 $('mobileMenuToggle').addEventListener('click',function(){
     var open=document.body.classList.toggle('mobile-nav-open');
     this.setAttribute('aria-expanded',open?'true':'false');
+    this.textContent=open?'Close menu':'Menu';
 });
+$('topbarProfile').addEventListener('click',openProfile);
+$('globalSearchForm').addEventListener('submit',function(event){
+    event.preventDefault();
+    var query=$('globalSearchQuery').value.trim();
+    navigateApp('discover');
+    window.setTimeout(function(){
+        $('gamerSearchTerm').value=query;
+        $('gamerSearchTerm').focus();
+        if(query)$('gamerSearchForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+    },120);
+});
+$('topbarNotifications').addEventListener('click',function(){navigateApp('notifications')});
+$('topbarAiHelp').addEventListener('click',function(){navigateApp('community','ai');setMode('help')});
 $('settingsLogin').addEventListener('click',async function(){
     if(!U){openLogin();return}
     this.disabled=true;
@@ -2187,6 +3272,104 @@ $('settingsProfile').addEventListener('click',openProfile);
 $('dashboardAction').addEventListener('click',function(){
     if(!U){openLogin();return}
     navigateApp('settings');
+});
+var progressionVerifiedAchievements=0;
+function progressionDateKey(date){
+    return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+}
+function progressionShiftDate(date,days){
+    var shifted=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+    shifted.setDate(shifted.getDate()+days);
+    return shifted;
+}
+function progressionStorageKey(user){return 'ytPlayerProgress:v1:'+encodeURIComponent(user.uid)}
+function loadPlayerProgress(user){
+    var raw=localStorage.getItem(progressionStorageKey(user));
+    if(!raw)return {weeklyGoalHours:5,totalMinutes:0,totalSessions:0,sessions:[],activityDates:[],unlockedMilestones:{}};
+    var data=JSON.parse(raw);
+    if(!data||typeof data!=='object'||!Array.isArray(data.sessions)||!Array.isArray(data.activityDates)||!data.unlockedMilestones||typeof data.unlockedMilestones!=='object')throw new Error('Saved progress data is invalid.');
+    var goal=Number(data.weeklyGoalHours),totalMinutes=Number(data.totalMinutes),totalSessions=Number(data.totalSessions);
+    if(!Number.isInteger(goal)||goal<1||goal>40||!Number.isFinite(totalMinutes)||totalMinutes<0||!Number.isInteger(totalSessions)||totalSessions<0)throw new Error('Saved progress data is invalid.');
+    data.sessions=data.sessions.filter(function(session){return session&&/^\d{4}-\d{2}-\d{2}$/.test(session.date)&&Number.isInteger(session.minutes)&&session.minutes>0});
+    data.activityDates=data.activityDates.filter(function(day){return /^\d{4}-\d{2}-\d{2}$/.test(day)});
+    return data;
+}
+function savePlayerProgress(user,data){
+    localStorage.setItem(progressionStorageKey(user),JSON.stringify(data));
+}
+function renderPlayerProgress(user,verifiedAchievements){
+    progressionVerifiedAchievements=verifiedAchievements||0;
+    var goalForm=$('progressionGoalForm'),practiceForm=$('practiceLogForm');
+    if(!user||!user.uid){
+        $('progressStreak').textContent='0 days';
+        $('progressWeek').textContent='0 / 5 h';
+        $('progressTotal').textContent='0 h';
+        $('progressSessions').textContent='0';
+        $('progressWeekBar').style.width='0%';
+        $('progressWeekMeter').setAttribute('aria-valuenow','0');
+        $('progressionStatus').textContent='Sign in to track your practice and milestones.';
+        $('progressionMilestones').innerHTML='<p class="tag">Sign in to see your milestones.</p>';
+        goalForm.querySelector('button').disabled=true;practiceForm.querySelector('button').disabled=true;
+        return;
+    }
+    try{
+        var data=loadPlayerProgress(user),now=new Date(),today=progressionDateKey(now),weekStart=progressionShiftDate(now,-((now.getDay()+6)%7)),weekStartKey=progressionDateKey(weekStart);
+        var weekMinutes=data.sessions.reduce(function(sum,session){return sum+((session.date>=weekStartKey&&session.date<=today)?session.minutes:0)},0);
+        var activeDays=new Set(data.activityDates),streak=0,cursor=activeDays.has(today)?now:progressionShiftDate(now,-1);
+        while(activeDays.has(progressionDateKey(cursor))){streak++;cursor=progressionShiftDate(cursor,-1)}
+        var totalHours=data.totalMinutes/60,weekHours=weekMinutes/60,goalMinutes=data.weeklyGoalHours*60,percent=Math.min(100,Math.round(weekMinutes/goalMinutes*100));
+        $('progressStreak').textContent=String(streak);
+        $('progressWeek').textContent=(Math.round(weekHours*10)/10)+' / '+data.weeklyGoalHours+' h';
+        $('progressTotal').textContent=(Math.round(totalHours*10)/10)+' h';
+        $('progressSessions').textContent=String(data.totalSessions);
+        $('weeklyGoalHours').value=String(data.weeklyGoalHours);
+        $('progressWeekBar').style.width=percent+'%';
+        $('progressWeekMeter').setAttribute('aria-valuenow',String(percent));
+        $('progressionStatus').textContent='Progress saved on this device for your signed-in account.';
+        goalForm.querySelector('button').disabled=false;practiceForm.querySelector('button').disabled=false;
+        var definitions=[
+            {id:'first-session',label:'First practice session',earned:data.totalSessions>=1},
+            {id:'five-sessions',label:'Five sessions logged',earned:data.totalSessions>=5},
+            {id:'five-hours',label:'Five hours practiced',earned:data.totalMinutes>=300},
+            {id:'three-day-streak',label:'Three-day streak',earned:streak>=3},
+            {id:'verified-achievement',label:'First verified result',earned:progressionVerifiedAchievements>=1}
+        ];
+        var newUnlock=false;
+        definitions.forEach(function(item){if(item.earned&&!data.unlockedMilestones[item.id]){data.unlockedMilestones[item.id]=today;newUnlock=true}});
+        $('progressionMilestones').innerHTML=definitions.map(function(item){
+            var unlocked=data.unlockedMilestones[item.id];
+            return '<article class="progression-milestone '+(unlocked?'unlocked':'')+'"><strong>'+(unlocked?'Unlocked':'In progress')+'</strong><span>'+esc(item.label)+'</span><small>'+(unlocked?'Earned '+esc(unlocked):'Keep practicing to unlock')+'</small></article>';
+        }).join('');
+        if(newUnlock)savePlayerProgress(user,data);
+    }catch(error){
+        console.error('Could not load player progression',error);
+        $('progressionStatus').textContent='Progress could not be loaded or saved: '+(error&&error.message?error.message:'browser storage is unavailable');
+        goalForm.querySelector('button').disabled=true;practiceForm.querySelector('button').disabled=true;
+        $('progressionMilestones').innerHTML='<p class="tag">Progress is unavailable until browser storage can be read.</p>';
+    }
+}
+$('progressionGoalForm').addEventListener('submit',function(event){
+    event.preventDefault();
+    var goal=Number($('weeklyGoalHours').value);
+    if(!U||!U.uid){$('progressionStatus').textContent='Sign in before saving a practice goal.';return}
+    if(!Number.isInteger(goal)||goal<1||goal>40){$('progressionStatus').textContent='Choose a weekly goal from 1 to 40 hours.';return}
+    try{
+        var data=loadPlayerProgress(U);data.weeklyGoalHours=goal;savePlayerProgress(U,data);
+        renderPlayerProgress(U,progressionVerifiedAchievements);$('progressionStatus').textContent='Weekly goal saved on this device.';
+    }catch(error){console.error('Could not save practice goal',error);$('progressionStatus').textContent='Could not save your goal: '+(error.message||'browser storage is unavailable')}
+});
+$('practiceLogForm').addEventListener('submit',function(event){
+    event.preventDefault();
+    var minutes=Number($('practiceMinutes').value);
+    if(!U||!U.uid){$('progressionStatus').textContent='Sign in before logging a practice session.';return}
+    if(!Number.isInteger(minutes)||minutes<1||minutes>600){$('progressionStatus').textContent='Enter a session duration from 1 to 600 minutes.';return}
+    try{
+        var data=loadPlayerProgress(U),today=progressionDateKey(new Date());
+        data.totalMinutes+=minutes;data.totalSessions+=1;data.sessions.push({date:today,minutes:minutes});
+        if(data.activityDates.indexOf(today)===-1)data.activityDates.push(today);
+        savePlayerProgress(U,data);$('practiceMinutes').value='';
+        renderPlayerProgress(U,progressionVerifiedAchievements);$('progressionStatus').textContent='Session logged. Your streak and weekly progress are updated.';
+    }catch(error){console.error('Could not log practice session',error);$('progressionStatus').textContent='Could not log your session: '+(error.message||'browser storage is unavailable')}
 });
 function renderAccountSettings(user){
     var signedIn=!!user;
@@ -2200,6 +3383,7 @@ function renderAccountSettings(user){
 }
 function renderPlayerDashboard(user,data){
     if(!user){
+        renderPlayerProgress(null,0);
         $('dashboardGamerId').textContent='Sign in to load';
         $('dashboardGamerTag').textContent='Your player identity';
         $('dashboardVerification').textContent='—';
@@ -2214,6 +3398,7 @@ function renderPlayerDashboard(user,data){
     var gamer=data&&data.publicProfile||user.gamerProfile||{};
     var gamerId=data&&data.gamerId||user.gamerId||'Not assigned';
     var achievements=data&&data.verifiedAchievements||user.verifiedAchievements||[];
+    renderPlayerProgress(user,achievements.length);
     var verification=data&&data.verificationStatus||user.verificationStatus||'unverified';
     var games=Array.isArray(gamer.preferredGames)?gamer.preferredGames:[];
     $('dashboardGamerId').textContent=gamerId;
@@ -2240,6 +3425,133 @@ $('gamerSearchForm').addEventListener('submit',function(event){
         event.preventDefault();$('gamerSearchStatus').textContent='Enter a player, game, role, country or team to search.';$('gamerSearchTerm').focus();
     }
 });
+function readLocalFeature(key,fallback){
+    try{var value=JSON.parse(localStorage.getItem(key));return value===null?fallback:value}catch(error){return fallback}
+}
+function writeLocalFeature(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(error){console.warn('Could not save local feature data',error)}}
+function addNotification(type,message,target){
+    var items=readLocalFeature('ytNotifications',[]);
+    items.unshift({id:Date.now(),type:type,message:message,target:target||'#/notifications',read:false,createdAt:new Date().toISOString()});
+    writeLocalFeature('ytNotifications',items.slice(0,40));renderNotifications();
+}
+function renderNotifications(){
+    var target=$('notificationList');if(!target)return;
+    var items=readLocalFeature('ytNotifications',[
+        {id:1,type:'invite',message:'Team Nova invited you to join a scrim.',target:'#/teams',read:false,createdAt:new Date().toISOString()},
+        {id:2,type:'like',message:'Vyra liked your latest match update.',target:'#/feed',read:false,createdAt:new Date().toISOString()},
+        {id:3,type:'comment',message:'Zoya commented on a community post.',target:'#/feed',read:true,createdAt:new Date().toISOString()}
+    ]);
+    target.innerHTML=items.length?items.map(function(item){
+        return '<article class="notification-card '+(item.read?'read':'unread')+'" data-notification="'+item.id+'"><span class="eyebrow">'+esc(item.type)+'</span><p>'+esc(item.message)+'</p><small>'+esc(new Date(item.createdAt).toLocaleString())+'</small><div class="notification-actions"><a class="section-link" href="'+esc(item.target||'#/notifications')+'" data-notification-target="'+item.id+'">Open</a><button class="btn alt" type="button" data-notification-read="'+item.id+'">'+(item.read?'Read':'Mark read')+'</button></div></article>';
+    }).join(''):'<p class="empty-state">You have no notifications.</p>';
+    var unread=items.filter(function(item){return !item.read}).length;
+    var bell=$('topbarNotifications');
+    if(bell){bell.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>'+ (unread?'<span class="notification-badge">'+unread+'</span>':'')}
+}
+$('notificationList').addEventListener('click',function(event){
+    var button=event.target.closest('[data-notification-read]');
+    if(button){
+        var id=Number(button.dataset.notificationRead),items=readLocalFeature('ytNotifications',[]);
+        items.forEach(function(item){if(item.id===id)item.read=true});writeLocalFeature('ytNotifications',items);renderNotifications();
+    }
+    var link=event.target.closest('[data-notification-target]');
+    if(link){var targetId=Number(link.dataset.notificationTarget),items2=readLocalFeature('ytNotifications',[]);items2.forEach(function(item){if(item.id===targetId)item.read=true});writeLocalFeature('ytNotifications',items2);renderNotifications()}
+});
+$('markNotificationsRead').addEventListener('click',function(){var items=readLocalFeature('ytNotifications',[]);items.forEach(function(item){item.read=true});writeLocalFeature('ytNotifications',items);renderNotifications()});
+$('clearNotifications').addEventListener('click',function(){writeLocalFeature('ytNotifications',[]);renderNotifications()});
+renderNotifications();
+var featureChats=readLocalFeature('ytChats',[
+    {name:'Team Nova',messages:[{text:'Scrim starts at 8 PM.',me:false}]},
+    {name:'NightFury',messages:[{text:'Send me the lobby details.',me:false}]}
+]);
+var activeChat=0;
+function renderChats(){
+    var threads=$('messageThreads');if(!threads)return;
+    threads.innerHTML=featureChats.map(function(chat,index){
+        var last=chat.messages&&chat.messages.length?chat.messages[chat.messages.length-1].text:'No messages';
+        return '<button class="chat-thread '+(index===activeChat?'active':'')+'" type="button" data-chat-thread="'+index+'"><b>'+esc(chat.name)+'</b><small>'+esc(last)+'</small></button>';
+    }).join('');
+    renderChatWindow();
+}
+function renderChatWindow(){
+    var chat=featureChats[activeChat],windowEl=$('chatWindow');if(!chat||!windowEl)return;
+    windowEl.innerHTML='<h3>'+esc(chat.name)+'</h3><div class="chat-messages">'+chat.messages.map(function(message){return '<div class="chat-message '+(message.me?'me':'')+'">'+esc(message.text)+'</div>'}).join('')+'</div><div class="chat-compose"><input id="featureChatInput" maxlength="500" placeholder="Write a message" aria-label="Write a message"><button class="btn" type="button" id="featureChatSend">Send</button></div>';
+    $('featureChatSend').onclick=function(){
+        var input=$('featureChatInput'),text=input.value.trim();if(!text)return;
+        chat.messages.push({text:text,me:true});writeLocalFeature('ytChats',featureChats);input.value='';renderChats();
+    };
+}
+$('messageThreads').addEventListener('click',function(event){var button=event.target.closest('[data-chat-thread]');if(!button)return;activeChat=Number(button.dataset.chatThread);renderChats()});
+renderChats();
+window.openFeatureChat=function(name){
+    var index=featureChats.findIndex(function(chat){return chat.name===name});
+    if(index<0){featureChats.push({name:name,messages:[]});index=featureChats.length-1;writeLocalFeature('ytChats',featureChats)}
+    activeChat=index;renderChats();navigateApp('messages');
+};
+window.dm=function(name){window.openFeatureChat(name)};
+var defaultGroups=[
+    {id:'bgmi-india',name:'BGMI India',description:'Scrims, tournaments and squad finding.',game:'BGMI',privacy:'public',joined:true,members:128,posts:['Looking for an IGL for Sunday scrims.']},
+    {id:'valorant-pune',name:'Valorant Pune',description:'Pune players for ranked and LAN teams.',game:'Valorant',privacy:'public',joined:false,members:74,posts:['College LAN meetup announced.']},
+    {id:'college-esports',name:'College Esports',description:'Private college and campus community.',game:'Multiple',privacy:'private',joined:false,members:41,posts:['Share your campus club details.']}
+];
+var featureGroups=readLocalFeature('ytGroups',defaultGroups);
+function renderGroups(){
+    var filter=$('groupPrivacyFilter').value,list=$('groupList');
+    var visible=featureGroups.filter(function(group){return !filter||group.privacy===filter});
+    list.innerHTML=visible.map(function(group,index){
+        return '<article class="group-card '+(group.joined?'joined':'')+'"><span class="eyebrow">'+esc(group.privacy)+' · '+esc(group.game)+'</span><h3>'+esc(group.name)+'</h3><p>'+esc(group.description)+'</p><small>'+group.members+' members</small><div class="fr"><button class="btn '+(group.joined?'alt':'')+'" type="button" data-group-toggle="'+index+'">'+(group.joined?'Leave':'Join')+'</button><button class="btn alt" type="button" data-group-view="'+index+'">View</button></div></article>';
+    }).join('');
+}
+$('groupPrivacyFilter').addEventListener('change',renderGroups);
+$('createGroup').addEventListener('click',function(){
+    var name=prompt('Group name');if(!name||!name.trim())return;
+    var description=prompt('Group description')||'Community members can share updates and events.';
+    var privacy=confirm('Create a public group?\nChoose Cancel for a private group.')?'public':'private';
+    featureGroups.unshift({id:'group-'+Date.now(),name:name.trim(),description:description.trim(),game:'Community',privacy:privacy,joined:true,members:1,posts:[]});
+    writeLocalFeature('ytGroups',featureGroups);renderGroups();
+});
+$('groupList').addEventListener('click',function(event){
+    var toggle=event.target.closest('[data-group-toggle]');
+    if(toggle){var groupIndex=Number(toggle.dataset.groupToggle);featureGroups[groupIndex].joined=!featureGroups[groupIndex].joined;featureGroups[groupIndex].members+=featureGroups[groupIndex].joined?1:-1;writeLocalFeature('ytGroups',featureGroups);renderGroups();return}
+    var view=event.target.closest('[data-group-view]');
+    if(view){var group=featureGroups[Number(view.dataset.groupView)];$('m').innerHTML='<button class="x" aria-label="Close" onclick="d.close()">×</button><h3>'+esc(group.name)+'</h3><p class="tag">'+esc(group.game)+' · '+esc(group.privacy)+' · '+group.members+' members</p><p>'+esc(group.description)+'</p><h4>Posts</h4>'+ (group.posts.length?group.posts.map(function(post){return '<article class="feature-card">'+esc(post)+'</article>'}).join(''):'<p class="tag">No posts yet.</p>')+(group.joined?'<div class="fr"><input id="groupPostText" maxlength="300" placeholder="Share an update"><button class="btn" type="button" id="groupPostButton">Post</button></div>':'<p class="tag">Join this group to post and view member activity.</p>');$('d').showModal();var postButton=$('groupPostButton');if(postButton)postButton.onclick=function(){var text=$('groupPostText').value.trim();if(!text)return;group.posts.unshift(text);writeLocalFeature('ytGroups',featureGroups);$('d').close();renderGroups()}}
+});
+renderGroups();
+var privacySetting=$('profileVisibilitySetting');
+if(privacySetting)privacySetting.value=readLocalFeature('ytProfileVisibility','public');
+$('saveProfileVisibility').addEventListener('click',function(){writeLocalFeature('ytProfileVisibility',$('profileVisibilitySetting').value);$('privacySaveStatus').textContent='Privacy updated: '+$('profileVisibilitySetting').value+'.'});
+var blockedUsers=readLocalFeature('ytBlockedUsers',[]);
+function renderBlockedUsers(){
+    $('blockedUserList').innerHTML=blockedUsers.length?blockedUsers.map(function(name,index){return '<span class="blocked-chip">'+esc(name)+' <button type="button" class="btn alt" data-unblock="'+index+'">Unblock</button></span>'}).join(''):'<span class="tag">No blocked users.</span>';
+}
+$('blockUserButton').addEventListener('click',function(){var name=$('blockUserName').value.trim();if(!name)return;if(blockedUsers.indexOf(name)<0)blockedUsers.push(name);writeLocalFeature('ytBlockedUsers',blockedUsers);$('blockUserName').value='';renderBlockedUsers()});
+$('blockedUserList').addEventListener('click',function(event){var button=event.target.closest('[data-unblock]');if(!button)return;blockedUsers.splice(Number(button.dataset.unblock),1);writeLocalFeature('ytBlockedUsers',blockedUsers);renderBlockedUsers()});
+renderBlockedUsers();
+function openContentReport(type,target,context){
+    $('m').innerHTML='<button class="x" aria-label="Close" onclick="d.close()">×</button><h3>Report content</h3><p class="tag">'+esc(context||'This item')+'</p><div class="report-dialog-fields"><label>Reason<select id="reportReason"><option>Spam or misleading</option><option>Harassment or hate</option><option>Violence or threats</option><option>Sexual content</option><option>Copyright or impersonation</option><option>Other</option></select></label><label>Additional details<textarea id="reportDetails" maxlength="1000" rows="4" placeholder="Optional context"></textarea></label><button class="btn" type="button" id="submitReport">Submit report</button><p id="reportStatus" class="gamer-form-status" role="status"></p></div>';
+    $('d').showModal();
+    $('submitReport').onclick=function(){
+        var reports=readLocalFeature('ytReports',[]);reports.unshift({type:type,target:target,reason:$('reportReason').value,details:$('reportDetails').value.trim(),status:'new',createdAt:new Date().toISOString()});writeLocalFeature('ytReports',reports);$('reportStatus').textContent='Report submitted for admin review.';
+    };
+}
+window.openContentReport=openContentReport;
+var activeSearchCategory='players';
+function renderCategorySearch(){
+    var query=($('gamerSearchTerm').value||$('globalSearchQuery').value||'').trim().toLowerCase(),target=$('categorySearchResults');
+    if(!target)return;
+    var dataset={
+        players:P.map(function(p){return{name:p.n,meta:p.g+' · '+p.r,href:'#/discover'}}),
+        teams:P.reduce(function(items,p){if(items.every(function(item){return item.name!==p.t})&&p.t!== 'Solo')items.push({name:p.t,meta:p.g+' · team preview',href:'#/teams'});return items},[]),
+        posts:POSTS.map(function(post){var author=post.author||(P[post.i]&&P[post.i].n)||'Player';return{name:author,meta:post.t,href:'#/feed'}}),
+        tournaments:[{name:'BGMI Pro Series',meta:'Tournament preview · no live registration',href:'#/tournaments'},{name:'Valorant Challengers',meta:'Tournament preview · no live registration',href:'#/tournaments'}]
+    };
+    var matches=dataset[activeSearchCategory].filter(function(item){return !query||(item.name+' '+item.meta).toLowerCase().indexOf(query)>-1});
+    target.innerHTML=matches.length?matches.slice(0,8).map(function(item){return '<a class="category-result" href="'+item.href+'"><b>'+esc(item.name)+'</b><small>'+esc(item.meta)+'</small></a>'}).join(''):'<p class="tag">No '+esc(activeSearchCategory)+' matched this search.</p>';
+}
+document.querySelectorAll('[data-search-category]').forEach(function(button){button.addEventListener('click',function(){activeSearchCategory=button.dataset.searchCategory;document.querySelectorAll('[data-search-category]').forEach(function(item){item.classList.toggle('on',item===button)});renderCategorySearch()})});
+$('gamerSearchTerm').addEventListener('input',renderCategorySearch);
+$('gamerSearchGame').addEventListener('change',renderCategorySearch);
+renderCategorySearch();
 var initialRouteMatch=window.location.hash.match(/^#\/([a-z-]+)$/i);
 if(initialRouteMatch)applyAppRoute(initialRouteMatch[1].toLowerCase());
 else{
