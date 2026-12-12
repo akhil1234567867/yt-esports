@@ -1,6 +1,6 @@
 # Achievement proof and verification setup
 
-The browser UI uses Firebase Storage for temporary evidence uploads and calls the `submitAchievement` and `reviewAchievement` Cloud Functions in `us-central1`. The functions validate and normalize image bytes on the server, create the pending Firestore record, and are the only path that can update a review status. The browser does not contain reviewer credentials or an admin flag.
+The browser UI uses Firebase Storage for temporary evidence uploads and calls the `submitAchievement` and `reviewAchievement` Cloud Functions in `us-central1`. A submission can include any combination of a player photo, certificate image, tournament photo, and points/leaderboard screenshot, or a public certificate/results link. Each uploaded image is validated and normalized on the server. Images remain private to the submitting player and authorized reviewers; the callable creates the pending Firestore record and is the only path that can update a review status. The browser does not contain reviewer credentials or an admin flag.
 
 ## Deploy to `yt-esports-ad314`
 
@@ -21,7 +21,7 @@ The browser UI uses Firebase Storage for temporary evidence uploads and calls th
    ```
 
    Reapply this command after editing the allowed origins. CORS is not authorization; the Storage rules still enforce owner/reviewer access.
-5. Test a submission with a real signed-in test user. Check that the temporary object is normalized to a JPEG under `achievement-proofs/{uid}/{submissionId}/evidence.jpg`, and the matching `achievementSubmissions/{submissionId}` record starts with `status: "pending"`. Confirm the owner sees it and a different ordinary user cannot read it.
+5. Test a submission with a real signed-in test user. Check that each selected temporary image is normalized to a JPEG under `achievement-proofs/{uid}/{submissionId}/{proof-type}.jpg`, and the matching `achievementSubmissions/{submissionId}` record starts with `status: "pending"`. Confirm the owner sees the proof and a different ordinary user cannot read it.
 
 ## Grant reviewer access
 

@@ -348,56 +348,67 @@ exports.submitAchievement = onCall({ region: "us-central1", maxInstances: 10 }, 
     throw callableError(error);
   }
 
-  const sourcePath = `achievement-proof-uploads/${uid}/${submission.submissionId}/evidence`;
-  const finalPath = `achievement-proofs/${uid}/${submission.submissionId}/evidence.jpg`;
-  const source = bucket.file(sourcePath);
-  const destination = bucket.file(finalPath);
-  let destinationCreated = false;
+  const uploadedEvidence = [];
+  const createdDestinations = [];
 
   try {
-    const [exists] = await source.exists();
-    if (!exists) throw new HttpsError("failed-precondition", "Upload the evidence image before submitting.");
-    const [sourceMetadata] = await source.getMetadata();
-    try {
-      validateEvidenceMetadata({
-        size: Number(sourceMetadata.size),
-        contentType: sourceMetadata.contentType,
-        customMetadata: sourceMetadata.metadata
-      });
-    } catch (error) {
-      throw callableError(error);
-    }
-    if (sourceMetadata.metadata.ownerUid !== uid || sourceMetadata.metadata.submissionId !== submission.submissionId) {
-      throw new HttpsError("permission-denied", "Evidence upload does not belong to this account.");
-    }
-    const [imageBuffer] = await source.download();
-    const image = sharp(imageBuffer, { limitInputPixels: 50_000_000 });
-    let imageMetadata;
-    try {
-      imageMetadata = await image.metadata();
-      validateDecodedImage(imageMetadata);
-    } catch (error) {
-      throw callableError(error);
-    }
-    const normalizedImage = await image.rotate().resize({
-      width: 4096,
-      height: 4096,
-      fit: "inside",
-      withoutEnlargement: true
-    }).jpeg({ quality: 85, mozjpeg: true }).toBuffer();
-    if (!normalizedImage.length || normalizedImage.length > MAX_EVIDENCE_BYTES) {
-      throw new HttpsError("invalid-argument", "Processed evidence exceeds the 10 MB limit.");
-    }
-
-    await destination.save(normalizedImage, {
-      resumable: false,
-      metadata: {
-        contentType: "image/jpeg",
-        cacheControl: "private, no-store",
-        metadata: { ownerUid: uid, submissionId: submission.submissionId }
+    for (const evidenceType of submission.evidenceTypes) {
+      const sourcePath = `achievement-proof-uploads/${uid}/${submission.submissionId}/${evidenceType}`;
+      const finalPath = `achievement-proofs/${uid}/${submission.submissionId}/${evidenceType}.jpg`;
+      const source = bucket.file(sourcePath);
+      const destination = bucket.file(finalPath);
+      const [exists] = await source.exists();
+      if (!exists) throw new HttpsError("failed-precondition", `Upload the selected ${evidenceType} image before submitting.`);
+      const [sourceMetadata] = await source.getMetadata();
+      try {
+        validateEvidenceMetadata({
+          size: Number(sourceMetadata.size),
+          contentType: sourceMetadata.contentType,
+          customMetadata: sourceMetadata.metadata
+        });
+      } catch (error) {
+        throw callableError(error);
       }
-    });
-    destinationCreated = true;
+      if (sourceMetadata.metadata.ownerUid !== uid ||
+          sourceMetadata.metadata.submissionId !== submission.submissionId ||
+          (evidenceType !== "evidence" && sourceMetadata.metadata.evidenceType !== evidenceType)) {
+        throw new HttpsError("permission-denied", "Evidence upload does not belong to this account or category.");
+      }
+      const [imageBuffer] = await source.download();
+      const image = sharp(imageBuffer, { limitInputPixels: 50_000_000 });
+      let imageMetadata;
+      try {
+        imageMetadata = await image.metadata();
+        validateDecodedImage(imageMetadata);
+      } catch (error) {
+        throw callableError(error);
+      }
+      const normalizedImage = await image.rotate().resize({
+        width: 4096,
+        height: 4096,
+        fit: "inside",
+        withoutEnlargement: true
+      }).jpeg({ quality: 85, mozjpeg: true }).toBuffer();
+      if (!normalizedImage.length || normalizedImage.length > MAX_EVIDENCE_BYTES) {
+        throw new HttpsError("invalid-argument", "Processed evidence exceeds the 10 MB limit.");
+      }
+
+      await destination.save(normalizedImage, {
+        resumable: false,
+        metadata: {
+          contentType: "image/jpeg",
+          cacheControl: "private, no-store",
+          metadata: { ownerUid: uid, submissionId: submission.submissionId, evidenceType }
+        }
+      });
+      createdDestinations.push(destination);
+      uploadedEvidence.push({
+        type: evidenceType,
+        path: finalPath,
+        contentType: "image/jpeg",
+        size: normalizedImage.length
+      });
+    }
 
     const submissionRef = db.collection("achievementSubmissions").doc(submission.submissionId);
     await submissionRef.create({
@@ -405,29 +416,33 @@ exports.submitAchievement = onCall({ region: "us-central1", maxInstances: 10 }, 
       tournamentName: submission.tournamentName,
       game: submission.game,
       placement: submission.placement,
+      points: submission.points,
       organizer: submission.organizer,
       eventDate: submission.eventDate,
       details: submission.details,
       certificateUrl: submission.certificateUrl,
-      evidencePath: finalPath,
-      evidenceContentType: "image/jpeg",
-      evidenceSize: normalizedImage.length,
+      evidenceFiles: uploadedEvidence,
+      evidencePath: uploadedEvidence[0] ? uploadedEvidence[0].path : null,
       status: "pending",
       createdAt: FieldValue.serverTimestamp()
     });
 
-    try {
-      await source.delete();
-    } catch (error) {
-      logger.warn("Could not remove the temporary evidence upload", { uid, submissionId: submission.submissionId, error });
+    for (const evidenceType of submission.evidenceTypes) {
+      try {
+        await bucket.file(`achievement-proof-uploads/${uid}/${submission.submissionId}/${evidenceType}`).delete();
+      } catch (error) {
+        logger.warn("Could not remove a temporary achievement proof upload", {
+          uid, submissionId: submission.submissionId, evidenceType, error
+        });
+      }
     }
     return { submissionId: submission.submissionId, status: "pending" };
   } catch (error) {
-    if (destinationCreated) {
+    for (const destination of createdDestinations) {
       try {
         await destination.delete({ ignoreNotFound: true });
       } catch (cleanupError) {
-        logger.error("Could not remove an uncommitted normalized evidence image", cleanupError);
+        logger.error("Could not remove an uncommitted normalized achievement proof image", cleanupError);
       }
     }
     throw callableError(error);

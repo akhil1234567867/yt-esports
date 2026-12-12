@@ -3,6 +3,9 @@
 const MAX_EVIDENCE_BYTES = 10 * 1024 * 1024;
 const MAX_IMAGE_PIXELS = 50_000_000;
 const ALLOWED_IMAGE_FORMATS = new Set(["jpeg", "png", "webp"]);
+const SUPPORTED_ACHIEVEMENT_EVIDENCE_TYPES = new Set([
+  "player-photo", "certificate", "tournament-photo", "points-table"
+]);
 const GAMER_ID_PATTERN = /^YT-([A-Z]{3})-(\d{6,})$/;
 const PROFILE_GAMES_LIMIT = 5;
 const SUPPORTED_GAMER_COUNTRY_CODES = new Set([
@@ -244,15 +247,37 @@ function validateSubmission(input) {
       throw new TypeError("Certificate link must be a public HTTPS URL.");
     }
   }
+  const evidenceTypes = input.evidenceTypes === undefined ? ["evidence"] : input.evidenceTypes;
+  if (!Array.isArray(evidenceTypes) || evidenceTypes.length > 4) {
+    throw new TypeError("Evidence types must be a list of supported image categories.");
+  }
+  const normalizedEvidenceTypes = evidenceTypes.map((type) => {
+    if (type === "evidence") return type;
+    if (!SUPPORTED_ACHIEVEMENT_EVIDENCE_TYPES.has(type)) {
+      throw new TypeError("Evidence type is not supported.");
+    }
+    return type;
+  });
+  if (normalizedEvidenceTypes.includes("evidence") && normalizedEvidenceTypes.length > 1) {
+    throw new TypeError("Legacy evidence cannot be combined with categorized evidence.");
+  }
+  if (new Set(normalizedEvidenceTypes).size !== normalizedEvidenceTypes.length) {
+    throw new TypeError("Evidence types must be unique.");
+  }
+  if (normalizedEvidenceTypes.length === 0 && !certificateUrl) {
+    throw new TypeError("Submit at least one evidence image or certificate/results link.");
+  }
   return {
     submissionId,
     tournamentName: requiredText(input.tournamentName, "Tournament name", 120, 3),
     game: requiredText(input.game, "Game", 60),
     placement: requiredText(input.placement, "Placement", 80),
+    points: optionalText(input.points, "Points or score", 40),
     organizer: optionalText(input.organizer, "Organizer", 120),
     eventDate,
     details: optionalText(input.details, "Details", 1200),
-    certificateUrl
+    certificateUrl,
+    evidenceTypes: normalizedEvidenceTypes
   };
 }
 
@@ -355,6 +380,12 @@ function validateEvidenceMetadata(metadata) {
   }
   if (!metadata.customMetadata || typeof metadata.customMetadata.ownerUid !== "string" || typeof metadata.customMetadata.submissionId !== "string") {
     throw new TypeError("Evidence upload ownership metadata is invalid.");
+  }
+  const evidenceType = metadata.customMetadata.evidenceType;
+  if (evidenceType !== undefined &&
+      evidenceType !== "evidence" &&
+      !SUPPORTED_ACHIEVEMENT_EVIDENCE_TYPES.has(evidenceType)) {
+    throw new TypeError("Evidence upload type is invalid.");
   }
 }
 

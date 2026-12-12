@@ -15,24 +15,30 @@ service firebase.storage {
         firestore.get(/databases/(default)/documents/achievementSubmissions/$(submissionId)).data.status == 'pending';
     }
 
-    match /achievement-proof-uploads/{userId}/{submissionId}/evidence {
+    match /achievement-proof-uploads/{userId}/{submissionId}/{evidenceType} {
       allow create: if signedIn() &&
         request.auth.uid == userId &&
+        evidenceType in ['evidence', 'player-photo', 'certificate', 'tournament-photo', 'points-table'] &&
         request.resource.size > 0 &&
         request.resource.size <= 10 * 1024 * 1024 &&
         request.resource.contentType in ['image/jpeg', 'image/png', 'image/webp'] &&
         request.resource.metadata.ownerUid == userId &&
-        request.resource.metadata.submissionId == submissionId;
+        request.resource.metadata.submissionId == submissionId &&
+        (evidenceType == 'evidence'
+          ? request.resource.metadata.get('evidenceType', '') == '' || request.resource.metadata.get('evidenceType', '') == 'evidence'
+          : request.resource.metadata.get('evidenceType', '') == evidenceType);
       allow read: if false;
       allow update: if false;
       allow delete: if signedIn() && request.auth.uid == userId;
     }
 
-    match /achievement-proofs/{userId}/{submissionId}/evidence.jpg {
-      allow read: if signedIn() && (request.auth.uid == userId || isAchievementReviewer());
+    match /achievement-proofs/{userId}/{submissionId}/{evidenceFile} {
+      allow read: if evidenceFile in ['evidence.jpg', 'player-photo.jpg', 'certificate.jpg', 'tournament-photo.jpg', 'points-table.jpg'] &&
+        signedIn() && (request.auth.uid == userId || isAchievementReviewer());
       allow write: if false;
       allow delete: if signedIn() &&
         request.auth.uid == userId &&
+        evidenceFile in ['evidence.jpg', 'player-photo.jpg', 'certificate.jpg', 'tournament-photo.jpg', 'points-table.jpg'] &&
         (!firestore.exists(/databases/(default)/documents/achievementSubmissions/$(submissionId)) ||
           ownedPendingSubmission(submissionId, userId));
     }

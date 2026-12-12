@@ -41,6 +41,25 @@ test("validates optional certificate links as public HTTPS URLs", () => {
   assert.throws(() => validateSubmission({ ...validSubmission, certificateUrl: "https://user:pass@league.example/certificate" }), /public HTTPS URL/);
 });
 
+test("accepts categorized proof images and points or a link-only submission", () => {
+  const submission = validateSubmission({
+    ...validSubmission,
+    evidenceTypes: ["player-photo", "certificate", "tournament-photo", "points-table"],
+    points: "42"
+  });
+  assert.deepEqual(submission.evidenceTypes, ["player-photo", "certificate", "tournament-photo", "points-table"]);
+  assert.equal(submission.points, "42");
+  assert.deepEqual(validateSubmission({
+    ...validSubmission,
+    evidenceTypes: [],
+    certificateUrl: "https://league.example/results/123"
+  }).evidenceTypes, []);
+  assert.throws(() => validateSubmission({ ...validSubmission, evidenceTypes: [] }), /at least one evidence image or certificate/);
+  assert.throws(() => validateSubmission({ ...validSubmission, evidenceTypes: ["certificate", "certificate"] }), /unique/);
+  assert.throws(() => validateSubmission({ ...validSubmission, evidenceTypes: ["identity-document"] }), /not supported/);
+  assert.throws(() => validateSubmission({ ...validSubmission, evidenceTypes: ["evidence", "certificate"] }), /cannot be combined/);
+});
+
 test("validates future tournament details and capacity", () => {
   const startsAt = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
   const registrationDeadline = new Date(startsAt.getTime() - 24 * 60 * 60 * 1000);
@@ -101,6 +120,11 @@ test("rejects oversized or invalid evidence upload metadata", () => {
     contentType: "application/pdf",
     customMetadata: { ownerUid: "player", submissionId: validSubmission.submissionId }
   }), /JPEG, PNG, or WebP/);
+  assert.throws(() => validateEvidenceMetadata({
+    size: 10,
+    contentType: "image/jpeg",
+    customMetadata: { ownerUid: "player", submissionId: validSubmission.submissionId, evidenceType: "identity-document" }
+  }), /type is invalid/);
 });
 
 test("accepts supported images and rejects malformed or oversized dimensions", () => {
