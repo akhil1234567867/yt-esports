@@ -64,6 +64,11 @@ service cloud.firestore {
       allow create, update, delete: if false;
     }
 
+    match /premiumSubscriptions/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create, update, delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

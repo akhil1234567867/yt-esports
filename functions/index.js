@@ -9,8 +9,15 @@ const logger = require("firebase-functions/logger");
 const { defineSecret, defineString } = require("firebase-functions/params");
 const sharp = require("sharp");
 const QRCode = require("qrcode");
+const crypto = require("crypto");
+const Razorpay = require("razorpay");
 const { hasPlatformAdminClaim } = require("./authorization");
 const { publicProfileData } = require("./gamer-profile");
+const {
+  PREMIUM_PRICE_INR,
+  PREMIUM_TRIAL_DAYS,
+  createPremiumSchedule
+} = require("./premium");
 const {
   GAMER_ID_PATTERN,
   MAX_EVIDENCE_BYTES,
@@ -36,6 +43,10 @@ const bucket = getStorage().bucket("yt-esports-ad314.firebasestorage.app");
 const AI_API_KEY = defineSecret("AI_API_KEY");
 const AI_API_URL = defineString("AI_API_URL", { default: "" });
 const AI_MODEL = defineString("AI_MODEL", { default: "" });
+const RAZORPAY_KEY_ID = defineSecret("RAZORPAY_KEY_ID");
+const RAZORPAY_KEY_SECRET = defineSecret("RAZORPAY_KEY_SECRET");
+const RAZORPAY_PLAN_ID = defineSecret("RAZORPAY_PLAN_ID");
+const RAZORPAY_WEBHOOK_SECRET = defineSecret("RAZORPAY_WEBHOOK_SECRET");
 
 function callableError(error) {
   if (error instanceof HttpsError) return error;
@@ -91,6 +102,164 @@ async function consumeAiRequest(uid) {
     transaction.set(usageRef, { windowStart, count: count + 1, updatedAt: FieldValue.serverTimestamp() });
   });
 }
+
+function razorpayClient() {
+  const keyId = RAZORPAY_KEY_ID.value();
+  const keySecret = RAZORPAY_KEY_SECRET.value();
+  if (!keyId || !keySecret) {
+    throw new HttpsError("failed-precondition", "Razorpay billing is not configured yet.");
+  }
+  return { keyId, keySecret, client: new Razorpay({ key_id: keyId, key_secret: keySecret }) };
+}
+
+exports.createPremiumSubscription = onCall({
+  region: "us-central1",
+  maxInstances: 10,
+  secrets: [RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_PLAN_ID]
+}, async (request) => {
+  const uid = requireAuthenticated(request);
+  const { keyId, client } = razorpayClient();
+  const planId = RAZORPAY_PLAN_ID.value();
+  if (!planId) {
+    throw new HttpsError("failed-precondition", "The YT Premium Razorpay plan is not configured.");
+  }
+
+  const userSnapshot = await db.collection("users").doc(uid).get();
+  if (!userSnapshot.exists) {
+    throw new HttpsError("failed-precondition", "Complete account setup before subscribing.");
+  }
+  const user = userSnapshot.data();
+
+  try {
+    const schedule = createPremiumSchedule();
+    const subscription = await client.subscriptions.create({
+      plan_id: planId,
+      total_count: 120,
+      customer_notify: 1,
+      quantity: 1,
+      start_at: schedule.startAt,
+      notes: {
+        uid,
+        platform: "yt-tech-hub",
+        planName: "YT Premium",
+        monthlyPriceInr: String(PREMIUM_PRICE_INR),
+        configuredTrialDays: String(PREMIUM_TRIAL_DAYS)
+      }
+    });
+    await db.collection("premiumSubscriptions").doc(uid).set({
+      uid,
+      razorpaySubscriptionId: subscription.id,
+      razorpayPlanId: planId,
+      planName: "YT Premium",
+      status: subscription.status || "created",
+      priceInr: PREMIUM_PRICE_INR,
+      trialDays: PREMIUM_TRIAL_DAYS,
+      trialEndsAt: schedule.trialEndsAt,
+      billingStartsAt: schedule.trialEndsAt,
+      email: request.auth.token.email || user.email || "",
+      createdAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp()
+    }, { merge: true });
+    return {
+      subscriptionId: subscription.id,
+      keyId,
+      name: "YT Tech Hub",
+      description: "1 month free, then ₹49/month",
+      prefill: {
+        name: user.gamerProfile?.gamerTag || user.gamerTag || "",
+        email: request.auth.token.email || user.email || "",
+        contact: typeof user.phone === "string" ? user.phone : ""
+      },
+      notes: { uid, plan: "YT Premium" }
+    };
+  } catch (error) {
+    logger.error("Could not create Razorpay subscription", { uid, error: error.message });
+    throw new HttpsError("unavailable", "The subscription could not be created. Please try again.");
+  }
+});
+
+exports.verifyPremiumSubscription = onCall({
+  region: "us-central1",
+  maxInstances: 10,
+  secrets: [RAZORPAY_KEY_SECRET]
+}, async (request) => {
+  const uid = requireAuthenticated(request);
+  const subscriptionId = typeof request.data?.subscriptionId === "string" ? request.data.subscriptionId.trim() : "";
+  const paymentId = typeof request.data?.paymentId === "string" ? request.data.paymentId.trim() : "";
+  const signature = typeof request.data?.signature === "string" ? request.data.signature.trim() : "";
+  if (!/^sub_[A-Za-z0-9]+$/.test(subscriptionId) ||
+      !/^pay_[A-Za-z0-9]+$/.test(paymentId) ||
+      !/^[a-f0-9]{64}$/i.test(signature)) {
+    throw new HttpsError("invalid-argument", "Subscription payment details are invalid.");
+  }
+  const expected = crypto.createHmac("sha256", RAZORPAY_KEY_SECRET.value())
+    .update(`${paymentId}|${subscriptionId}`)
+    .digest("hex");
+  if (!crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature))) {
+    throw new HttpsError("permission-denied", "Razorpay payment signature could not be verified.");
+  }
+  const subscriptionRef = db.collection("premiumSubscriptions").doc(uid);
+  const snapshot = await subscriptionRef.get();
+  if (!snapshot.exists || snapshot.data().razorpaySubscriptionId !== subscriptionId) {
+    throw new HttpsError("permission-denied", "This subscription does not belong to the signed-in account.");
+  }
+  await subscriptionRef.set({
+    status: "authenticated",
+    lastPaymentId: paymentId,
+    authenticatedAt: FieldValue.serverTimestamp(),
+    updatedAt: FieldValue.serverTimestamp()
+  }, { merge: true });
+  return { status: "authenticated" };
+});
+
+exports.razorpayWebhook = functionsV1.https.onRequest({
+  region: "us-central1",
+  secrets: [RAZORPAY_WEBHOOK_SECRET]
+}, async (request, response) => {
+  const secret = RAZORPAY_WEBHOOK_SECRET.value();
+  if (!secret) {
+    logger.error("Razorpay webhook secret is not configured");
+    response.status(500).send("Webhook secret is not configured");
+    return;
+  }
+  const signature = String(request.headers["x-razorpay-signature"] || "");
+  const rawBody = Buffer.isBuffer(request.rawBody)
+    ? request.rawBody
+    : Buffer.from(typeof request.body === "object" ? JSON.stringify(request.body) : String(request.body || ""));
+  const expected = crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
+  if (!signature || signature.length !== expected.length ||
+      !crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) {
+    logger.warn("Rejected Razorpay webhook with invalid signature");
+    response.status(401).send("Invalid signature");
+    return;
+  }
+  const event = typeof request.body === "object" ? request.body : JSON.parse(rawBody.toString("utf8"));
+  const subscriptionEntity = event?.payload?.subscription?.entity;
+  const subscriptionId = typeof subscriptionEntity?.id === "string" ? subscriptionEntity.id : "";
+  if (!subscriptionId) {
+    response.status(200).send("Ignored");
+    return;
+  }
+  const snapshot = await db.collection("premiumSubscriptions")
+    .where("razorpaySubscriptionId", "==", subscriptionId)
+    .limit(1)
+    .get();
+  if (!snapshot.empty) {
+    const ref = snapshot.docs[0].ref;
+    const status = subscriptionEntity.status || "unknown";
+    const paymentEntity = event?.payload?.payment?.entity;
+    await ref.set({
+      status,
+      razorpaySubscriptionId: subscriptionId,
+      lastWebhookEvent: event.event || "",
+      lastPaymentId: typeof paymentEntity?.id === "string" ? paymentEntity.id : snapshot.docs[0].data().lastPaymentId || null,
+      currentStartAt: subscriptionEntity.current_start ? new Date(subscriptionEntity.current_start * 1000).toISOString() : null,
+      currentEndAt: subscriptionEntity.current_end ? new Date(subscriptionEntity.current_end * 1000).toISOString() : null,
+      updatedAt: FieldValue.serverTimestamp()
+    }, { merge: true });
+  }
+  response.status(200).send("OK");
+});
 
 exports.askEsportsAssistant = onCall({
   region: "us-central1",

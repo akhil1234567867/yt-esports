@@ -755,6 +755,13 @@ main{min-width:0}
 .gamer-card-actions .btn{min-height:42px}
 @media(max-width:900px){.gamer-dashboard{grid-template-columns:1fr}.gamer-search-form{grid-template-columns:repeat(2,minmax(0,1fr))}.gamer-search-form input:first-child{grid-column:1/-1}}
 @media(max-width:560px){.gamer-id-card,.gamer-panel,.gamer-review-panel{padding:15px}.gamer-search-form,.gamer-search-results{grid-template-columns:1fr}.gamer-search-form input:first-child{grid-column:auto}.gamer-card-profile{align-items:flex-start}.gamer-card-avatar{width:58px;height:58px}.gamer-card-profile h3{font-size:17px}.gamer-card-actions .btn{flex:1}.gamer-card-head{align-items:flex-start}.gamer-id-number{font-size:13px;overflow-wrap:anywhere}}
+.premium-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px;padding:28px;border:1px solid var(--line);border-left:3px solid var(--cyan);background:linear-gradient(115deg,rgba(118,87,232,.16),transparent 58%),var(--bg-soft)}
+.premium-hero h2{margin:8px 0;font-size:clamp(28px,4vw,42px)}
+.premium-price{display:flex;align-items:flex-end;gap:6px;white-space:nowrap}.premium-price strong{font-size:38px;color:var(--cyan)}.premium-price span{padding-bottom:7px;color:var(--mut);font-size:13px}
+.premium-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.45fr);gap:24px;padding:24px;border:1px solid var(--line);background:var(--panel)}
+.premium-card h3{margin:8px 0 12px;font-size:24px}.premium-benefits{display:grid;gap:8px;margin:0;padding-left:18px;color:var(--mut)}
+.premium-actions{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}.premium-actions b{font-size:14px}
+@media(max-width:560px){.premium-hero,.premium-card{display:grid;grid-template-columns:1fr}.premium-hero{align-items:flex-start}.premium-price strong{font-size:32px}}
 </style>
 <style>
 .app-page[hidden]{display:none!important}
@@ -1595,6 +1602,7 @@ body.mobile-nav-open nav>div.nav-menu:last-child,body.mobile-nav-open nav .nav-m
   <a href="#/tournaments" data-app-link="tournaments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v6M8 20h8M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4"/></svg>Tournaments</a>
   <a href="#/leaderboards" data-app-link="leaderboards">Leaderboard</a>
   <a href="#/achievements" data-app-link="achievements">Achievements</a>
+  <a href="#/premium" data-app-link="premium">YT Premium</a>
   <a href="#/sponsors" data-app-link="sponsors">Sponsors &amp; partnerships</a>
   <span class="nav-label nav-label-more">Community</span>
   <a href="#/feed" data-app-link="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>Gaming feed</a>
@@ -1799,6 +1807,7 @@ body.mobile-nav-open nav>div.nav-menu:last-child,body.mobile-nav-open nav .nav-m
 <section class="sec" id="tournaments"><div class="tournament-directory-intro"><div><span class="eyebrow">LIVE EVENT DIRECTORY</span><p class="sub">Only public tournaments published by organizers appear here. Demo events and sample registrations are not shown.</p></div><p class="tag tournament-connection" id="tournamentStatus" role="status" aria-live="polite">Connecting to live tournament data...</p></div><form id="tournamentCreateForm" class="tournament-create-form" hidden><h3>Publish a tournament</h3><label>Tournament name<input required id="newTournamentName" maxlength="120"></label><label>Game<select required id="newTournamentGame"><option value="">Choose game</option></select></label><label>Format<select required id="newTournamentFormat"><option value="solo">Solo</option><option value="duo">Duo</option><option value="squad">Squad</option><option value="team">Team</option></select></label><label>Start time<input required id="newTournamentStart" type="datetime-local"></label><label>Registration deadline (optional)<input id="newTournamentDeadline" type="datetime-local"></label><label>Maximum participants<input required id="newTournamentCapacity" type="number" min="2" max="256" value="16"></label><label>Location or online details<input id="newTournamentLocation" maxlength="120" placeholder="Online or venue"></label><label>Prize pool (optional)<input id="newTournamentPrize" maxlength="120"></label><label class="tournament-description">Description<textarea id="newTournamentDescription" maxlength="1200"></textarea></label><button class="btn" type="submit">Publish tournament</button><span class="tag" id="tournamentCreateMessage" role="status"></span></form><div id="liveTournamentList" class="feature-grid" aria-live="polite"></div><div class="legacy-tournament-preview" id="tg" hidden></div></section>
 
 <section class="sec" id="leaderboardsSection"><div class="leaderboard-intro"><span class="eyebrow">COMPETE WITH PROOF</span><h2>Global leaderboards</h2><p class="sub">Rankings will be based on verified competition records, not sample statistics.</p></div><div class="leaderboard-empty"><div class="leaderboard-mark" aria-hidden="true">01</div><div><h3>Rankings are not available yet</h3><p>YT Tech Hub currently stores verified achievement records, but it does not have a global scoring or ranking service. No players are ranked using sample data.</p><a class="btn alt" href="#/achievements">View achievements &amp; verification</a></div></div></section>
+<section class="sec" id="premium"><div class="premium-hero"><div><span class="eyebrow">YT PREMIUM</span><h2>More from every match</h2><p class="sub">Start with 1 month free. Pay only ₹49 per month after your free trial.</p></div><div class="premium-price"><strong>₹0</strong><span>for 1 month</span></div></div><div class="premium-card"><div><span class="eyebrow">MEMBERSHIP</span><h3>YT Premium</h3><ul class="premium-benefits"><li>Premium player profile badge</li><li>Priority tournament discovery</li><li>Early access to platform features</li><li>No charge for the first 30 days</li><li>₹49/month after the free trial</li></ul></div><div class="premium-actions"><b id="premiumStatus">Sign in to view your membership.</b><button class="btn" type="button" id="startPremium">Start 1-month free trial</button><button class="btn alt" type="button" id="refreshPremium" hidden>Refresh status</button><p class="tag" id="premiumMessage" role="status"></p></div></div></section>
 
 <section class="sec" id="sponsors"><h2>Sponsors &amp; partnerships</h2><p class="sub">A dedicated place for player discovery and partnership enquiries.</p><div class="backend-status"><span class="eyebrow">PARTNERSHIPS ARE NOT CONNECTED</span><h3>Partner listings and enquiries are not live yet</h3><p>The current backend has no sponsor directory or enquiry delivery. Sample brand cards and the local-only enquiry form have been removed from the live experience.</p></div><div class="legacy-sponsor-preview" hidden><div class="sp" id="sp"></div><form id="sf" style="margin-top:20px"><input required placeholder="Brand name" aria-label="Brand"><input type="email" required placeholder="Contact email" aria-label="Brand email"><select required aria-label="Sponsorship type"><option value="">What will you offer?</option><option>Gear / equipment</option><option>Cash sponsorship</option><option>Team jersey branding</option><option>Content collaboration</option></select><button class="btn" type="submit">Become a sponsor</button><div class="ok" id="sk" role="status"></div></form></div></section>
 
@@ -2214,7 +2223,85 @@ function applyAuthenticatedLayout(signedIn){
  document.body.classList.toggle('authenticated',!!signedIn);
  if(signedIn){window.scrollTo(0,0)}
 }
-function setU(u,closeDialog){if(u)u.role=u.role||ROLE||'Player';else{if($('f'))$('f').reset();IMG=null;if($('pv')){$('pv').style.background='';$('pv').textContent='+'}}U=u;au();applyAuthenticatedLayout(!!u);syncAchievementAccess(fbAuth&&fbAuth.currentUser);if(typeof syncFeedComposer==='function')syncFeedComposer();if(typeof renderPlayerDashboard==='function')renderPlayerDashboard(u);if(typeof renderAccountSettings==='function')renderAccountSettings(u);if(typeof renderLiveTournaments==='function')renderLiveTournaments();if(closeDialog!==false)d.close()}
+function setU(u,closeDialog){if(u)u.role=u.role||ROLE||'Player';else{if($('f'))$('f').reset();IMG=null;if($('pv')){$('pv').style.background='';$('pv').textContent='+'}}U=u;au();applyAuthenticatedLayout(!!u);syncAchievementAccess(fbAuth&&fbAuth.currentUser);if(typeof syncFeedComposer==='function')syncFeedComposer();if(typeof renderPlayerDashboard==='function')renderPlayerDashboard(u);if(typeof renderAccountSettings==='function')renderAccountSettings(u);if(typeof renderLiveTournaments==='function')renderLiveTournaments();if(typeof refreshPremiumStatus==='function')refreshPremiumStatus();if(closeDialog!==false)d.close()}
+async function refreshPremiumStatus(){
+    if(!$('premiumStatus'))return;
+    if(!U||!fbAuth||!fbAuth.currentUser){
+        $('premiumStatus').textContent='Sign in to view your membership.';
+        $('startPremium').disabled=false;$('refreshPremium').hidden=true;
+        return;
+    }
+    try{
+        var sdk=await requireFirebase();
+        var snapshot=await sdk.firestore.getDoc(sdk.firestore.doc(fbDB,'premiumSubscriptions',fbAuth.currentUser.uid));
+        if(!snapshot.exists()){
+            $('premiumStatus').textContent='No active premium membership.';
+            $('startPremium').hidden=false;$('refreshPremium').hidden=true;
+            return;
+        }
+        var data=snapshot.data();
+        var active=['active','authenticated','pending'].includes(data.status);
+        var trialEndsAt=data.trialEndsAt?new Date(data.trialEndsAt):null;
+        var trialEndsLabel=trialEndsAt&&!Number.isNaN(trialEndsAt.getTime())?trialEndsAt.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+        var trialIsActive=trialEndsAt&&trialEndsAt.getTime()>Date.now();
+        $('premiumStatus').textContent=active
+            ?(trialIsActive&&trialEndsLabel?'Free trial active — ₹49/month starts '+trialEndsLabel:'YT Premium active — ₹49/month')
+            :'Membership status: '+(data.status||'unknown');
+        $('startPremium').hidden=active;$('refreshPremium').hidden=!active;
+    }catch(error){
+        $('premiumStatus').textContent='Membership status could not be loaded.';
+        console.error('Could not load premium status',error);
+    }
+}
+async function loadRazorpayCheckout(){
+    if(window.Razorpay)return;
+    await new Promise(function(resolve,reject){
+        var script=document.createElement('script');
+        script.src='https://checkout.razorpay.com/v1/checkout.js';
+        script.onload=resolve;script.onerror=function(){reject(new Error('Razorpay checkout could not be loaded'))};
+        document.head.appendChild(script);
+    });
+}
+$('startPremium').addEventListener('click',async function(){
+    if(!U||!fbAuth||!fbAuth.currentUser){openLogin();return}
+    var button=this,message=$('premiumMessage');
+    button.disabled=true;message.textContent='Preparing secure checkout...';
+    try{
+        await loadRazorpayCheckout();
+        var sdk=await requireFirebase();
+        var result=await sdk.functions.httpsCallable(sdk.functionsInstance,'createPremiumSubscription')({});
+        var subscription=result.data;
+        var checkout=new window.Razorpay({
+            key:subscription.keyId,
+            subscription_id:subscription.subscriptionId,
+            name:subscription.name,
+            description:subscription.description,
+            prefill:subscription.prefill,
+            notes:subscription.notes,
+            theme:{color:'#8be9fd'},
+            handler:async function(response){
+                message.textContent='Verifying payment...';
+                try{
+                    await sdk.functions.httpsCallable(sdk.functionsInstance,'verifyPremiumSubscription')({
+                        subscriptionId:response.razorpay_subscription_id,
+                        paymentId:response.razorpay_payment_id,
+                        signature:response.razorpay_signature
+                    });
+                    message.textContent='Subscription authorized. Your free month is active.';
+                    await refreshPremiumStatus();
+                }catch(error){message.textContent='Payment verification failed: '+firebaseErrorMessage(error)}
+            },
+            modal:{ondismiss:function(){message.textContent='Checkout closed. No membership was confirmed.'}}
+        });
+        checkout.open();
+        message.textContent='';
+    }catch(error){
+        console.error('Premium subscription failed',error);
+        message.textContent='Subscription could not start: '+firebaseErrorMessage(error);
+    }finally{button.disabled=false}
+});
+$('refreshPremium').addEventListener('click',refreshPremiumStatus);
+firebaseReady.then(refreshPremiumStatus);
 $('au').addEventListener('click',async function(){if(U){try{await fbSignOut()}catch(error){openLogin();$('lx').textContent='Sign out failed: '+firebaseErrorMessage(error)}}else openLogin()});
 function achievementDateLabel(value){
     if(value&&typeof value.toDate==='function')return value.toDate().toLocaleDateString();
@@ -3091,6 +3178,7 @@ var APP_ROUTES={
     leaderboards:{title:'Leaderboards',description:'Rankings grounded in verified competition results.',sections:['leaderboardsSection']},
     community:{title:'Explore',description:'Browse game communities, highlights, groups and saved posts.',sections:['pulse','groups','saved','games','shorts','videos','ai']},
     achievements:{title:'Achievements & verification',description:'Submit tournament evidence and follow its reviewer status.',sections:['achievementProof']},
+    premium:{title:'YT Premium',description:'Monthly membership for YT Tech Hub players.',sections:['premium']},
     sponsors:{title:'Sponsors & partnerships',description:'Partnership opportunities for esports players and brands.',sections:['sponsors']},
     messages:{title:'Messages & chat',description:'Private conversations with players and teams.',sections:['messages']},
     notifications:{title:'Notifications',description:'Updates from players, teams and community activity.',sections:['notifications']},
