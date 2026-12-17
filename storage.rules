@@ -9,10 +9,40 @@ service firebase.storage {
       return signedIn() && request.auth.token.achievementReviewer == true;
     }
 
+    function isPlatformAdmin() {
+      return signedIn() && request.auth.token.platformAdmin == true;
+    }
+
     function ownedPendingSubmission(submissionId, userId) {
       return firestore.exists(/databases/(default)/documents/achievementSubmissions/$(submissionId)) &&
         firestore.get(/databases/(default)/documents/achievementSubmissions/$(submissionId)).data.ownerUid == userId &&
         firestore.get(/databases/(default)/documents/achievementSubmissions/$(submissionId)).data.status == 'pending';
+    }
+
+    function isSponsorMember(orgId) {
+      return signedIn() &&
+        firestore.exists(/databases/(default)/documents/sponsorOrganizationMembers/$(orgId + "__" + request.auth.uid));
+    }
+
+    function isSponsorManager(orgId) {
+      return isSponsorMember(orgId) &&
+        firestore.get(/databases/(default)/documents/sponsorOrganizationMembers/$(orgId + "__" + request.auth.uid)).data.role in ['owner', 'admin', 'editor'];
+    }
+
+    function isSponsorAdmin(orgId) {
+      return isSponsorMember(orgId) &&
+        firestore.get(/databases/(default)/documents/sponsorOrganizationMembers/$(orgId + "__" + request.auth.uid)).data.role in ['owner', 'admin'];
+    }
+
+    function isAgreementParty(agreementId) {
+      return signedIn() &&
+        firestore.exists(/databases/(default)/documents/sponsorAgreements/$(agreementId)) &&
+        (
+          firestore.get(/databases/(default)/documents/sponsorAgreements/$(agreementId)).data.participantUids.hasAny([request.auth.uid]) ||
+          isSponsorMember(firestore.get(/databases/(default)/documents/sponsorAgreements/$(agreementId)).data.fromOrgId) ||
+          (firestore.get(/databases/(default)/documents/sponsorAgreements/$(agreementId)).data.targetOrgId is string &&
+            isSponsorMember(firestore.get(/databases/(default)/documents/sponsorAgreements/$(agreementId)).data.targetOrgId))
+        );
     }
 
     match /achievement-proof-uploads/{userId}/{submissionId}/{evidenceType} {
@@ -41,6 +71,41 @@ service firebase.storage {
         evidenceFile in ['evidence.jpg', 'player-photo.jpg', 'certificate.jpg', 'tournament-photo.jpg', 'points-table.jpg'] &&
         (!firestore.exists(/databases/(default)/documents/achievementSubmissions/$(submissionId)) ||
           ownedPendingSubmission(submissionId, userId));
+    }
+
+    match /sponsor-org-assets/{orgId}/logo/{fileName} {
+      allow read: if isPlatformAdmin() ||
+        isSponsorMember(orgId) ||
+        (firestore.exists(/databases/(default)/documents/sponsorOrganizations/$(orgId)) &&
+          firestore.get(/databases/(default)/documents/sponsorOrganizations/$(orgId)).data.verificationStatus == 'verified' &&
+          firestore.get(/databases/(default)/documents/sponsorOrganizations/$(orgId)).data.status == 'active');
+      allow create: if isSponsorManager(orgId) &&
+        request.resource.size > 0 &&
+        request.resource.size <= 3 * 1024 * 1024 &&
+        request.resource.contentType in ['image/jpeg', 'image/png', 'image/webp'];
+      allow update, delete: if false;
+    }
+
+    match /sponsor-verification/{orgId}/{userId}/{fileName} {
+      allow read: if isPlatformAdmin() || isSponsorAdmin(orgId);
+      allow create: if signedIn() &&
+        request.auth.uid == userId &&
+        isSponsorAdmin(orgId) &&
+        request.resource.size > 0 &&
+        request.resource.size <= 10 * 1024 * 1024 &&
+        request.resource.contentType in ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
+      allow update, delete: if false;
+    }
+
+    match /sponsor-agreements/{agreementId}/{userId}/{fileName} {
+      allow read: if isPlatformAdmin() || isAgreementParty(agreementId);
+      allow create: if signedIn() &&
+        request.auth.uid == userId &&
+        isAgreementParty(agreementId) &&
+        request.resource.size > 0 &&
+        request.resource.size <= 20 * 1024 * 1024 &&
+        request.resource.contentType in ['application/pdf', 'image/jpeg', 'image/png'];
+      allow update, delete: if false;
     }
 
     match /{allPaths=**} {

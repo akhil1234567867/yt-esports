@@ -756,11 +756,6 @@ exports.ensureGamerIdentity = onCall({ region: "us-central1", maxInstances: 20 }
         createdAt: userData.createdAt || FieldValue.serverTimestamp()
       };
       if (!userSnapshot.exists) base.email = request.auth.token.email || "";
-      if (!["Player", "Teammate"].includes(role)) {
-        transaction.set(userRef, base, { merge: true });
-        return { role, gamerId: null, verificationStatus: "unverified" };
-      }
-
       const countryCode = userData.gamerId
         ? String(userData.gamerId.match(GAMER_ID_PATTERN)?.[1] || userData.gamerIdCountryCode || requestedCountryCode)
         : requestedCountryCode;
@@ -799,7 +794,7 @@ exports.saveGamerProfile = onCall({ region: "us-central1", maxInstances: 20 }, a
       const userSnapshot = await transaction.get(userRef);
       if (!userSnapshot.exists) throw new HttpsError("failed-precondition", "Complete account setup before editing your Gamer ID profile.");
       const userData = userSnapshot.data();
-      if (!["Player", "Teammate"].includes(userData.role) || !GAMER_ID_PATTERN.test(userData.gamerId || "")) {
+      if (!GAMER_ID_PATTERN.test(userData.gamerId || "")) {
         throw new HttpsError("failed-precondition", "This account does not have a Gamer ID.");
       }
       const indexRef = db.collection("gamerIdIndex").doc(userData.gamerId);
@@ -957,6 +952,9 @@ exports.submitPlayerVerification = onCall({ region: "us-central1", maxInstances:
         throw new HttpsError("failed-precondition", "A Gamer ID profile is required before requesting verification.");
       }
       const userData = userSnapshot.data();
+      if (!["Player", "Teammate"].includes(userData.role)) {
+        throw new HttpsError("failed-precondition", "Only Player and Teammate accounts can request player verification.");
+      }
       if (userData.verificationStatus === "verified") {
         throw new HttpsError("failed-precondition", "This Gamer ID is already verified.");
       }
@@ -1084,6 +1082,43 @@ exports.getGamerQr = onCall({ region: "us-central1", maxInstances: 20 }, async (
   }
 });
 
+exports.setGamerProfileVisibility = onCall({ region: "us-central1", maxInstances: 20 }, async (request) => {
+  const uid = requireAuthenticated(request);
+  const visibility = request.data?.visibility;
+  if (!["public", "private"].includes(visibility)) {
+    throw new HttpsError("invalid-argument", "Profile visibility must be public or private.");
+  }
+  const userRef = db.collection("users").doc(uid);
+  const publicRef = db.collection("publicProfiles").doc(uid);
+  try {
+    await db.runTransaction(async (transaction) => {
+      const userSnapshot = await transaction.get(userRef);
+      if (!userSnapshot.exists) throw new HttpsError("failed-precondition", "Complete account setup before changing profile privacy.");
+      const userData = userSnapshot.data();
+      if (!GAMER_ID_PATTERN.test(userData.gamerId || "")) {
+        throw new HttpsError("failed-precondition", "This account does not have a Gamer ID profile.");
+      }
+      if (visibility === "public" && !userData.gamerProfile?.gamerTag) {
+        throw new HttpsError("failed-precondition", "Complete your Gamer ID profile before making it public.");
+      }
+      const indexSnapshot = await transaction.get(db.collection("gamerIdIndex").doc(userData.gamerId));
+      if (!indexSnapshot.exists || indexSnapshot.data().ownerUid !== uid) {
+        throw new HttpsError("failed-precondition", "Gamer ID ownership could not be confirmed.");
+      }
+      const profile = { ...(userData.gamerProfile || {}), profileVisibility: visibility };
+      transaction.set(userRef, { gamerProfile: profile, profileUpdatedAt: FieldValue.serverTimestamp() }, { merge: true });
+      if (visibility === "public") {
+        transaction.set(publicRef, publicProfileData({ ...userData, gamerProfile: profile }, userData.verificationStatus, () => FieldValue.serverTimestamp()), { merge: true });
+      } else {
+        transaction.delete(publicRef);
+      }
+    });
+    return { visibility };
+  } catch (error) {
+    throw callableError(error);
+  }
+});
+
 exports.cleanupDeletedUser = functionsV1.auth.user().onDelete(async (user) => {
   const uid = user.uid;
   try {
@@ -1105,3 +1140,5 @@ exports.cleanupDeletedUser = functionsV1.auth.user().onDelete(async (user) => {
     throw error;
   }
 });
+
+Object.assign(module.exports, require("./sponsor"));

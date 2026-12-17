@@ -6,6 +6,7 @@
 <title>Ykee.techhub – Esports Tournament Platform</title>
 <meta name="description" content="Ykee.techhub is a competitive gaming community for tournaments, teams, players and esports achievements.">
 <meta name="theme-color" content="#080808">
+<meta name="firebase-app-check-site-key" content="">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e0f1f'/%3E%3Cpath fill='white' transform='translate%28-7.3 -7.05%29 scale%28.0914%29' d='M335 285H468L627 428L786 285H919L670 507V598H583V507Z M368 595H886L800 670H454Z M583 667H670V891L627 963L583 891Z'/%3E%3C/svg%3E">
 <meta property="og:title" content="Ykee.techhub – Esports Tournament Platform">
 <meta property="og:description" content="Compete with the best, find your team and build your competitive gaming profile.">
@@ -717,6 +718,10 @@ main{min-width:0}
 .gamer-card-actions{justify-content:flex-start;flex-wrap:wrap;margin-top:12px}
 .gamer-qr-wrap{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--mut);font-size:11px}
 .gamer-qr-wrap img{width:78px;height:78px;padding:4px;background:#fff}
+.gamer-qr-privacy{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.gamer-qr-privacy label{display:grid;gap:6px;max-width:360px;color:var(--ink);font-size:12px}
+.gamer-qr-privacy select{min-height:40px;padding:8px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.gamer-qr-privacy .tag{margin-bottom:0}
 .gamer-id-details{display:grid;gap:12px}
 .gamer-panel h3,.gamer-review-panel h3,.gamer-search h3{margin:0 0 7px;font-size:17px}
 .gamer-panel>p,.gamer-search>div>p{margin-top:0}
@@ -762,6 +767,44 @@ main{min-width:0}
 .premium-card h3{margin:8px 0 12px;font-size:24px}.premium-benefits{display:grid;gap:8px;margin:0;padding-left:18px;color:var(--mut)}
 .premium-actions{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}.premium-actions b{font-size:14px}
 @media(max-width:560px){.premium-hero,.premium-card{display:grid;grid-template-columns:1fr}.premium-hero{align-items:flex-start}.premium-price strong{font-size:32px}}
+.sponsor-login-note,.sponsor-card,.team-directory-card{margin:14px 0;padding:clamp(16px,3vw,24px);border:1px solid var(--line);background:var(--bg-soft)}
+.sponsor-login-note h3,.sponsor-card h3,.team-directory-card h3{margin:0 0 8px}
+.sponsor-login-note p,.sponsor-card>p,.team-directory-card>p{color:var(--mut)}
+.sponsor-org-form,.sponsor-card{display:grid;gap:12px}
+.sponsor-card label,.sponsor-org-form label{display:grid;gap:6px;color:var(--mut);font-size:12px}
+.sponsor-card input,.sponsor-card textarea,.sponsor-card select,.sponsor-org-form input,.sponsor-org-form textarea,.sponsor-org-form select,.sponsor-toolbar input,.sponsor-org-picker select{
+  width:100%;min-width:0;min-height:42px;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px 'DM Sans',system-ui,sans-serif
+}
+.sponsor-card textarea,.sponsor-org-form textarea{resize:vertical}
+.sponsor-card input[type="checkbox"]{width:auto;min-height:auto;accent-color:var(--primary)}
+.sponsor-dashboard-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:12px 0 20px}
+.sponsor-dashboard-head h3{margin:0;font-size:24px}
+.sponsor-org-picker{display:grid;gap:6px;min-width:min(100%,260px);color:var(--mut);font-size:12px}
+.sponsor-tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.sponsor-tabs button{flex:none;padding:10px 12px;border:1px solid transparent;background:transparent;color:var(--mut);font:600 12px 'DM Sans',system-ui,sans-serif;cursor:pointer}
+.sponsor-tabs button[aria-current="page"]{border-color:var(--line);background:var(--panel);color:var(--cyan)}
+.sponsor-panel{padding-top:18px}
+.sponsor-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sponsor-metrics article{min-width:0;padding:16px;border:1px solid var(--line);background:var(--panel)}
+.sponsor-metrics span,.sponsor-metrics b{display:block}
+.sponsor-metrics span{color:var(--mut);font-size:11px}
+.sponsor-metrics b{margin-top:5px;color:var(--cyan);font-size:20px;overflow-wrap:anywhere}
+.sponsor-panel h3{margin:22px 0 10px}
+.sponsor-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:14px}
+.sponsor-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sponsor-list{display:grid;gap:10px}
+.sponsor-record{display:grid;gap:9px;padding:14px;border:1px solid var(--line);background:var(--panel)}
+.sponsor-record-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sponsor-record h4{margin:0;font-size:16px}
+.sponsor-record p{margin:0;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.sponsor-record-meta{color:var(--mut);font-size:11px}
+.sponsor-logo-preview{width:88px;height:88px;object-fit:contain;padding:8px;border:1px solid var(--line);background:var(--card)}
+.sponsor-record-actions{display:flex;flex-wrap:wrap;gap:8px}
+.sponsor-status-chip{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid var(--line);color:var(--cyan);font-size:10px;text-transform:uppercase}
+.sponsor-document-link{color:var(--cyan);overflow-wrap:anywhere}
+.team-directory-card form{display:grid;gap:12px}
+@media(max-width:700px){.sponsor-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sponsor-form-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.sponsor-dashboard-head{display:grid;align-items:start}.sponsor-org-picker{min-width:0}.sponsor-toolbar{grid-template-columns:1fr}.sponsor-record-head{display:grid}.sponsor-tabs button{padding:9px}.sponsor-metrics article{padding:12px}}
 </style>
 <style>
 .app-page[hidden]{display:none!important}
@@ -1714,8 +1757,9 @@ body.mobile-nav-open nav>div.nav-menu:last-child,body.mobile-nav-open nav .nav-m
       <div class="gamer-card-head"><span>YT TECH HUB · GAMER ID</span><span id="gamerVerificationBadge" class="verification-badge">Unverified</span></div>
       <div class="gamer-card-profile"><div class="gamer-card-avatar" id="gamerAvatar" aria-hidden="true">YT</div><div><h3 id="gamerTagDisplay">Your gamer identity</h3><p id="gamerSummary">Sign in to receive your permanent Gamer ID.</p><div class="gamer-id-number" id="gamerIdValue">Sign in required</div></div></div>
       <div class="gamer-card-meta" id="gamerCardMeta">Your Gamer ID is assigned by YT Tech Hub and cannot be changed.</div>
-      <div class="gamer-card-actions"><button class="btn" type="button" id="downloadGamerCard" disabled>Download gamer card</button><button class="btn alt" type="button" id="copyGamerId" disabled>Copy Gamer ID</button><button class="btn alt" type="button" id="scanGamerId">Scan Gamer QR</button></div>
+      <div class="gamer-card-actions"><button class="btn" type="button" id="showGamerQr" disabled aria-expanded="false">My QR Code</button><button class="btn alt" type="button" id="downloadGamerQr" disabled>Download QR</button><button class="btn alt" type="button" id="shareGamerProfile" disabled>Share Profile</button><button class="btn alt" type="button" id="downloadGamerCard" disabled>Download gamer card</button><button class="btn alt" type="button" id="copyGamerId" disabled>Copy Gamer ID</button><button class="btn alt" type="button" id="scanGamerId">Scan QR</button></div>
       <div id="gamerQrWrap" class="gamer-qr-wrap" hidden><img id="gamerQr" alt="QR code linking to this public Gamer ID profile"><span>Scan to open your public profile</span></div>
+      <div class="gamer-qr-privacy"><label for="gamerQrPrivacy">QR / public profile visibility<select id="gamerQrPrivacy" disabled><option value="public">Public — profile can be scanned</option><option value="private">Private — QR disabled</option></select></label><p class="tag">The QR contains only a public profile URL. Private contact and account details are never encoded.</p></div>
       <p class="tag" id="gamerDashboardStatus" role="status">Sign in to view your Gamer ID and profile status.</p>
     </article>
     <div class="gamer-id-details">
@@ -1802,14 +1846,74 @@ body.mobile-nav-open nav>div.nav-menu:last-child,body.mobile-nav-open nav .nav-m
     <div class="grid" id="grid"></div>
     </div>
 </section>
-<section class="sec" id="teammates"><h2>Teams &amp; recruitment</h2><p class="sub">Team profiles, recruitment and join requests will be surfaced here when backed by the platform.</p><div class="backend-status"><span class="eyebrow">TEAM DATA IS NOT CONNECTED</span><h3>Team recruitment is not live yet</h3><p>The current Firebase backend has no team, membership or recruitment records. The existing team cards and forms were browser-only examples, so they are not shown as live listings or accepted as submissions.</p><a class="btn alt" href="#/discover">Discover players</a></div><div class="legacy-team-preview" hidden><div class="fr" style="margin:0 0 14px"><button class="btn" id="nbt">Enable nearby search</button><label class="tag" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="vis"> Show my profile to nearby players</label></div><div class="ok" id="nbl" role="status"></div><p class="tag" style="margin:0 0 14px">Exact location is never shared with others. Players can only view an approximate distance when visibility is enabled.</p><div class="squad-filters"><label for="nbg">Game<select id="nbg" aria-label="Game"><option value="">All games</option></select></label><label for="nbr">Preferred role<select id="nbr" aria-label="Preferred role"><option value="">All roles</option></select></label><label for="nbe">Experience<select id="nbe" aria-label="Competitive experience"><option value="">Any experience</option><option value="early">0–2 years</option><option value="mid">3–5 years</option><option value="senior">6+ years</option></select></label><label for="nbs">Region · state<select id="nbs" aria-label="Your state"><option value="">Any state</option></select></label><label for="nbc">Region · city<input id="nbc" placeholder="Any city" aria-label="Your city"></label></div><div class="grid" id="nb"></div><h3 class="th">Teams seeking players</h3><div class="grid" id="tm"></div><div class="ok" id="nbm" role="status"></div><h3 class="th">Create a team</h3><form id="tf"><input required id="tfn" placeholder="Team name" aria-label="Team name"><select required id="tfg" aria-label="Game"><option value="">Choose game</option></select><select required id="tfs" aria-label="State"><option value="">Choose state</option></select><input required id="tfc" placeholder="City" aria-label="City"><input id="tfr" placeholder="Roles needed (e.g. Sniper, IGL)" aria-label="Roles needed"><button class="btn" type="submit">Create team</button></form></div></section>
+<section class="sec" id="teammates"><h2>Teams &amp; recruitment</h2><p class="sub">Published team profiles are captain-managed Firebase records. Sample team cards are not treated as real partner listings.</p><div class="team-directory-card"><form id="teamProfileForm" hidden><h3>Publish your team</h3><label>Team name<input id="teamProfileName" required maxlength="80"></label><label>Game<input id="teamProfileGame" required maxlength="60"></label><label>Country<input id="teamProfileCountry" required maxlength="80"></label><label>Team description<textarea id="teamProfileDescription" required minlength="20" maxlength="1000" rows="3"></textarea></label><button class="btn" type="submit">Publish team profile</button></form><p id="teamProfileStatus" class="gamer-form-status" role="status">Loading published teams...</p><div id="publishedTeamProfiles" class="sponsor-list"></div></div><div class="team-directory-card"><h3>Incoming sponsorship proposals</h3><div id="teamSponsorRequests" class="sponsor-list"></div><form id="teamAgreementForm" hidden><h4>Draft an agreement</h4><label>Accepted proposal<select id="teamAgreementCollaboration" required></select></label><label>Agreement title<input id="teamAgreementTitle" required maxlength="120"></label><label>Terms<textarea id="teamAgreementTerms" required minlength="50" maxlength="5000" rows="5"></textarea></label><button class="btn" type="submit">Create agreement for approval</button></form><h3>Your sponsorship agreements</h3><div id="teamSponsorAgreements" class="sponsor-list"></div></div><div class="legacy-team-preview" hidden><div class="fr" style="margin:0 0 14px"><button class="btn" id="nbt">Enable nearby search</button><label class="tag" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="vis"> Show my profile to nearby players</label></div><div class="ok" id="nbl" role="status"></div><p class="tag" style="margin:0 0 14px">Exact location is never shared with others. Players can only view an approximate distance when visibility is enabled.</p><div class="squad-filters"><label for="nbg">Game<select id="nbg" aria-label="Game"><option value="">All games</option></select></label><label for="nbr">Preferred role<select id="nbr" aria-label="Preferred role"><option value="">All roles</option></select></label><label for="nbe">Experience<select id="nbe" aria-label="Competitive experience"><option value="">Any experience</option><option value="early">0–2 years</option><option value="mid">3–5 years</option><option value="senior">6+ years</option></select></label><label for="nbs">Region · state<select id="nbs" aria-label="Your state"><option value="">Any state</option></select></label><label for="nbc">Region · city<input id="nbc" placeholder="Any city" aria-label="Your city"></label></div><div class="grid" id="nb"></div><h3 class="th">Teams seeking players</h3><div class="grid" id="tm"></div><div class="ok" id="nbm" role="status"></div><h3 class="th">Create a team</h3><form id="tf"><input required id="tfn" placeholder="Team name" aria-label="Team name"><select required id="tfg" aria-label="Game"><option value="">Choose game</option></select><select required id="tfs" aria-label="State"><option value="">Choose state</option></select><input required id="tfc" placeholder="City" aria-label="City"><input id="tfr" placeholder="Roles needed (e.g. Sniper, IGL)" aria-label="Roles needed"><button class="btn" type="submit">Create team</button></form></div></section>
 
 <section class="sec" id="tournaments"><div class="tournament-directory-intro"><div><span class="eyebrow">LIVE EVENT DIRECTORY</span><p class="sub">Only public tournaments published by organizers appear here. Demo events and sample registrations are not shown.</p></div><p class="tag tournament-connection" id="tournamentStatus" role="status" aria-live="polite">Connecting to live tournament data...</p></div><form id="tournamentCreateForm" class="tournament-create-form" hidden><h3>Publish a tournament</h3><label>Tournament name<input required id="newTournamentName" maxlength="120"></label><label>Game<select required id="newTournamentGame"><option value="">Choose game</option></select></label><label>Format<select required id="newTournamentFormat"><option value="solo">Solo</option><option value="duo">Duo</option><option value="squad">Squad</option><option value="team">Team</option></select></label><label>Start time<input required id="newTournamentStart" type="datetime-local"></label><label>Registration deadline (optional)<input id="newTournamentDeadline" type="datetime-local"></label><label>Maximum participants<input required id="newTournamentCapacity" type="number" min="2" max="256" value="16"></label><label>Location or online details<input id="newTournamentLocation" maxlength="120" placeholder="Online or venue"></label><label>Prize pool (optional)<input id="newTournamentPrize" maxlength="120"></label><label class="tournament-description">Description<textarea id="newTournamentDescription" maxlength="1200"></textarea></label><button class="btn" type="submit">Publish tournament</button><span class="tag" id="tournamentCreateMessage" role="status"></span></form><div id="liveTournamentList" class="feature-grid" aria-live="polite"></div><div class="legacy-tournament-preview" id="tg" hidden></div></section>
 
 <section class="sec" id="leaderboardsSection"><div class="leaderboard-intro"><span class="eyebrow">COMPETE WITH PROOF</span><h2>Global leaderboards</h2><p class="sub">Rankings will be based on verified competition records, not sample statistics.</p></div><div class="leaderboard-empty"><div class="leaderboard-mark" aria-hidden="true">01</div><div><h3>Rankings are not available yet</h3><p>YT Tech Hub currently stores verified achievement records, but it does not have a global scoring or ranking service. No players are ranked using sample data.</p><a class="btn alt" href="#/achievements">View achievements &amp; verification</a></div></div></section>
 <section class="sec" id="premium"><div class="premium-hero"><div><span class="eyebrow">YT PREMIUM</span><h2>More from every match</h2><p class="sub">Start with 1 month free. Pay only ₹49 per month after your free trial.</p></div><div class="premium-price"><strong>₹0</strong><span>for 1 month</span></div></div><div class="premium-card"><div><span class="eyebrow">MEMBERSHIP</span><h3>YT Premium</h3><ul class="premium-benefits"><li>Premium player profile badge</li><li>Priority tournament discovery</li><li>Early access to platform features</li><li>No charge for the first 30 days</li><li>₹49/month after the free trial</li></ul></div><div class="premium-actions"><b id="premiumStatus">Sign in to view your membership.</b><button class="btn" type="button" id="startPremium">Start 1-month free trial</button><button class="btn alt" type="button" id="refreshPremium" hidden>Refresh status</button><p class="tag" id="premiumMessage" role="status"></p></div></div></section>
 
-<section class="sec" id="sponsors"><h2>Sponsors &amp; partnerships</h2><p class="sub">A dedicated place for player discovery and partnership enquiries.</p><div class="backend-status"><span class="eyebrow">PARTNERSHIPS ARE NOT CONNECTED</span><h3>Partner listings and enquiries are not live yet</h3><p>The current backend has no sponsor directory or enquiry delivery. Sample brand cards and the local-only enquiry form have been removed from the live experience.</p></div><div class="legacy-sponsor-preview" hidden><div class="sp" id="sp"></div><form id="sf" style="margin-top:20px"><input required placeholder="Brand name" aria-label="Brand"><input type="email" required placeholder="Contact email" aria-label="Brand email"><select required aria-label="Sponsorship type"><option value="">What will you offer?</option><option>Gear / equipment</option><option>Cash sponsorship</option><option>Team jersey branding</option><option>Content collaboration</option></select><button class="btn" type="submit">Become a sponsor</button><div class="ok" id="sk" role="status"></div></form></div></section>
+<section class="sec sponsor-network" id="sponsors">
+  <div class="route-heading"><p class="eyebrow">YT TECH HUB / PARTNERSHIPS</p><h2>Sponsor Network</h2><p>Verified organizations can discover teams and players, manage campaigns, and collaborate through accountable proposals and agreements.</p></div>
+  <p class="gamer-form-status" id="sponsorStatus" role="status" aria-live="polite"></p>
+  <div class="sponsor-login-note" id="sponsorLoginPrompt"><h3>Organization access</h3><p>Sign in with a Sponsor account to create an organization profile. A verified business email, official website domain match, App Check, and manual organization review are required for public partnerships.</p><button class="btn" type="button" id="sponsorLoginButton">Log in or create Sponsor account</button></div>
+  <div class="sponsor-login-note" id="sponsorAppCheckWarning" hidden><b>App Check setup required</b><p>Add your Firebase App Check reCAPTCHA v3 site key in the page metadata before using Sponsor Network operations. Server functions reject calls without a valid App Check token.</p></div>
+  <form class="sponsor-card sponsor-org-form" id="sponsorOrganizationForm" hidden>
+    <h3>Create organization profile</h3><p class="tag">Your verified Firebase business email must match the website domain. Free consumer email providers cannot register an organization.</p>
+    <label>Organization name<input id="sponsorOrgName" required maxlength="100"></label>
+    <label>Official website<input id="sponsorOrgWebsite" required type="url" placeholder="https://company.example"></label>
+    <label>Industry<select id="sponsorOrgIndustry" required><option value="">Choose industry</option><option>Apparel</option><option>Consumer electronics</option><option>Energy</option><option>Food and beverage</option><option>Gaming</option><option>Media</option><option>Technology</option><option>Telecommunications</option><option>Other</option></select></label>
+    <label>Description<textarea id="sponsorOrgDescription" required minlength="20" maxlength="2000" rows="4"></textarea></label>
+    <button class="btn" type="submit">Create organization</button>
+  </form>
+  <div id="sponsorDashboard" hidden>
+    <div class="sponsor-dashboard-head"><div><span class="eyebrow">SPONSOR DASHBOARD</span><h3 id="sponsorDashboardTitle">Your organization</h3><p id="sponsorVerificationState" class="tag"></p></div><label class="sponsor-org-picker">Organization<select id="sponsorOrgPicker" aria-label="Choose organization"></select></label></div>
+    <nav class="sponsor-tabs" aria-label="Sponsor dashboard">
+      <button type="button" data-sponsor-tab="overview" aria-current="page">Overview</button><button type="button" data-sponsor-tab="profile">Organization Profile</button><button type="button" data-sponsor-tab="partners">Find Partners</button><button type="button" data-sponsor-tab="teams">Find Teams</button><button type="button" data-sponsor-tab="campaigns">Campaigns</button><button type="button" data-sponsor-tab="collaborations">Collaborations</button><button type="button" data-sponsor-tab="agreements">Agreements</button><button type="button" data-sponsor-tab="notifications">Notifications</button><button type="button" data-sponsor-tab="trust">Trust &amp; Safety</button>
+    </nav>
+    <div class="sponsor-panel" data-sponsor-panel="overview">
+      <div class="sponsor-metrics"><article><span>Organization status</span><b id="sponsorMetricStatus">Not submitted</b></article><article><span>Campaigns</span><b id="sponsorMetricCampaigns">0</b></article><article><span>Collaborations</span><b id="sponsorMetricCollaborations">0</b></article><article><span>Agreements</span><b id="sponsorMetricAgreements">0</b></article></div>
+      <h3>Recent activity</h3><div id="sponsorOverviewActivity" class="sponsor-list"></div>
+    </div>
+    <div class="sponsor-panel" data-sponsor-panel="profile" hidden>
+      <form class="sponsor-card" id="sponsorProfileForm">
+        <h3>Organization profile</h3><p id="sponsorBusinessEmail" class="tag"></p>
+        <label>Organization name<input id="sponsorProfileName" required maxlength="100"></label>
+        <label>Official website<input id="sponsorProfileWebsite" required type="url"></label>
+        <label>Industry<select id="sponsorProfileIndustry" required><option value="">Choose industry</option><option>Apparel</option><option>Consumer electronics</option><option>Energy</option><option>Food and beverage</option><option>Gaming</option><option>Media</option><option>Technology</option><option>Telecommunications</option><option>Other</option></select></label>
+        <label>Description<textarea id="sponsorProfileDescription" required minlength="20" maxlength="2000" rows="4"></textarea></label>
+        <label><span><input id="sponsorPublicPartnershipHistory" type="checkbox"> Show previous accepted partnerships on the public organization profile</span></label>
+        <img id="sponsorLogoPreview" class="sponsor-logo-preview" alt="Organization logo preview" hidden>
+        <label>Organization logo<input id="sponsorLogoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <button class="btn" type="submit">Save organization profile</button>
+      </form>
+      <form class="sponsor-card" id="sponsorVerificationForm">
+        <h3>Organization verification</h3><p class="tag">Upload official business documents for manual admin review. Documents remain private to organization owners/administrators and platform administrators.</p>
+        <label>Verification documents (PDF, JPEG, PNG or WebP; up to 10 MB each)<input id="sponsorVerificationFiles" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" multiple required></label>
+        <button class="btn alt" type="submit">Submit for manual review</button>
+      </form>
+      <div class="sponsor-card"><h3>Partnership history</h3><p class="tag">Accepted partnerships are visible only to organization members here. They are public only when you enable that option in the organization profile.</p><div id="sponsorPartnershipHistory" class="sponsor-list"></div></div>
+      <div id="sponsorMemberPanel" class="sponsor-card"><h3>Organization access</h3><p class="tag">Owners and administrators can assign editor or viewer access to existing YT Tech Hub accounts.</p><form id="sponsorMemberForm"><label>Firebase user UID<input id="sponsorMemberUid" required maxlength="128"></label><label>Role<select id="sponsorMemberRole"><option value="editor">Editor</option><option value="viewer">Viewer</option><option value="admin">Admin</option></select></label><button class="btn alt" type="submit">Add organization member</button></form></div>
+    </div>
+    <div class="sponsor-panel" data-sponsor-panel="partners" hidden><div class="sponsor-toolbar"><input id="sponsorDirectorySearch" type="search" maxlength="80" placeholder="Search verified organizations and players"><button class="btn" type="button" id="sponsorSearchPartners">Search</button></div><div id="sponsorOrganizationsList" class="sponsor-list"></div><h3>Public player profiles</h3><div id="sponsorPlayersList" class="sponsor-list"></div></div>
+    <div class="sponsor-panel" data-sponsor-panel="teams" hidden><div id="sponsorTeamsList" class="sponsor-list"></div></div>
+    <div class="sponsor-panel" data-sponsor-panel="campaigns" hidden>
+      <form class="sponsor-card" id="sponsorCampaignForm"><h3>Create sponsorship campaign</h3><label>Campaign title<input id="sponsorCampaignTitle" required maxlength="120"></label><label>Game<input id="sponsorCampaignGame" required maxlength="60"></label><label>Description<textarea id="sponsorCampaignDescription" required minlength="20" maxlength="2000" rows="4"></textarea></label><label>Deliverables (comma-separated)<input id="sponsorCampaignDeliverables" required placeholder="Equipment, social post"></label><div class="sponsor-form-grid"><label>Starts<input id="sponsorCampaignStarts" type="date" required></label><label>Ends<input id="sponsorCampaignEnds" type="date" required></label><label>Budget (INR, optional)<input id="sponsorCampaignBudget" type="number" min="0" max="1000000000"></label></div><label>Visibility<select id="sponsorCampaignStatus"><option value="draft">Draft</option><option value="active">Publish campaign (verified organizations only)</option></select></label><button class="btn" type="submit">Create campaign</button></form>
+      <h3>Your campaigns</h3><div id="sponsorCampaignList" class="sponsor-list"></div>
+    </div>
+    <div class="sponsor-panel" data-sponsor-panel="collaborations" hidden><div id="sponsorCollaborationList" class="sponsor-list"></div></div>
+    <div class="sponsor-panel" data-sponsor-panel="agreements" hidden>
+      <form class="sponsor-card" id="sponsorAgreementForm"><h3>Draft an agreement</h3><label>Accepted collaboration<select id="sponsorAgreementCollaboration" required></select></label><label>Agreement title<input id="sponsorAgreementTitle" required maxlength="120"></label><label>Terms<textarea id="sponsorAgreementTerms" required minlength="50" maxlength="5000" rows="6"></textarea></label><button class="btn" type="submit">Create agreement for approval</button></form>
+      <div id="sponsorAgreementList" class="sponsor-list"></div>
+    </div>
+    <div class="sponsor-panel" data-sponsor-panel="notifications" hidden><p class="tag">Notifications are derived from real partnership and agreement status changes; no sample activity is shown.</p><div id="sponsorNotificationsList" class="sponsor-list"></div></div>
+    <div class="sponsor-panel" data-sponsor-panel="trust" hidden>
+      <div class="sponsor-card"><h3>Report or block an organization</h3><form id="sponsorReportForm"><label>Organization ID<input id="sponsorSafetyOrgId" required maxlength="128"></label><label>Reason<select id="sponsorReportReason"><option>Fraud or impersonation</option><option>Suspicious activity</option><option>Abusive behavior</option><option>Misleading campaign</option><option>Other</option></select></label><label>Details<textarea id="sponsorReportDetails" maxlength="1000" rows="3"></textarea></label><div class="fr"><button class="btn alt" type="submit">Submit report</button><button class="btn alt" type="button" id="sponsorBlockButton">Block organization</button><button class="btn alt" type="button" id="sponsorUnblockButton">Unblock organization</button></div></form></div>
+      <div class="sponsor-card"><h3>Audit history</h3><div id="sponsorAuditList" class="sponsor-list"></div></div>
+      <div class="sponsor-card" id="sponsorAdminReview" hidden><h3>Admin organization review</h3><p class="tag">Manual document review is required before approving an organization.</p><div id="sponsorReviewQueue" class="sponsor-list"></div><h3>Fraud and safety reports</h3><div id="sponsorAdminReports" class="sponsor-list"></div></div>
+    </div>
+  </div>
+</section>
 
 <section class="sec" id="orgs">
 <h2>For organizations</h2>
@@ -1854,7 +1958,7 @@ body.mobile-nav-open nav>div.nav-menu:last-child,body.mobile-nav-open nav .nav-m
     <b>Privacy by design</b>
     <p>Real name, age, phone number, contact email and precise location stay private. Choose who can see your posts and activity.</p>
     <div class="privacy-control">
-      <label>Profile visibility<select id="profileVisibilitySetting"><option value="public">Public</option><option value="friends">Friends only</option><option value="private">Private</option></select></label>
+      <label>Profile and QR visibility<select id="profileVisibilitySetting"><option value="public">Public</option><option value="private">Private</option></select></label>
       <button class="btn" type="button" id="saveProfileVisibility">Save privacy</button>
     </div>
     <p id="privacySaveStatus" class="gamer-form-status" role="status"></p>
@@ -1926,7 +2030,8 @@ const FIREBASE_CONFIG = {
     measurementId: "G-EDJ18CP3W8"
 };
 
-var fbAuth=null,fbDB=null,firebaseInitError=null,authStateListenerAttached=false,firebaseAuthBusy=false;
+const APP_CHECK_SITE_KEY = document.querySelector('meta[name="firebase-app-check-site-key"]').content.trim();
+var fbAuth=null,fbDB=null,firebaseInitError=null,authStateListenerAttached=false,firebaseAuthBusy=false,appCheckConfigured=false;
 var firebaseReady=(async function(){
     var sdk=await Promise.all([
         import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
@@ -1943,6 +2048,15 @@ var firebaseReady=(async function(){
     fbDB=firestoreSdk.getFirestore(app);
     var fbStorage=storageSdk.getStorage(app);
     var fbFunctions=functionsSdk.getFunctions(app,'us-central1');
+    var appCheckInstance=null;
+    if(APP_CHECK_SITE_KEY){
+        var appCheckSdk=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js');
+        appCheckInstance=appCheckSdk.initializeAppCheck(app,{
+            provider:new appCheckSdk.ReCaptchaV3Provider(APP_CHECK_SITE_KEY),
+            isTokenAutoRefreshEnabled:true
+        });
+        appCheckConfigured=!!appCheckInstance;
+    }
     window.fbAuth=fbAuth;
     window.fbDB=fbDB;
     if(!authStateListenerAttached){
@@ -1970,7 +2084,7 @@ var firebaseReady=(async function(){
         }
     });
     }
-    return {auth:authSdk,firestore:firestoreSdk,storage:storageSdk,storageInstance:fbStorage,functions:functionsSdk,functionsInstance:fbFunctions};
+    return {auth:authSdk,firestore:firestoreSdk,storage:storageSdk,storageInstance:fbStorage,functions:functionsSdk,functionsInstance:fbFunctions,appCheckConfigured:appCheckConfigured};
 })().catch(function(error){
     firebaseInitError=error;
     console.error('Firebase initialization failed',error);
@@ -2223,7 +2337,7 @@ function applyAuthenticatedLayout(signedIn){
  document.body.classList.toggle('authenticated',!!signedIn);
  if(signedIn){window.scrollTo(0,0)}
 }
-function setU(u,closeDialog){if(u)u.role=u.role||ROLE||'Player';else{if($('f'))$('f').reset();IMG=null;if($('pv')){$('pv').style.background='';$('pv').textContent='+'}}U=u;au();applyAuthenticatedLayout(!!u);syncAchievementAccess(fbAuth&&fbAuth.currentUser);if(typeof syncFeedComposer==='function')syncFeedComposer();if(typeof renderPlayerDashboard==='function')renderPlayerDashboard(u);if(typeof renderAccountSettings==='function')renderAccountSettings(u);if(typeof renderLiveTournaments==='function')renderLiveTournaments();if(typeof refreshPremiumStatus==='function')refreshPremiumStatus();if(closeDialog!==false)d.close()}
+function setU(u,closeDialog){if(u)u.role=u.role||ROLE||'Player';else{if($('f'))$('f').reset();IMG=null;if($('pv')){$('pv').style.background='';$('pv').textContent='+'}}U=u;au();applyAuthenticatedLayout(!!u);syncAchievementAccess(fbAuth&&fbAuth.currentUser);if(typeof syncFeedComposer==='function')syncFeedComposer();if(typeof renderPlayerDashboard==='function')renderPlayerDashboard(u);if(typeof renderAccountSettings==='function')renderAccountSettings(u);if(typeof renderLiveTournaments==='function')renderLiveTournaments();if(typeof refreshPremiumStatus==='function')refreshPremiumStatus();if(typeof refreshSponsorDashboard==='function')refreshSponsorDashboard();if(typeof loadTeamDirectory==='function'&&u&&['Player','Teammate'].includes(u.role))loadTeamDirectory();if(closeDialog!==false)d.close()}
 async function refreshPremiumStatus(){
     if(!$('premiumStatus'))return;
     if(!U||!fbAuth||!fbAuth.currentUser){
@@ -2559,11 +2673,7 @@ function X(p){return EXP[P.indexOf(p)]}
 function yrs(p){return new Date().getFullYear()-X(p).s}
 $('ft').innerHTML='<h3>Player profiles</h3>'+P.map(function(p,i){return{p:p,i:i}}).sort(function(a,b){return b.p.rt-a.p.rt}).slice(0,4).map(function(o){var p=o.p;return '<button class="fi" data-i="'+o.i+'"><span class="av" style="background:'+p.col+'">'+init(p.n)+'</span><span class="fn"><b>'+esc(p.n)+'</b><small>'+esc(p.g)+' · '+esc(p.r)+'</small></span><span class="pulse-arrow" aria-hidden="true">→</span></button>'}).join('')+'<p class="tag" style="margin:12px 0 0">Sample player profiles. Select one to view details.</p>';
 $('ft').addEventListener('click',function(e){var b=e.target.closest('.fi');if(!b)return;$('g').value='';$('gf').value='';$('q').value='';render();var c=document.querySelector('#grid .p[data-i="'+b.dataset.i+'"]');if(c)c.click()});
-var SP=[{n:'Volt Gear',l:'VG',t:'Gaming peripherals',o:'Mouse, keyboard and headset sponsorship for players who compete regularly.',p:[0,1,4]},{n:'Rage Energy',l:'RE',t:'Energy drink',o:'Cash and product sponsorship during tournament season.',p:[0,2]},{n:'NexaPhone',l:'NX',t:'Smartphones',o:'High refresh rate phones for mobile eSports players.',p:[2,5]},{n:'Pixel Arena',l:'PA',t:'Gaming cafe',o:'Practice rooms and bootcamp facilities.',p:[1,3]},{n:'StreamPlus',l:'S+',t:'Streaming platform',o:'Streaming setup and channel growth support.',p:[3,5]}];
-function spn(p){var i=P.indexOf(p),r=SP.filter(function(s){return s.p.indexOf(i)>-1}).map(function(s){return s.n});return r.length?r.join(', '):'None yet'}
-$('sp').innerHTML=SP.map(function(s,k){return '<button class="sc" data-k="'+k+'"><div class="sl">'+esc(s.l)+'</div><b>'+esc(s.n)+'</b><small>'+esc(s.t)+' · Example partnership</small></button>'}).join('');
-$('sp').addEventListener('click',function(e){var b=e.target.closest('.sc');if(!b)return;var s=SP[+b.dataset.k];$('m').innerHTML='<button class="x" aria-label="Close" onclick="d.close()">×</button><div class="sl">'+esc(s.l)+'</div><h3 style="margin:0 0 4px;font-size:22px">'+esc(s.n)+'</h3><div class="tag">'+esc(s.t)+'</div><p style="font-size:14px">'+esc(s.o)+'</p><h4>Sponsored players</h4><p style="font-size:14px;margin:0">'+s.p.map(function(i){return esc(P[i].n)}).join(', ')+'</p>';$('d').showModal()});
-$('sf').addEventListener('submit',function(e){e.preventDefault();$('sk').textContent='Thank you! Our team will contact you soon (demo).';e.target.reset()});
+function spn(){return'No verified partnership data listed'}
 var SHL=[{t:'Last circle clutch 1v4',o:'NightFury'},{t:'Ace on Ascent',o:'Vyra'},{t:'Winning with a rush',o:'Rudra'},{t:'Taking the site with smokes',o:'Zoya'},{t:'AWP 3k flick',o:'Kaal'}];
 function rs(){$('sh').innerHTML=SHL.map(function(s,k){return '<button class="sv" data-k="'+k+'">'+(s.u?'<video src="'+s.u+'" muted playsinline preload="metadata"></video>':'')+'<span class="pl">'+(s.u?'New':'Preview')+'</span><span><b>'+esc(s.o)+'</b><br>'+esc(s.t)+'</span></button>'}).join('')}
 rs();
@@ -2656,7 +2766,7 @@ function renderPublicGameAccounts(profile){
     var identity=card.querySelector('.public-gamer-id');
     if(identity)identity.insertAdjacentElement('afterend',section);
 }
-var gamerSearchMatches=[],gamerScannerStream=null,gamerScannerFrame=0,gamerScannerBusy=false,gamerQrDecoderPromise=null;
+var gamerSearchMatches=[],gamerScannerStream=null,gamerScannerFrame=0,gamerScannerBusy=false,gamerQrDecoderPromise=null,gamerQrUrl='';
 function stopGamerScanner(){
     if(gamerScannerFrame)cancelAnimationFrame(gamerScannerFrame);
     gamerScannerFrame=0;gamerScannerBusy=false;
@@ -2773,16 +2883,21 @@ async function showPublicGamerRoute(){
     if(window.location.hash.toUpperCase()!=='#GAMER/'+requestedId&&publicGamerRouteId===requestedId)publicGamerRouteId='';
 }
 async function refreshGamerDashboard(context){
+    gamerQrUrl='';
     $('gamerQrWrap').hidden=true;
     $('gamerQr').removeAttribute('src');
+    $('showGamerQr').disabled=true;$('showGamerQr').setAttribute('aria-expanded','false');
+    $('downloadGamerQr').disabled=true;$('shareGamerProfile').disabled=true;
     $('downloadGamerCard').disabled=true;
     $('copyGamerId').disabled=true;
+    $('gamerQrPrivacy').disabled=true;
     $('playerVerificationForm').hidden=true;
     $('playerVerifierPanel').hidden=true;
     if(!context){
         $('gamerTagDisplay').textContent='Your gamer identity';
         $('gamerSummary').textContent='Sign in to receive your permanent Gamer ID.';
         $('gamerIdValue').textContent='Sign in required';
+        $('gamerQrPrivacy').value='private';
         $('gamerCardMeta').textContent='Your Gamer ID is assigned by YT Tech Hub and cannot be changed.';
         $('gamerAvatar').textContent='YT';$('gamerAvatar').style.backgroundImage='';
         $('gamerVerificationBadge').textContent='Unverified';$('gamerVerificationBadge').className='verification-badge';
@@ -2806,29 +2921,41 @@ async function refreshGamerDashboard(context){
         $('gamerTagDisplay').textContent=(publicProfile&&publicProfile.gamerTag)||profile.n||'Complete your Gamer ID profile';
         $('gamerSummary').textContent=publicProfile?[(publicProfile.preferredGames||[]).join(', '),publicProfile.country,publicProfile.currentTeam].filter(Boolean).join(' · '):'Your ID is ready. Add a public profile to be discoverable.';
         $('gamerIdValue').textContent=gamerId||'Not available for this account role';
+        $('gamerQrPrivacy').value=publicProfile?'public':(profile.gamerProfile&&profile.gamerProfile.profileVisibility)||'private';
+        $('gamerQrPrivacy').disabled=!gamerId||!profile.gamerProfile||!profile.gamerProfile.gamerTag;
         $('gamerCardMeta').textContent=publicProfile?'Permanent player identity · Joined '+(gamerDate(publicProfile.joinedAt)||'date unavailable'):profile.gamerProfile&&profile.gamerProfile.profileVisibility==='private'?'Your profile is private. Choose public visibility to create a scannable card.':'Complete your profile to publish your Gamer ID.';
         $('gamerAvatar').innerHTML=publicProfile&&publicProfile.avatar?'<img src="'+esc(publicProfile.avatar)+'" alt="">':esc(init((publicProfile&&publicProfile.gamerTag)||profile.n||'YT'));
         var verification=data.verificationStatus||'unverified';
         $('gamerVerificationBadge').textContent=verification==='verified'?'Verified':verification==='pending'?'Verification pending':'Unverified';
         $('gamerVerificationBadge').className='verification-badge '+(verification==='verified'?'verified':verification==='pending'?'pending':'');
-        $('gamerDashboardStatus').textContent=gamerId?'Gamer ID assigned and stored in your Firebase account. It cannot be edited.':(profile.role==='Sponsor'||profile.role==='Organizer'?'Gamer IDs are available to player and teammate accounts.':'A Gamer ID has not been assigned.');
+        $('gamerDashboardStatus').textContent=gamerId?'Unique Gamer ID assigned and stored in your Firebase account. It cannot be edited.':'A Gamer ID has not been assigned.';
         $('copyGamerId').disabled=!gamerId;
-        $('playerVerificationForm').hidden=!gamerId||verification==='verified'||verification==='pending';
+        $('showGamerQr').disabled=!gamerId||!publicProfile;
+        $('shareGamerProfile').disabled=!gamerId||!publicProfile;
+        $('downloadGamerQr').disabled=!gamerId||!publicProfile;
+        var playerAccount=['Player','Teammate'].includes(profile.role);
+        $('playerVerificationForm').hidden=!playerAccount||!gamerId||verification==='verified'||verification==='pending';
         if(gamerId&&publicProfile){
             var qr=await sdk.functions.httpsCallable(sdk.functionsInstance,'getGamerQr')({});
-            $('gamerQr').src=qr.data.qrDataUrl;$('gamerQrWrap').hidden=false;$('downloadGamerCard').disabled=false;
+            gamerQrUrl=qr.data.url;
+            $('gamerQr').src=qr.data.qrDataUrl;
+            $('showGamerQr').disabled=false;$('shareGamerProfile').disabled=false;$('downloadGamerQr').disabled=false;
+            $('downloadGamerCard').disabled=false;
         }else if(gamerId)$('downloadGamerCard').disabled=true;
         var achievements=data.verifiedAchievements||[];
         $('gamerPortfolio').innerHTML=achievements.length?achievements.map(function(item){return '<article class="gamer-achievement"><b>'+esc(item.tournamentName)+'</b><span>'+esc(item.game)+' · '+esc(item.placement)+' · '+esc(item.eventDate)+'</span></article>'}).join(''):'<p class="tag">No verified achievements yet. Approved results will appear here after reviewer verification.</p>';
         var verificationResult=await sdk.functions.httpsCallable(sdk.functionsInstance,'getMyPlayerVerification')({});
         var submissions=verificationResult.data.submissions||[];
-        $('playerVerificationState').innerHTML='<h3>Verification status</h3>'+(!gamerId?'<p class="tag">A Gamer ID is available to player and teammate accounts.</p>':submissions.length?submissions.map(function(item){return '<article class="gamer-achievement"><b>'+esc(item.status==='verified'?'Verified player':item.status==='pending'?'Request under review':'Request not approved')+'</b><span>'+esc(gamerDate(item.createdAt)||'Recently submitted')+'</span>'+(item.reviewNote?'<span>Reviewer note: '+esc(item.reviewNote)+'</span>':'')+'</article>'}).join(''):'<p class="tag">Unverified. Submit a request when your profile and evidence are ready.</p>');
+        $('playerVerificationState').innerHTML='<h3>Verification status</h3>'+(!playerAccount?'<p class="tag">Player verification review is available to Player and Teammate accounts.</p>':submissions.length?submissions.map(function(item){return '<article class="gamer-achievement"><b>'+esc(item.status==='verified'?'Verified player':item.status==='pending'?'Request under review':'Request not approved')+'</b><span>'+esc(gamerDate(item.createdAt)||'Recently submitted')+'</span>'+(item.reviewNote?'<span>Reviewer note: '+esc(item.reviewNote)+'</span>':'')+'</article>'}).join(''):'<p class="tag">Unverified. Submit a request when your profile and evidence are ready.</p>');
         if(fbAuth.currentUser&&fbAuth.currentUser.getIdTokenResult){
             var token=await fbAuth.currentUser.getIdTokenResult();
             if(token.claims.playerVerifier===true){$('playerVerifierPanel').hidden=false;await refreshPlayerVerifierQueue(sdk)}
         }
     }catch(error){
         console.error('Could not load Gamer ID dashboard',error);
+        gamerQrUrl='';
+        $('gamerQrWrap').hidden=true;
+        $('showGamerQr').disabled=true;$('downloadGamerQr').disabled=true;$('shareGamerProfile').disabled=true;$('downloadGamerCard').disabled=true;
         $('gamerDashboardStatus').textContent='Gamer ID could not be loaded: '+firebaseErrorMessage(error);
     }
 }
@@ -2886,6 +3013,56 @@ $('copyGamerId').addEventListener('click',async function(){
     if(!gamerId||gamerId.indexOf('YT-')!==0)return;
     try{await navigator.clipboard.writeText(gamerId);$('gamerDashboardStatus').textContent='Gamer ID copied.'}
     catch(error){console.error('Could not copy Gamer ID',error);$('gamerDashboardStatus').textContent='Copy failed. Select and copy the Gamer ID manually.'}
+});
+$('showGamerQr').addEventListener('click',function(){
+    if(!gamerQrUrl)return;
+    $('gamerQrWrap').hidden=!$('gamerQrWrap').hidden;
+    this.setAttribute('aria-expanded',String(!$('gamerQrWrap').hidden));
+});
+$('downloadGamerQr').addEventListener('click',function(){
+    if(!gamerQrUrl||!$('gamerQr').src)return;
+    var link=document.createElement('a');
+    link.href=$('gamerQr').src;link.download=$('gamerIdValue').textContent+'-qr.png';
+    document.body.appendChild(link);link.click();link.remove();
+});
+$('shareGamerProfile').addEventListener('click',async function(){
+    if(!gamerQrUrl)return;
+    try{
+        if(navigator.share)await navigator.share({title:$('gamerTagDisplay').textContent+' · YT Gamer ID',url:gamerQrUrl});
+        else if(navigator.clipboard){await navigator.clipboard.writeText(gamerQrUrl);$('gamerDashboardStatus').textContent='Public profile link copied.'}
+        else $('gamerDashboardStatus').textContent='Copy this public profile link: '+gamerQrUrl;
+    }catch(error){
+        if(error&&error.name==='AbortError')return;
+        console.error('Could not share Gamer ID profile',error);
+        $('gamerDashboardStatus').textContent='Could not share the profile link: '+firebaseErrorMessage(error);
+    }
+});
+async function saveGamerProfileVisibility(visibility,statusTarget){
+    if(!U){openLogin();return}
+    if(!U.gamerProfile||!U.gamerProfile.gamerTag){
+        statusTarget.textContent='Complete your Gamer ID profile before changing QR visibility.';
+        return;
+    }
+    var controls=[$('gamerQrPrivacy'),$('profileVisibilitySetting')];
+    controls.forEach(function(control){if(control)control.disabled=true});
+    statusTarget.textContent='Saving profile privacy...';
+    try{
+        var sdk=await requireFirebase();
+        await sdk.functions.httpsCallable(sdk.functionsInstance,'setGamerProfileVisibility')({visibility:visibility});
+        U.gamerProfile=Object.assign({},U.gamerProfile,{profileVisibility:visibility});
+        await refreshGamerDashboard({sdk:sdk,user:fbAuth.currentUser,profile:U});
+        statusTarget.textContent=visibility==='public'?'Your profile and QR code are public.':'Your profile is private and its QR code is disabled.';
+    }catch(error){
+        console.error('Gamer profile privacy update failed',error);
+        statusTarget.textContent='Could not update profile privacy: '+firebaseErrorMessage(error);
+        if(statusTarget===$('privacySaveStatus'))$('profileVisibilitySetting').value=U.gamerProfile.profileVisibility||'private';
+        else $('gamerQrPrivacy').value=U.gamerProfile.profileVisibility||'private';
+    }finally{
+        controls.forEach(function(control){if(control)control.disabled=!U||!U.gamerProfile||!U.gamerProfile.gamerTag});
+    }
+}
+$('gamerQrPrivacy').addEventListener('change',function(){
+    saveGamerProfileVisibility(this.value,$('gamerDashboardStatus'));
 });
 $('downloadGamerCard').addEventListener('click',async function(){
     var gamerId=$('gamerIdValue').textContent,qr=$('gamerQr').src;
@@ -3548,6 +3725,9 @@ function renderAccountSettings(user){
         ?'Signed in with Firebase · '+(user.emailVerified?'Email verified':'Email not verified')+'. Private account details are visible only to you.'
         :'Account email, verification and profile controls are available to the signed-in account owner only.';
     $('settingsProfile').hidden=!signedIn;
+    var canManageGamerPrivacy=signedIn&&user.gamerProfile&&user.gamerProfile.gamerTag;
+    $('profileVisibilitySetting').disabled=!canManageGamerPrivacy;
+    $('profileVisibilitySetting').value=canManageGamerPrivacy?user.gamerProfile.profileVisibility||'private':'private';
     $('join').hidden=!signedIn;
 }
 function renderPlayerDashboard(user,data){
@@ -3687,8 +3867,8 @@ $('groupList').addEventListener('click',function(event){
 });
 renderGroups();
 var privacySetting=$('profileVisibilitySetting');
-if(privacySetting)privacySetting.value=readLocalFeature('ytProfileVisibility','public');
-$('saveProfileVisibility').addEventListener('click',function(){writeLocalFeature('ytProfileVisibility',$('profileVisibilitySetting').value);$('privacySaveStatus').textContent='Privacy updated: '+$('profileVisibilitySetting').value+'.'});
+if(privacySetting&&!U)privacySetting.value='private';
+$('saveProfileVisibility').addEventListener('click',function(){saveGamerProfileVisibility($('profileVisibilitySetting').value,$('privacySaveStatus'))});
 var blockedUsers=readLocalFeature('ytBlockedUsers',[]);
 function renderBlockedUsers(){
     $('blockedUserList').innerHTML=blockedUsers.length?blockedUsers.map(function(name,index){return '<span class="blocked-chip">'+esc(name)+' <button type="button" class="btn alt" data-unblock="'+index+'">Unblock</button></span>'}).join(''):'<span class="tag">No blocked users.</span>';
@@ -3728,6 +3908,576 @@ else{
     if(window.location.hash===''||window.location.hash==='#')history.replaceState(null,'',window.location.pathname+window.location.search+'#/home');
 }
 if(window.location.hash.toLowerCase().indexOf('#gamer/')===0)showPublicGamerRoute();
+</script>
+<script>
+var sponsorWorkspace={organizations:[],campaigns:[],collaborations:[],agreements:[],teams:[]};
+var sponsorDirectory={organizations:[],teams:[],players:[]};
+var sponsorRefreshBusy=false;
+function sponsorSelectedOrg(){
+    return sponsorWorkspace.organizations.find(function(org){return org.id===$('sponsorOrgPicker').value})||sponsorWorkspace.organizations[0]||null;
+}
+async function sponsorCall(name,payload){
+    var sdk=await requireFirebase();
+    if(!sdk.appCheckConfigured)throw new Error('Firebase App Check is not configured. Add the reCAPTCHA v3 site key in the page metadata.');
+    return sdk.functions.httpsCallable(sdk.functionsInstance,name)(payload||{});
+}
+function sponsorDate(value){
+    var date=value&&typeof value.toDate==='function'?value.toDate():value?new Date(value):null;
+    return date&&!Number.isNaN(date.getTime())?date.toLocaleDateString():'';
+}
+function sponsorStatusMessage(message,error){
+    $('sponsorStatus').textContent=message;
+    if(error)console.error('Sponsor Network operation failed',error);
+}
+function sponsorPanel(tab){
+    document.querySelectorAll('[data-sponsor-panel]').forEach(function(panel){panel.hidden=panel.dataset.sponsorPanel!==tab});
+    document.querySelectorAll('[data-sponsor-tab]').forEach(function(button){
+        if(button.dataset.sponsorTab===tab)button.setAttribute('aria-current','page');
+        else button.removeAttribute('aria-current');
+    });
+}
+function sponsorProposalForm(type,id,name){
+    return '<form class="sponsor-proposal-form" data-sponsor-proposal data-target-type="'+esc(type)+'" data-target-id="'+esc(id)+'"><p class="tag">Proposal to '+esc(name)+'</p><label>Proposal title<input name="title" required maxlength="120"></label><label>Details<textarea name="message" required minlength="20" maxlength="2000" rows="3"></textarea></label><div class="sponsor-form-grid"><label>Duration (months)<input name="durationMonths" type="number" min="1" max="24" value="3" required></label><label>Budget (INR, optional)<input name="budgetInr" type="number" min="0" max="1000000000"></label></div><label>Deliverables (comma-separated)<input name="deliverables" maxlength="600" placeholder="Social post, team jersey"></label><button class="btn" type="submit">Send partnership proposal</button></form>';
+}
+function renderSponsorDirectory(){
+    $('sponsorOrganizationsList').innerHTML=sponsorDirectory.organizations.length?sponsorDirectory.organizations.map(function(org){
+        var campaigns=org.activeCampaigns||[],history=org.previousPartnerships||[];
+        var campaignMarkup=campaigns.length?'<div><b>Active campaigns</b>'+campaigns.map(function(item){return '<p>'+esc(item.title)+' · '+esc(item.game)+' · '+esc(item.startsAt)+' to '+esc(item.endsAt)+'</p>'}).join('')+'</div>':'';
+        var historyMarkup=history.length?'<div><b>Previous partnerships</b><p>'+history.map(function(item){return esc(item.name)+' ('+esc(item.type)+')'}).join(' · ')+'</p></div>':'';
+        var logoMarkup=org.logoPath?'<img class="sponsor-logo-preview" data-sponsor-logo-path="'+esc(org.logoPath)+'" alt="'+esc(org.name)+' logo" hidden>':'';
+        return '<article class="sponsor-record" data-sponsor-card>'+logoMarkup+'<div class="sponsor-record-head"><div><h4>'+esc(org.name)+'</h4><span class="sponsor-status-chip">Organization verified</span><p>'+esc(org.industry)+' · '+esc(org.website)+'</p></div></div><p>'+esc(org.description)+'</p>'+campaignMarkup+historyMarkup+'<div class="sponsor-record-actions"><button class="btn alt" type="button" data-sponsor-propose-open data-target-type="organization" data-target-id="'+esc(org.id)+'" data-target-name="'+esc(org.name)+'">Propose collaboration</button><button class="btn alt" type="button" data-sponsor-report-open data-target-id="'+esc(org.id)+'">Report / block</button></div><div class="sponsor-proposal-slot"></div></article>';
+    }).join(''):'<p class="empty-state">No verified organizations matched. Unverified organizations are never shown as trusted partners.</p>';
+    document.querySelectorAll('[data-sponsor-logo-path]').forEach(function(image){
+        getSponsorFileUrl(image.dataset.sponsorLogoPath).then(function(url){image.src=url;image.hidden=false})
+            .catch(function(error){console.error('Could not load a sponsor organization logo',error)});
+    });
+    $('sponsorTeamsList').innerHTML=sponsorDirectory.teams.length?sponsorDirectory.teams.map(function(team){
+        return '<article class="sponsor-record" data-sponsor-card><div class="sponsor-record-head"><div><h4>'+esc(team.name)+'</h4><span class="sponsor-record-meta">'+esc(team.game)+' · '+esc(team.country)+' · Captain-managed</span></div></div><p>'+esc(team.description)+'</p><div class="sponsor-record-actions"><button class="btn alt" type="button" data-sponsor-propose-open data-target-type="team" data-target-id="'+esc(team.id)+'" data-target-name="'+esc(team.name)+'">Propose team partnership</button></div><div class="sponsor-proposal-slot"></div></article>';
+    }).join(''):'<p class="empty-state">No captain-published teams are available yet. Sample team cards are excluded.</p>';
+    $('sponsorPlayersList').innerHTML=sponsorDirectory.players.length?sponsorDirectory.players.map(function(player){
+        var verified=player.verificationStatus==='verified';
+        return '<article class="sponsor-record" data-sponsor-card><div class="sponsor-record-head"><div><h4>'+esc(player.gamerTag||'Player')+(verified?' <span class="verification-badge verified">Verified player</span>':'')+'</h4><span class="sponsor-record-meta">'+esc(player.gamerId||'')+' · '+esc((player.preferredGames||[]).join(', '))+(player.playerRole?' · '+esc(player.playerRole):'')+'</span></div></div><p>'+esc(player.country||'')+(player.currentTeam?' · '+esc(player.currentTeam):'')+'</p><div class="sponsor-record-actions"><button class="btn alt" type="button" data-sponsor-propose-open data-target-type="player" data-target-id="'+esc(player.gamerId)+'" data-target-name="'+esc(player.gamerTag||'Player')+'">Propose player sponsorship</button></div><div class="sponsor-proposal-slot"></div></article>';
+    }).join(''):'<p class="empty-state">No public gamer profiles matched. Private profiles are not discoverable.</p>';
+}
+async function loadSponsorDirectory(){
+    if(!U){sponsorStatusMessage('Sign in to search verified organizations, published teams and public player profiles.');return}
+    try{
+        var result=await sponsorCall('listSponsorDirectory',{term:$('sponsorDirectorySearch').value.trim()});
+        sponsorDirectory=result.data;
+        renderSponsorDirectory();
+    }catch(error){sponsorStatusMessage('Partner directory could not be loaded: '+firebaseErrorMessage(error),error)}
+}
+function renderSponsorWorkspace(){
+    var org=sponsorSelectedOrg();
+    $('sponsorOrganizationForm').hidden=!!org;
+    $('sponsorDashboard').hidden=!org;
+    if(!org)return;
+    $('sponsorOrgPicker').innerHTML=sponsorWorkspace.organizations.map(function(item){
+        return '<option value="'+esc(item.id)+'">'+esc(item.name)+'</option>';
+    }).join('');
+    $('sponsorOrgPicker').value=org.id;
+    $('sponsorDashboardTitle').textContent=org.name;
+    $('sponsorVerificationState').textContent=(org.verificationStatus==='verified'?'Organization verified by YT Tech Hub':org.verificationStatus==='pending'?'Organization documents are under manual review':org.verificationStatus==='rejected'?'Organization verification was not approved':'Organization is not verified')+' · '+(org.domainVerified?'business domain confirmed':'business domain not confirmed');
+    $('sponsorMetricStatus').textContent=org.verificationStatus||'unverified';
+    $('sponsorMetricCampaigns').textContent=String(sponsorWorkspace.campaigns.length);
+    $('sponsorMetricCollaborations').textContent=String(sponsorWorkspace.collaborations.length);
+    $('sponsorMetricAgreements').textContent=String(sponsorWorkspace.agreements.length);
+    $('sponsorProfileName').value=org.name||'';
+    $('sponsorProfileWebsite').value=org.website||'';
+    $('sponsorProfileIndustry').value=org.industry||'';
+    $('sponsorProfileDescription').value=org.description||'';
+    $('sponsorPublicPartnershipHistory').checked=org.publicPartnershipHistory===true;
+    $('sponsorBusinessEmail').textContent='Verified Firebase business email: '+(org.businessEmail||'unavailable');
+    $('sponsorLogoPreview').hidden=true;
+    $('sponsorLogoPreview').removeAttribute('src');
+    if(org.logoPath)getSponsorFileUrl(org.logoPath).then(function(url){
+        if(sponsorSelectedOrg()&&sponsorSelectedOrg().id===org.id){$('sponsorLogoPreview').src=url;$('sponsorLogoPreview').hidden=false}
+    }).catch(function(error){console.error('Could not load organization logo',error)});
+    $('sponsorMemberPanel').hidden=!['owner','admin'].includes(org.memberRole);
+    var activity=sponsorWorkspace.collaborations.slice().sort(function(a,b){
+        return (b.updatedAt&&b.updatedAt.toMillis?b.updatedAt.toMillis():0)-(a.updatedAt&&a.updatedAt.toMillis?a.updatedAt.toMillis():0);
+    }).slice(0,5);
+    $('sponsorOverviewActivity').innerHTML=activity.length?activity.map(function(item){
+        return '<article class="sponsor-record"><div class="sponsor-record-head"><h4>'+esc(item.proposal&&item.proposal.title||item.targetName||'Partnership')+'</h4><span class="sponsor-status-chip">'+esc(item.status)+'</span></div><p>'+esc(item.targetName||'Partner')+' · '+esc(item.targetType||'partnership')+'</p></article>';
+    }).join(''):'<p class="empty-state">No collaboration activity yet.</p>';
+    renderSponsorCampaigns();
+    renderSponsorCollaborations();
+    renderSponsorAgreements();
+    renderSponsorNotifications();
+    var history=sponsorWorkspace.collaborations.filter(function(item){return item.status==='accepted'&&(item.orgIds||[]).includes(org.id)});
+    $('sponsorPartnershipHistory').innerHTML=history.length?history.map(function(item){
+        var partnerName=item.fromOrgId===org.id?item.targetName:item.fromOrgName;
+        return '<article class="sponsor-record"><div class="sponsor-record-head"><h4>'+esc(partnerName||'Partner')+'</h4><span class="sponsor-status-chip">'+esc(item.targetType)+'</span></div><p>'+esc(item.proposal&&item.proposal.title||'Accepted partnership')+'</p></article>';
+    }).join(''):'<p class="empty-state">No accepted partnerships yet.</p>';
+    if(org.verificationDocuments&&org.verificationDocuments.length){
+        $('sponsorVerificationFiles').required=false;
+    }else $('sponsorVerificationFiles').required=true;
+    loadSponsorAudit();
+}
+function renderSponsorCampaigns(){
+    $('sponsorCampaignList').innerHTML=sponsorWorkspace.campaigns.length?sponsorWorkspace.campaigns.map(function(item){
+        var actions=item.status==='active'?'<button class="btn alt" type="button" data-campaign-status="paused" data-campaign-id="'+esc(item.id)+'">Pause</button>':item.status==='paused'||item.status==='draft'?'<button class="btn alt" type="button" data-campaign-status="'+(item.status==='draft'?'active':'active')+'" data-campaign-id="'+esc(item.id)+'">Publish / resume</button>':'';
+        return '<article class="sponsor-record"><div class="sponsor-record-head"><h4>'+esc(item.title)+'</h4><span class="sponsor-status-chip">'+esc(item.status)+'</span></div><p>'+esc(item.game)+' · '+esc(item.startsAt)+' to '+esc(item.endsAt)+(item.budgetInr==null?'':' · ₹'+esc(item.budgetInr))+'</p><p>'+esc(item.description)+'</p><p>Deliverables: '+esc((item.deliverables||[]).join(', '))+'</p><div class="sponsor-record-actions">'+actions+'</div></article>';
+    }).join(''):'<p class="empty-state">No campaigns have been created.</p>';
+}
+function renderSponsorCollaborations(){
+    var selected=sponsorSelectedOrg(),currentUid=U&&U.uid;
+    $('sponsorCollaborationList').innerHTML=sponsorWorkspace.collaborations.length?sponsorWorkspace.collaborations.map(function(item){
+        var inbound=item.targetUid===currentUid||(item.targetOrgId&&sponsorWorkspace.organizations.some(function(org){return org.id===item.targetOrgId}));
+        var isSender=selected&&item.fromOrgId===selected.id;
+        var controls=item.status==='pending'&&inbound?'<button class="btn" type="button" data-collaboration-decision="accepted" data-collaboration-id="'+esc(item.id)+'">Accept</button><button class="btn alt" type="button" data-collaboration-decision="rejected" data-collaboration-id="'+esc(item.id)+'">Decline</button>':item.status==='pending'&&isSender?'<button class="btn alt" type="button" data-collaboration-decision="withdrawn" data-collaboration-id="'+esc(item.id)+'">Withdraw proposal</button>':'';
+        return '<article class="sponsor-record"><div class="sponsor-record-head"><h4>'+esc(item.proposal&&item.proposal.title||'Partnership proposal')+'</h4><span class="sponsor-status-chip">'+esc(item.status)+'</span></div><p>'+esc(item.targetName||'Partner')+' · '+esc(item.targetType||'partnership')+' · '+esc(String(item.proposal&&item.proposal.durationMonths||''))+' months</p><p>'+esc(item.proposal&&item.proposal.message||'')+'</p><p>'+esc((item.proposal&&item.proposal.deliverables||[]).join(', '))+'</p><div class="sponsor-record-actions">'+controls+'</div></article>';
+    }).join(''):'<p class="empty-state">No organization-to-organization, team or player proposals yet.</p>';
+    var accepted=sponsorWorkspace.collaborations.filter(function(item){return item.status==='accepted'});
+    $('sponsorAgreementCollaboration').innerHTML='<option value="">Choose accepted collaboration</option>'+accepted.map(function(item){
+        return '<option value="'+esc(item.id)+'">'+esc(item.proposal&&item.proposal.title||item.targetName||item.id)+'</option>';
+    }).join('');
+}
+function renderSponsorAgreements(){
+    $('sponsorAgreementList').innerHTML=sponsorWorkspace.agreements.length?sponsorWorkspace.agreements.map(function(item){
+        var docs=(item.documentPaths||[]).map(function(path){return '<button class="btn alt" type="button" data-agreement-document-open="'+esc(path)+'">Download '+esc(path.split('/').pop())+'</button>'}).join('');
+        var inputs=item.status==='pending_approval'?'<button class="btn alt" type="button" data-agreement-approve="'+esc(item.id)+'">Approve agreement</button>':'';
+        return '<article class="sponsor-record"><div class="sponsor-record-head"><h4>'+esc(item.title)+'</h4><span class="sponsor-status-chip">'+esc(item.status)+'</span></div><p>'+esc(item.terms)+'</p><p>'+docs+'</p><label>Secure document<input type="file" data-agreement-document="'+esc(item.id)+'" accept="application/pdf,image/jpeg,image/png"></label><div class="sponsor-record-actions">'+inputs+'</div></article>';
+    }).join(''):'<p class="empty-state">Agreements appear after a collaboration is accepted.</p>';
+}
+function renderSponsorNotifications(){
+    var notifications=sponsorWorkspace.collaborations.map(function(item){return{title:item.proposal&&item.proposal.title||'Partnership',status:item.status,when:sponsorDate(item.updatedAt||item.createdAt)}})
+        .concat(sponsorWorkspace.agreements.map(function(item){return{title:item.title,status:item.status,when:sponsorDate(item.updatedAt||item.createdAt)}}));
+    $('sponsorNotificationsList').innerHTML=notifications.length?notifications.map(function(item){
+        return '<article class="sponsor-record"><div class="sponsor-record-head"><h4>'+esc(item.title)+'</h4><span class="sponsor-status-chip">'+esc(item.status)+'</span></div><span class="sponsor-record-meta">'+esc(item.when)+'</span></article>';
+    }).join(''):'<p class="empty-state">No partnership notifications yet.</p>';
+}
+async function loadSponsorAudit(){
+    var org=sponsorSelectedOrg();
+    if(!org)return;
+    try{
+        var result=await sponsorCall('getSponsorAuditLog',{orgId:org.id});
+        $('sponsorAuditList').innerHTML=result.data.events.length?result.data.events.map(function(item){
+            return '<article class="sponsor-record"><div class="sponsor-record-head"><h4>'+esc(item.action)+'</h4><span class="sponsor-status-chip">'+esc(item.toStatus||'recorded')+'</span></div><span class="sponsor-record-meta">'+esc(sponsorDate(item.createdAt))+'</span></article>';
+        }).join(''):'<p class="empty-state">No audit events have been recorded.</p>';
+    }catch(error){$('sponsorAuditList').textContent='Audit history could not be loaded: '+firebaseErrorMessage(error)}
+}
+async function refreshSponsorDashboard(){
+    $('sponsorDashboard').hidden=true;
+    $('sponsorOrganizationForm').hidden=true;
+    var isSponsor=!!(U&&U.role==='Sponsor'),isPlatformAdmin=false;
+    if(U&&fbAuth&&fbAuth.currentUser){
+        try{var claims=await fbAuth.currentUser.getIdTokenResult();isPlatformAdmin=claims.claims.platformAdmin===true}
+        catch(error){console.error('Could not inspect sponsor administrator role',error)}
+    }
+    $('sponsorLoginPrompt').hidden=isSponsor||isPlatformAdmin;
+    $('sponsorAppCheckWarning').hidden=!(isSponsor||isPlatformAdmin)||appCheckConfigured;
+    $('teamProfileForm').hidden=!(U&&['Player','Teammate'].includes(U.role));
+    if(!isSponsor&&!isPlatformAdmin){
+        if(U&&U.role!=='Sponsor')sponsorStatusMessage('Sponsor Network is available to Sponsor organization accounts. Player and Teammate accounts can publish captain-managed teams.');
+        return;
+    }
+    if(!appCheckConfigured){
+        sponsorStatusMessage('App Check is not configured, so sponsor data and protected operations remain unavailable.');
+        return;
+    }
+    if(isPlatformAdmin){
+        $('sponsorDashboard').hidden=false;
+        $('sponsorAdminReview').hidden=false;
+        sponsorPanel('trust');
+        await loadSponsorReviewQueue();
+        await loadSponsorReports();
+        if(!isSponsor)return;
+    }
+    if(!isSponsor)return;
+    if(!fbAuth||!fbAuth.currentUser||!fbAuth.currentUser.emailVerified){
+        sponsorStatusMessage('Verify your Firebase business email before creating an organization profile.');
+    }
+    if(sponsorRefreshBusy)return;
+    sponsorRefreshBusy=true;
+    try{
+        var result=await sponsorCall('getSponsorWorkspace',{});
+        sponsorWorkspace=result.data;
+        var organizations=sponsorWorkspace.organizations||[];
+        $('sponsorOrganizationForm').hidden=organizations.length>0;
+        if(!organizations.length){
+            sponsorDashboard.hidden=true;
+            return;
+        }
+        $('sponsorOrgPicker').innerHTML=organizations.map(function(org){return '<option value="'+esc(org.id)+'">'+esc(org.name)+'</option>'}).join('');
+        renderSponsorWorkspace();
+        $('sponsorDashboard').hidden=false;
+        $('sponsorAdminReview').hidden=!isPlatformAdmin;
+        if(isPlatformAdmin)await loadSponsorReviewQueue();
+        await loadSponsorDirectory();
+    }catch(error){
+        sponsorStatusMessage('Sponsor workspace could not be loaded: '+firebaseErrorMessage(error),error);
+    }finally{sponsorRefreshBusy=false}
+}
+async function loadTeamDirectory(){
+    if(!U){$('teamProfileStatus').textContent='Sign in to view published teams or publish a captain-managed team.';$('publishedTeamProfiles').innerHTML='';return}
+    try{
+        var result=await sponsorCall('listSponsorDirectory',{});
+        var teams=result.data.teams||[];
+        $('teamProfileStatus').textContent=teams.length?teams.length+' captain-published Firebase team profile'+(teams.length===1?'':'s')+'.':'No captain-published teams are available.';
+        $('publishedTeamProfiles').innerHTML=teams.map(function(team){
+            return '<article class="sponsor-record"><div class="sponsor-record-head"><h4>'+esc(team.name)+'</h4><span class="sponsor-status-chip">'+esc(team.game)+'</span></div><p>'+esc(team.country)+' · Captain-managed · not independently verified</p><p>'+esc(team.description)+'</p></article>';
+        }).join('');
+        var workspace=await sponsorCall('getSponsorWorkspace',{});
+        renderPersonalSponsorRequests(workspace.data);
+    }catch(error){$('teamProfileStatus').textContent='Published teams could not be loaded: '+firebaseErrorMessage(error)}
+}
+function renderPersonalSponsorRequests(workspace){
+    var collaborations=(workspace.collaborations||[]).filter(function(item){return item.targetUid===U.uid});
+    $('teamSponsorRequests').innerHTML=collaborations.length?collaborations.map(function(item){
+        var actions=item.status==='pending'?'<button class="btn" type="button" data-personal-collaboration="'+esc(item.id)+'" data-personal-decision="accepted">Accept</button><button class="btn alt" type="button" data-personal-collaboration="'+esc(item.id)+'" data-personal-decision="rejected">Decline</button>':'';
+        return '<article class="sponsor-record"><div class="sponsor-record-head"><h4>'+esc(item.proposal&&item.proposal.title||'Sponsorship proposal')+'</h4><span class="sponsor-status-chip">'+esc(item.status)+'</span></div><p>'+esc(item.targetName||'Organization')+' · '+esc(item.targetType||'partnership')+'</p><p>'+esc(item.proposal&&item.proposal.message||'')+'</p><div class="sponsor-record-actions">'+actions+'</div></article>';
+    }).join(''):'<p class="empty-state">No direct sponsorship proposals are waiting for you.</p>';
+    var accepted=collaborations.filter(function(item){return item.status==='accepted'});
+    $('teamAgreementCollaboration').innerHTML='<option value="">Choose accepted proposal</option>'+accepted.map(function(item){
+        return '<option value="'+esc(item.id)+'">'+esc(item.proposal&&item.proposal.title||item.targetName||item.id)+'</option>';
+    }).join('');
+    $('teamAgreementForm').hidden=!accepted.length;
+    var agreements=(workspace.agreements||[]).filter(function(item){return(item.participantUids||[]).includes(U.uid)});
+    $('teamSponsorAgreements').innerHTML=agreements.length?agreements.map(function(item){
+        var documents=(item.documentPaths||[]).map(function(path){
+            return '<button class="btn alt" type="button" data-personal-agreement-document-open="'+esc(path)+'">Download '+esc(path.split('/').pop())+'</button>';
+        }).join('');
+        var documentInput='<label>Secure document<input type="file" data-personal-agreement-document="'+esc(item.id)+'" accept="application/pdf,image/jpeg,image/png"></label>';
+        var approve=item.status==='pending_approval'?'<button class="btn alt" type="button" data-personal-agreement-approve="'+esc(item.id)+'">Approve agreement</button>':'';
+        return '<article class="sponsor-record"><div class="sponsor-record-head"><h4>'+esc(item.title)+'</h4><span class="sponsor-status-chip">'+esc(item.status)+'</span></div><p>'+esc(item.terms)+'</p><div class="sponsor-record-actions">'+documents+'</div>'+documentInput+'<div class="sponsor-record-actions">'+approve+'</div></article>';
+    }).join(''):'<p class="empty-state">No sponsorship agreements yet.</p>';
+}
+async function uploadSponsorFile(path,file){
+    if(!file||file.size<1)throw new Error('Choose a non-empty file.');
+    var sdk=await requireFirebase();
+    await sdk.storage.uploadBytes(sdk.storage.ref(sdk.storageInstance,path),file,{contentType:file.type});
+    return path;
+}
+async function getSponsorFileUrl(path){
+    var sdk=await requireFirebase();
+    return sdk.storage.getDownloadURL(sdk.storage.ref(sdk.storageInstance,path));
+}
+async function downloadSponsorFile(path){
+    var sdk=await requireFirebase();
+    var blob=await sdk.storage.getBlob(sdk.storage.ref(sdk.storageInstance,path));
+    var url=URL.createObjectURL(blob);
+    var link=document.createElement('a');
+    link.href=url;link.download=path.split('/').pop()||'sponsor-document';
+    document.body.appendChild(link);link.click();link.remove();
+    window.setTimeout(function(){URL.revokeObjectURL(url)},60000);
+}
+async function loadSponsorReviewQueue(){
+    try{
+        var result=await sponsorCall('listSponsorReviewQueue',{});
+        $('sponsorReviewQueue').innerHTML=result.data.organizations.length?result.data.organizations.map(function(org){
+            return '<article class="sponsor-record"><div class="sponsor-record-head"><h4>'+esc(org.name)+'</h4><span class="sponsor-status-chip">Pending manual review</span></div><p>'+esc(org.website)+' · '+esc(org.industry)+'</p><div class="sponsor-record-actions">'+(org.verificationDocuments||[]).map(function(path,index){return '<button class="btn alt" type="button" data-review-document="'+esc(path)+'" data-review-org="'+esc(org.id)+'">Open document '+(index+1)+'</button>'}).join('')+'<button class="btn" type="button" data-review-decision="verified" data-review-org="'+esc(org.id)+'">Verify</button><button class="btn alt" type="button" data-review-decision="rejected" data-review-org="'+esc(org.id)+'">Reject</button></div></article>';
+        }).join(''):'<p class="empty-state">No organizations are awaiting review.</p>';
+    }catch(error){$('sponsorReviewQueue').textContent='Review queue could not be loaded: '+firebaseErrorMessage(error)}
+}
+async function loadSponsorReports(){
+    try{
+        var result=await sponsorCall('listSponsorReports',{});
+        $('sponsorAdminReports').innerHTML=result.data.reports.length?result.data.reports.map(function(report){
+            return '<article class="sponsor-record"><div class="sponsor-record-head"><h4>'+esc(report.reason)+'</h4><span class="sponsor-status-chip">Open</span></div><p>Organization '+esc(report.orgId)+' · '+esc(report.details||'No additional details')+'</p><div class="sponsor-record-actions"><button class="btn" type="button" data-report-resolution="actioned" data-report-id="'+esc(report.id)+'">Actioned</button><button class="btn alt" type="button" data-report-resolution="dismissed" data-report-id="'+esc(report.id)+'">Dismiss</button></div></article>';
+        }).join(''):'<p class="empty-state">No open safety reports.</p>';
+    }catch(error){$('sponsorAdminReports').textContent='Safety reports could not be loaded: '+firebaseErrorMessage(error)}
+}
+$('sponsorLoginButton').addEventListener('click',openLogin);
+document.querySelectorAll('[data-sponsor-tab]').forEach(function(button){
+    button.addEventListener('click',function(){
+        sponsorPanel(button.dataset.sponsorTab);
+        if(button.dataset.sponsorTab==='partners'||button.dataset.sponsorTab==='teams')loadSponsorDirectory();
+        if(button.dataset.sponsorTab==='trust')loadSponsorAudit();
+    });
+});
+$('sponsorOrgPicker').addEventListener('change',function(){
+    renderSponsorWorkspace();
+    loadSponsorDirectory();
+});
+$('sponsorOrganizationForm').addEventListener('submit',async function(event){
+    event.preventDefault();
+    var button=this.querySelector('button[type="submit"]');button.disabled=true;
+    sponsorStatusMessage('Creating organization profile...');
+    try{
+        var result=await sponsorCall('createSponsorOrganization',{profile:{
+            name:$('sponsorOrgName').value.trim(),website:$('sponsorOrgWebsite').value.trim(),
+            industry:$('sponsorOrgIndustry').value,description:$('sponsorOrgDescription').value.trim()
+        }});
+        sponsorStatusMessage('Organization created. Submit official documents for manual verification.');
+        this.reset();
+        await refreshSponsorDashboard();
+        $('sponsorOrgPicker').value=result.data.orgId;
+        sponsorPanel('profile');
+    }catch(error){sponsorStatusMessage('Organization setup failed: '+firebaseErrorMessage(error),error)}
+    finally{button.disabled=false}
+});
+$('sponsorProfileForm').addEventListener('submit',async function(event){
+    event.preventDefault();
+    var org=sponsorSelectedOrg(),button=this.querySelector('button[type="submit"]'),file=$('sponsorLogoFile').files[0];
+    if(!org)return;
+    button.disabled=true;sponsorStatusMessage('Saving organization profile...');
+    try{
+        var logoPath=org.logoPath||'';
+        if(file){
+            if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>3*1024*1024)throw new Error('Logo must be JPEG, PNG or WebP and no larger than 3 MB.');
+            var extension=file.type==='image/jpeg'?'jpg':file.type.split('/')[1];
+            logoPath=await uploadSponsorFile('sponsor-org-assets/'+org.id+'/logo/logo-'+Date.now()+'.'+extension,file);
+        }
+        await sponsorCall('updateSponsorOrganization',{orgId:org.id,profile:{
+            name:$('sponsorProfileName').value.trim(),website:$('sponsorProfileWebsite').value.trim(),
+               industry:$('sponsorProfileIndustry').value,description:$('sponsorProfileDescription').value.trim(),logoPath:logoPath,
+               publicPartnershipHistory:$('sponsorPublicPartnershipHistory').checked
+        }});
+        $('sponsorLogoFile').value='';
+        sponsorStatusMessage('Organization profile saved.');
+        await refreshSponsorDashboard();
+    }catch(error){sponsorStatusMessage('Organization profile could not be saved: '+firebaseErrorMessage(error),error)}
+    finally{button.disabled=false}
+});
+$('sponsorLogoFile').addEventListener('change',function(){
+    var file=this.files&&this.files[0];
+    if(!file){$('sponsorLogoPreview').hidden=true;return}
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>3*1024*1024){
+        sponsorStatusMessage('Logo must be JPEG, PNG or WebP and no larger than 3 MB.');
+        this.value='';return;
+    }
+    $('sponsorLogoPreview').src=URL.createObjectURL(file);
+    $('sponsorLogoPreview').hidden=false;
+});
+$('sponsorVerificationForm').addEventListener('submit',async function(event){
+    event.preventDefault();
+    var org=sponsorSelectedOrg(),files=Array.from($('sponsorVerificationFiles').files||[]),button=this.querySelector('button[type="submit"]');
+    if(!org||!files.length)return;
+    button.disabled=true;sponsorStatusMessage('Uploading documents for manual review...');
+    try{
+        if(files.length>5)throw new Error('Choose no more than five documents.');
+        var paths=[];
+        for(var file of files){
+            if(!['application/pdf','image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024)throw new Error('Each document must be PDF, JPEG, PNG or WebP and no larger than 10 MB.');
+            var name=file.name.replace(/[^A-Za-z0-9_.-]/g,'_').slice(-80);
+            paths.push(await uploadSponsorFile('sponsor-verification/'+org.id+'/'+U.uid+'/'+Date.now()+'-'+name,file));
+        }
+        await sponsorCall('submitSponsorVerification',{orgId:org.id,documents:paths});
+        $('sponsorVerificationFiles').value='';
+        sponsorStatusMessage('Documents uploaded. Organization status is pending administrator review.');
+        await refreshSponsorDashboard();
+    }catch(error){sponsorStatusMessage('Verification could not be submitted: '+firebaseErrorMessage(error),error)}
+    finally{button.disabled=false}
+});
+$('sponsorMemberForm').addEventListener('submit',async function(event){
+    event.preventDefault();
+    var org=sponsorSelectedOrg();if(!org)return;
+    try{
+        await sponsorCall('setSponsorMember',{orgId:org.id,memberUid:$('sponsorMemberUid').value.trim(),role:$('sponsorMemberRole').value});
+        $('sponsorMemberUid').value='';sponsorStatusMessage('Organization member role saved.');
+    }catch(error){sponsorStatusMessage('Member access could not be changed: '+firebaseErrorMessage(error),error)}
+});
+$('sponsorSearchPartners').addEventListener('click',loadSponsorDirectory);
+$('sponsorDirectorySearch').addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();loadSponsorDirectory()}});
+$('sponsorCampaignForm').addEventListener('submit',async function(event){
+    event.preventDefault();
+    var org=sponsorSelectedOrg(),button=this.querySelector('button[type="submit"]');if(!org)return;
+    button.disabled=true;
+    try{
+        var result=await sponsorCall('createSponsorCampaign',{orgId:org.id,status:$('sponsorCampaignStatus').value,campaign:{
+            title:$('sponsorCampaignTitle').value.trim(),game:$('sponsorCampaignGame').value.trim(),
+            description:$('sponsorCampaignDescription').value.trim(),
+            deliverables:$('sponsorCampaignDeliverables').value.split(',').map(function(item){return item.trim()}).filter(Boolean),
+            startsAt:$('sponsorCampaignStarts').value,endsAt:$('sponsorCampaignEnds').value,budgetInr:$('sponsorCampaignBudget').value
+        }});
+        sponsorStatusMessage('Campaign created with status '+result.data.status+'.');
+        this.reset();await refreshSponsorDashboard();
+    }catch(error){sponsorStatusMessage('Campaign could not be created: '+firebaseErrorMessage(error),error)}
+    finally{button.disabled=false}
+});
+$('sponsorDashboard').addEventListener('click',async function(event){
+    var proposalButton=event.target.closest('[data-sponsor-propose-open]');
+    if(proposalButton){
+        var slot=proposalButton.closest('[data-sponsor-card]').querySelector('.sponsor-proposal-slot');
+        slot.innerHTML=sponsorProposalForm(proposalButton.dataset.targetType,proposalButton.dataset.targetId,proposalButton.dataset.targetName);
+        slot.querySelector('input[name="title"]').focus();return;
+    }
+    var reportButton=event.target.closest('[data-sponsor-report-open]');
+    if(reportButton){$('sponsorSafetyOrgId').value=reportButton.dataset.targetId;sponsorPanel('trust');return}
+    var campaignButton=event.target.closest('[data-campaign-status]');
+    if(campaignButton){
+        var campaign=sponsorWorkspace.campaigns.find(function(item){return item.id===campaignButton.dataset.campaignId});
+        if(!campaign)return;
+        campaignButton.disabled=true;
+        try{
+            await sponsorCall('updateSponsorCampaign',{campaignId:campaign.id,status:campaignButton.dataset.campaignStatus,campaign:{
+                title:campaign.title,description:campaign.description,game:campaign.game,deliverables:campaign.deliverables,
+                startsAt:campaign.startsAt,endsAt:campaign.endsAt,budgetInr:campaign.budgetInr
+            }});
+            await refreshSponsorDashboard();sponsorStatusMessage('Campaign status updated.');
+        }catch(error){sponsorStatusMessage('Campaign status could not be updated: '+firebaseErrorMessage(error),error);campaignButton.disabled=false}
+        return;
+    }
+    var collabButton=event.target.closest('[data-collaboration-decision]');
+    if(collabButton){
+        collabButton.disabled=true;
+        try{
+            await sponsorCall('respondSponsorCollaboration',{collaborationId:collabButton.dataset.collaborationId,decision:collabButton.dataset.collaborationDecision});
+            await refreshSponsorDashboard();sponsorStatusMessage('Collaboration status updated.');
+        }catch(error){sponsorStatusMessage('Collaboration could not be updated: '+firebaseErrorMessage(error),error);collabButton.disabled=false}
+        return;
+    }
+    var approveButton=event.target.closest('[data-agreement-approve]');
+    if(approveButton){
+        approveButton.disabled=true;
+        try{
+            var result=await sponsorCall('approveSponsorAgreement',{agreementId:approveButton.dataset.agreementApprove});
+            await refreshSponsorDashboard();sponsorStatusMessage('Agreement status: '+result.data.status+'.');
+        }catch(error){sponsorStatusMessage('Agreement could not be approved: '+firebaseErrorMessage(error),error);approveButton.disabled=false}
+        return;
+    }
+    var reviewButton=event.target.closest('[data-review-decision]');
+    if(reviewButton){
+        var note=reviewButton.dataset.reviewDecision==='rejected'?prompt('Add a reviewer note (required):'):'';
+        if(reviewButton.dataset.reviewDecision==='rejected'&&!note)return;
+        reviewButton.disabled=true;
+        try{
+            await sponsorCall('reviewSponsorOrganization',{orgId:reviewButton.dataset.reviewOrg,decision:reviewButton.dataset.reviewDecision,note:note||''});
+            await loadSponsorReviewQueue();sponsorStatusMessage('Organization review saved.');
+        }catch(error){sponsorStatusMessage('Organization review failed: '+firebaseErrorMessage(error),error);reviewButton.disabled=false}
+        return;
+    }
+    var reviewDocument=event.target.closest('[data-review-document]');
+    if(reviewDocument){
+        try{await downloadSponsorFile(reviewDocument.dataset.reviewDocument)}
+        catch(error){sponsorStatusMessage('Review document could not be downloaded: '+firebaseErrorMessage(error),error)}
+        return;
+    }
+    var agreementDocument=event.target.closest('[data-agreement-document-open]');
+    if(agreementDocument){
+        try{await downloadSponsorFile(agreementDocument.dataset.agreementDocumentOpen)}
+        catch(error){sponsorStatusMessage('Agreement document could not be downloaded: '+firebaseErrorMessage(error),error)}
+        return;
+    }
+    var reportButton=event.target.closest('[data-report-resolution]');
+    if(reportButton){
+        reportButton.disabled=true;
+        try{
+            await sponsorCall('resolveSponsorReport',{reportId:reportButton.dataset.reportId,status:reportButton.dataset.reportResolution});
+            await loadSponsorReports();sponsorStatusMessage('Safety report resolved.');
+        }catch(error){sponsorStatusMessage('Safety report could not be resolved: '+firebaseErrorMessage(error),error);reportButton.disabled=false}
+    }
+});
+$('sponsorDashboard').addEventListener('submit',async function(event){
+    var form=event.target.closest('form[data-sponsor-proposal]');if(!form)return;
+    event.preventDefault();
+    var org=sponsorSelectedOrg(),data=new FormData(form),button=form.querySelector('button[type="submit"]');
+    if(!org)return;
+    button.disabled=true;
+    try{
+        await sponsorCall('createSponsorCollaboration',{fromOrgId:org.id,targetType:form.dataset.targetType,targetId:form.dataset.targetId,proposal:{
+            title:data.get('title'),message:data.get('message'),durationMonths:data.get('durationMonths'),
+            budgetInr:data.get('budgetInr'),deliverables:String(data.get('deliverables')||'').split(',').map(function(item){return item.trim()}).filter(Boolean)
+        }});
+        sponsorStatusMessage('Partnership proposal sent.');
+        await refreshSponsorDashboard();sponsorPanel('collaborations');
+    }catch(error){sponsorStatusMessage('Proposal could not be sent: '+firebaseErrorMessage(error),error);button.disabled=false}
+});
+$('sponsorAgreementForm').addEventListener('submit',async function(event){
+    event.preventDefault();
+    var button=this.querySelector('button[type="submit"]');button.disabled=true;
+    try{
+        await sponsorCall('createSponsorAgreement',{collaborationId:$('sponsorAgreementCollaboration').value,title:$('sponsorAgreementTitle').value.trim(),terms:$('sponsorAgreementTerms').value.trim()});
+        sponsorStatusMessage('Agreement created and sent for approval.');
+        this.reset();await refreshSponsorDashboard();
+    }catch(error){sponsorStatusMessage('Agreement could not be created: '+firebaseErrorMessage(error),error)}
+    finally{button.disabled=false}
+});
+$('sponsorAgreementList').addEventListener('change',async function(event){
+    var input=event.target.closest('[data-agreement-document]'),file=input&&input.files&&input.files[0];if(!file)return;
+    var agreementId=input.dataset.agreementDocument;
+    try{
+        if(!['application/pdf','image/jpeg','image/png'].includes(file.type)||file.size>20*1024*1024)throw new Error('Choose a PDF, JPEG or PNG document no larger than 20 MB.');
+        var name=file.name.replace(/[^A-Za-z0-9_.-]/g,'_').slice(-80);
+        var path=await uploadSponsorFile('sponsor-agreements/'+agreementId+'/'+U.uid+'/'+Date.now()+'-'+name,file);
+        await sponsorCall('attachSponsorAgreementDocument',{agreementId:agreementId,path:path});
+        sponsorStatusMessage('Private agreement document attached.');
+        await refreshSponsorDashboard();
+    }catch(error){sponsorStatusMessage('Agreement document could not be attached: '+firebaseErrorMessage(error),error)}
+});
+$('sponsorReportForm').addEventListener('submit',async function(event){
+    event.preventDefault();
+    try{
+        await sponsorCall('submitSponsorReport',{orgId:$('sponsorSafetyOrgId').value.trim(),reason:$('sponsorReportReason').value,details:$('sponsorReportDetails').value.trim()});
+        sponsorStatusMessage('Report submitted privately for administrator review.');
+        this.reset();
+    }catch(error){sponsorStatusMessage('Report could not be submitted: '+firebaseErrorMessage(error),error)}
+});
+$('sponsorBlockButton').addEventListener('click',async function(){
+    try{await sponsorCall('blockSponsorOrganization',{orgId:$('sponsorSafetyOrgId').value.trim(),blocked:true});sponsorStatusMessage('Organization blocked for this account.')}
+    catch(error){sponsorStatusMessage('Organization could not be blocked: '+firebaseErrorMessage(error),error)}
+});
+$('sponsorUnblockButton').addEventListener('click',async function(){
+    try{await sponsorCall('blockSponsorOrganization',{orgId:$('sponsorSafetyOrgId').value.trim(),blocked:false});sponsorStatusMessage('Organization unblocked for this account.')}
+    catch(error){sponsorStatusMessage('Organization could not be unblocked: '+firebaseErrorMessage(error),error)}
+});
+$('teamProfileForm').addEventListener('submit',async function(event){
+    event.preventDefault();
+    var button=this.querySelector('button[type="submit"]');button.disabled=true;
+    try{
+        await sponsorCall('createTeamProfile',{name:$('teamProfileName').value.trim(),game:$('teamProfileGame').value.trim(),country:$('teamProfileCountry').value.trim(),description:$('teamProfileDescription').value.trim()});
+        sponsorStatusMessage('Team profile published. It is captain-managed and is not represented as independently verified.');
+        this.reset();await loadTeamDirectory();
+    }catch(error){$('teamProfileStatus').textContent='Team profile could not be published: '+firebaseErrorMessage(error)}
+    finally{button.disabled=false}
+});
+$('teamSponsorRequests').addEventListener('click',async function(event){
+    var button=event.target.closest('[data-personal-collaboration]');if(!button)return;
+    button.disabled=true;
+    try{
+        await sponsorCall('respondSponsorCollaboration',{collaborationId:button.dataset.personalCollaboration,decision:button.dataset.personalDecision});
+        await loadTeamDirectory();sponsorStatusMessage('Sponsorship proposal status updated.');
+    }catch(error){$('teamProfileStatus').textContent='Proposal response failed: '+firebaseErrorMessage(error);button.disabled=false}
+});
+$('teamAgreementForm').addEventListener('submit',async function(event){
+    event.preventDefault();
+    var button=this.querySelector('button[type="submit"]');button.disabled=true;
+    try{
+        await sponsorCall('createSponsorAgreement',{collaborationId:$('teamAgreementCollaboration').value,title:$('teamAgreementTitle').value.trim(),terms:$('teamAgreementTerms').value.trim()});
+        sponsorStatusMessage('Agreement created and sent for approval.');
+        this.reset();await loadTeamDirectory();
+    }catch(error){$('teamProfileStatus').textContent='Agreement could not be created: '+firebaseErrorMessage(error)}
+    finally{button.disabled=false}
+});
+$('teamSponsorAgreements').addEventListener('click',async function(event){
+    var downloadButton=event.target.closest('[data-personal-agreement-document-open]');
+    if(downloadButton){
+        try{await downloadSponsorFile(downloadButton.dataset.personalAgreementDocumentOpen)}
+        catch(error){$('teamProfileStatus').textContent='Agreement document could not be downloaded: '+firebaseErrorMessage(error)}
+        return;
+    }
+    var button=event.target.closest('[data-personal-agreement-approve]');if(!button)return;
+    button.disabled=true;
+    try{
+        var result=await sponsorCall('approveSponsorAgreement',{agreementId:button.dataset.personalAgreementApprove});
+        await loadTeamDirectory();sponsorStatusMessage('Agreement status: '+result.data.status+'.');
+    }catch(error){$('teamProfileStatus').textContent='Agreement could not be approved: '+firebaseErrorMessage(error);button.disabled=false}
+});
+$('teamSponsorAgreements').addEventListener('change',async function(event){
+    var input=event.target.closest('[data-personal-agreement-document]'),file=input&&input.files&&input.files[0];if(!file)return;
+    try{
+        if(!['application/pdf','image/jpeg','image/png'].includes(file.type)||file.size>20*1024*1024)throw new Error('Choose a PDF, JPEG or PNG document no larger than 20 MB.');
+        var name=file.name.replace(/[^A-Za-z0-9_.-]/g,'_').slice(-80);
+        var path=await uploadSponsorFile('sponsor-agreements/'+input.dataset.personalAgreementDocument+'/'+U.uid+'/'+Date.now()+'-'+name,file);
+        await sponsorCall('attachSponsorAgreementDocument',{agreementId:input.dataset.personalAgreementDocument,path:path});
+        await loadTeamDirectory();sponsorStatusMessage('Private agreement document attached.');
+    }catch(error){$('teamProfileStatus').textContent='Agreement document could not be attached: '+firebaseErrorMessage(error)}
+});
+(function initializeSponsorNetwork(){
+    sponsorPanel('overview');
+    firebaseReady.then(function(sdk){
+        if(sdk){
+            if(U&&U.role==='Sponsor')refreshSponsorDashboard();
+            loadTeamDirectory();
+        }
+    });
+    window.addEventListener('hashchange',function(){
+        var route=(window.location.hash.match(/^#\/([a-z-]+)/i)||[])[1];
+        if(route==='teams')loadTeamDirectory();
+        if(route==='sponsors'&&U&&U.role==='Sponsor')refreshSponsorDashboard();
+    });
+})();
 </script>
 </body>
 </html>

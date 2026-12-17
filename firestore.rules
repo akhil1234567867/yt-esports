@@ -17,6 +17,30 @@ service cloud.firestore {
       return signedIn() && request.auth.token.platformAdmin == true;
     }
 
+    function isSponsorMember(orgId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/sponsorOrganizationMembers/$(orgId + "__" + request.auth.uid));
+    }
+
+    function isSponsorAdmin(orgId) {
+      return isSponsorMember(orgId) &&
+        get(/databases/$(database)/documents/sponsorOrganizationMembers/$(orgId + "__" + request.auth.uid)).data.role in ["owner", "admin"];
+    }
+
+    function canReadSponsorCollaboration(data) {
+      return signedIn() &&
+        (data.participantUids.hasAny([request.auth.uid]) ||
+          isSponsorMember(data.fromOrgId) ||
+          (data.targetOrgId != null && isSponsorMember(data.targetOrgId)));
+    }
+
+    function canReadSponsorAgreement(data) {
+      return signedIn() &&
+        (data.participantUids.hasAny([request.auth.uid]) ||
+          isSponsorMember(data.fromOrgId) ||
+          (data.targetOrgId is string && isSponsorMember(data.targetOrgId)));
+    }
+
     match /users/{userId} {
       allow read: if signedIn() && request.auth.uid == userId;
       allow write: if false;
@@ -66,6 +90,63 @@ service cloud.firestore {
 
     match /premiumSubscriptions/{userId} {
       allow read: if signedIn() && request.auth.uid == userId;
+      allow create, update, delete: if false;
+    }
+
+    match /sponsorOrganizations/{orgId} {
+      allow read: if (resource.data.status == "active" &&
+          resource.data.verificationStatus == "verified") ||
+        isSponsorMember(orgId) || isPlatformAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /sponsorOrganizationPrivate/{orgId} {
+      allow read: if isSponsorAdmin(orgId) || isPlatformAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /sponsorOrganizationMembers/{membershipId} {
+      allow read: if isPlatformAdmin() ||
+        (resource.data.orgId is string && isSponsorMember(resource.data.orgId));
+      allow create, update, delete: if false;
+    }
+
+    match /sponsorCampaigns/{campaignId} {
+      allow read: if isSponsorMember(resource.data.orgId) || isPlatformAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /teams/{teamId} {
+      allow read: if (isPlatformAdmin() ||
+        (signedIn() && resource.data.captainUid == request.auth.uid));
+      allow create, update, delete: if false;
+    }
+
+    match /sponsorCollaborations/{collaborationId} {
+      allow read: if canReadSponsorCollaboration(resource.data) || isPlatformAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /sponsorAgreements/{agreementId} {
+      allow read: if canReadSponsorAgreement(resource.data) || isPlatformAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /sponsorAuditLog/{eventId} {
+      allow read: if isPlatformAdmin() ||
+        (resource.data.orgId is string && isSponsorMember(resource.data.orgId));
+      allow create, update, delete: if false;
+    }
+
+    match /sponsorReports/{reportId} {
+      allow read: if isPlatformAdmin() ||
+        (signedIn() && resource.data.reporterUid == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+
+    match /sponsorBlocks/{blockId} {
+      allow read: if isPlatformAdmin() ||
+        (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow create, update, delete: if false;
     }
 
