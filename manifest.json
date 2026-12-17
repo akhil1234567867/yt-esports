@@ -1,0 +1,10 @@
+{
+  "name": "YT Esports",
+  "short_name": "YT Esports",
+  "description": "Esports tournaments, teams, gamer identities and achievements.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808"
+}

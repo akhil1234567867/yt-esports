@@ -1,6 +1,6 @@
-# YT Tech Hub
+# YT Esports
 
-YT Tech Hub is an India-first esports talent hub prototype backed by Firebase.
+YT Esports is an India-first esports talent hub backed by Firebase.
 
 ## Current implementation
 
